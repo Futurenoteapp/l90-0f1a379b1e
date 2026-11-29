@@ -154,6 +154,8 @@ details.acc[open] summary .chev{transform:rotate(180deg)}
 .meal li.ftap:first-child{border-top:0}
 .meal li.ftap .fnm>span{font-size:15px;line-height:1.25}
 .meal .mh h3{white-space:nowrap}
+.meal .mh{flex-wrap:wrap;row-gap:4px}
+.meal .time{white-space:nowrap}
 .meal li.ftap:active{background:var(--accs)}
 @media (hover:hover){.meal li.ftap:hover{background:#f3f2ee}}
 .fth{width:40px;height:40px;flex:none!important;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
@@ -819,7 +821,7 @@ renderWeek();renderPanel();
 const BF={n:'Breakfast',time:'07:00–09:00',kc:500,items:[['Oats','6 heaped tbsp (≈60 g)'],['Greek yogurt 0–2 %','half a 400 g tub'],['Protein powder','1 scoop'],['Frozen berries','a big handful']],sw:'Swap: 3 eggs + 1 slice rye bread + skyr cup.'};
 const D=[
  {name:'Gym day A',kcal:'≈2,280',p:'≈210 g',c:'≈215 g',f:'≈60 g',meals:[BF,
-  {n:'Lunch',time:'12:00–13:30',kc:730,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Rice','1 cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Swap rice for grikiai any time.'},
+  {n:'Lunch',time:'12:00–13:30',kc:730,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Rice','1 cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Swap rice for grikiai any time. Short on time: your quick bowl (100 g dry grikiai + 2 eggs + 80 g tuna + veg).'},
   {n:'Gym snack',time:'16:00',kc:250,items:[['Liesa varškė','1 pack (≈200 g)'],['Apple','1']],sw:'Swap: skyr cup + banana.'},
   {n:'Dinner',time:'19:00–20:00',kc:555,items:[['Salmon fillet','1 portion (≈150 g)'],['Potatoes','2 small (≈200 g)'],['Veg or big salad','2 fists']],sw:'Salmon up to 4 times a week; other days chicken or pork.'},
   {n:'Evening',time:'21:00',kc:245,items:[['Skyr','1 small cup (≈150 g)'],['Nuts','small palmful']],sw:'Swap: kefir glass + nuts.'}]},
@@ -828,10 +830,10 @@ const D=[
   {n:'Gym snack',time:'16:00',kc:225,items:[['Protein shake','1 scoop with water'],['Banana','1']],sw:'Easy to carry to the gym.'},
   {n:'Dinner',time:'19:00–20:00',kc:610,items:[['Chicken breast (cooked)','1.5 palms'],['Rice','¾ cup cooked'],['Veg','2 fists'],['Olive oil','1 tsp']],sw:'Lazy version: half a roasted chicken, skin off.'},
   {n:'Evening',time:'21:00',kc:250,items:[['Skyr','1 small cup'],['Berries + nuts','handful + few']],sw:''}]},
- {name:'Rest day',kcal:'≈2,115',p:'≈190 g',c:'≈180 g',f:'≈67 g',meals:[BF,
-  {n:'Lunch (no-cook)',time:'12:00–13:30',kc:535,items:[['Tuna in own juice','1 can, drained'],['Boiled eggs','2'],['Tortilla wrap','1 large'],['Salad veg + light sauce','1 fist + 1 tbsp']],sw:'Eggs: boil 10 at once on Sunday.'},
+ {name:'Rest day',kcal:'≈2,150',p:'≈185 g',c:'≈208 g',f:'≈63 g',meals:[BF,
+  {n:'Lunch bowl',time:'12:00–13:30',kc:570,items:[['Grikiai, weighed dry','80 g (≈250 g cooked)'],['Boiled eggs','2'],['Tuna in own juice','80 g drained'],['Veg: frozen mix, cucumber or sauerkraut','2 fists']],sw:'Your go-to bowl. Boil 10 eggs at once on Sunday. On gym days use 100 g dry grikiai.'},
   {n:'Snack',time:'16:00',kc:215,items:[['Liesa varškė','1 pack'],['Berries','a handful']],sw:''},
-  {n:'Dinner',time:'19:00–20:00',kc:645,items:[['Salmon fillet','1 portion'],['Grikiai','¾ cup cooked'],['Veg','2–3 fists'],['Olive oil','2 tsp']],sw:'Less carbs on rest days; more veg instead.'},
+  {n:'Dinner',time:'19:00–20:00',kc:645,items:[['Salmon fillet','1 portion'],['Potatoes','2 small (≈200 g)'],['Veg','2–3 fists'],['Olive oil','2 tsp']],sw:'Less carbs on rest days; more veg instead.'},
   {n:'Evening',time:'21:00',kc:220,items:[['Kefir','1 glass (250 ml)'],['Nuts','small palmful']],sw:''}]},
 ];
 const FK=[[/^oats/i,'oats'],[/greek/i,'greek'],[/protein (powder|shake)/i,'whey'],[/^(frozen )?berries/i,'berries'],[/chicken/i,'chicken'],[/^rice/i,'rice'],[/^frozen veg/i,'vegmix'],[/^olive/i,'olive'],[/varšk/i,'curd'],[/^apple/i,'apple'],[/salmon/i,'salmon'],[/^potato/i,'potato'],[/^salad/i,'romaine'],[/^veg/i,'vegmix'],[/^skyr/i,'skyr'],[/^nuts/i,'walnut'],[/pork/i,'pork'],[/grikiai/i,'buck'],[/^banana/i,'banana'],[/tuna/i,'tuna'],[/eggs/i,'eggs'],[/tortilla/i,'tortilla'],[/^kefir/i,'kefir'],[/^cucumber/i,'cucumber']];
