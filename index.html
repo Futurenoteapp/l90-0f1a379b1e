@@ -202,6 +202,10 @@ details.acc[open] summary .chev{transform:rotate(180deg)}
 @media (max-width:720px){.item{gap:10px;padding:10px 14px}.item .q{display:none}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}.meta .rimi{margin-top:0}.q2{display:inline-block;font-style:normal;font-size:12px;font-weight:650;color:var(--acc);background:var(--accs);padding:1px 7px;border-radius:99px;margin:3px 0 1px}.thumb{width:48px;height:48px}.sgrp h3{padding-left:14px}}
 .rimi{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--acc);text-decoration:none;padding:1px 0}
 .rimi:hover{text-decoration:underline}
+.nalt{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;line-height:1.35;color:#5f5b53;margin-top:3px}
+.nalt svg{width:13px;height:13px;flex:none;margin-top:2px;stroke:#9a8f7c;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nalt b{font-weight:650;color:#3d3a34}
+.item input:checked ~ .t .nalt{opacity:.5}
 .item .q{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .item input:checked ~ .t b{color:var(--ink3);text-decoration:line-through;text-decoration-color:#bdb8ad}
 
@@ -499,7 +503,7 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
       <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Fasting: optional, not needed<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="accbody"><ul>
         <li>Fasting burns no extra fat by itself; only the total food per day matters.</li>
-        <li>Your oats breakfast is a good habit, so keep it. Use fasting only if it makes the day easier, e.g. eat 10:00–20:00 and skip late-night snacks.</li>
+        <li>Your oats breakfast is a good habit, so keep it. Use fasting only if it makes the day easier, e.g. eat 08:30–20:30 and skip late-night snacks.</li>
         <li>Never fast before a heavy leg session; eat 1–3 h before training.</li>
       </ul></div>
     </details>
@@ -826,20 +830,20 @@ renderWeek();renderPanel();
 {const wk=$('#week'),on=wk.querySelector('.day.on');if(on&&wk.scrollWidth>wk.clientWidth)wk.scrollLeft=on.offsetLeft-wk.clientWidth/2+on.offsetWidth/2;}
 
 /* ---------- food ---------- */
-const BF={n:'Breakfast',time:'07:00–09:00',kc:500,items:[['Oats','6 heaped tbsp (≈60 g)'],['Greek yogurt 0–2 %','half a 400 g tub'],['Protein powder','1 scoop'],['Frozen berries','a big handful']],sw:'Swap: 3 eggs + 1 slice rye bread + skyr cup.'};
+const BF={n:'Breakfast',time:'08:45–09:30',kc:500,items:[['Oats','6 heaped tbsp (≈60 g)'],['Greek yogurt 0–2 %','half a 400 g tub'],['Protein powder','1 scoop'],['Frozen berries','a big handful']],sw:'Gym days: eat 1.5 h before training. Swap: 3 eggs + 1 slice rye bread + skyr cup.'};
 const D=[
  {name:'Gym day A',kcal:'≈2,280',p:'≈210 g',c:'≈215 g',f:'≈60 g',meals:[BF,
-  {n:'Lunch',time:'12:00–13:30',kc:730,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Rice','1 cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Swap rice for grikiai any time. Short on time: your quick bowl (100 g dry grikiai + 2 eggs + 80 g tuna + veg).'},
-  {n:'Gym snack',time:'16:00',kc:250,items:[['Liesa varškė','1 pack (≈200 g)'],['Apple','1']],sw:'Swap: skyr cup + banana.'},
+  {n:'Lunch',time:'13:00–13:30',kc:730,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Rice','1 cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Right after gym and sauna. Swap rice for grikiai any time. Short on time: your quick bowl (100 g dry grikiai + 2 eggs + 80 g tuna + veg).'},
+  {n:'Snack',time:'16:00',kc:250,items:[['Liesa varškė','1 pack (≈200 g)'],['Apple','1']],sw:'Swap: skyr cup + banana.'},
   {n:'Dinner',time:'19:00–20:00',kc:555,items:[['Salmon fillet','1 portion (≈150 g)'],['Potatoes','2 small (≈200 g)'],['Veg or big salad','2 fists']],sw:'Salmon up to 4 times a week; other days chicken or pork.'},
   {n:'Evening',time:'21:00',kc:245,items:[['Skyr','1 small cup (≈150 g)'],['Nuts','small palmful']],sw:'Swap: kefir glass + nuts.'}]},
- {name:'Gym day B',kcal:'≈2,260',p:'≈214 g',c:'≈202 g',f:'≈63 g',meals:[{n:'Breakfast (eggs)',time:'07:00–09:00',kc:490,items:[['Eggs, scrambled in a dry pan','3'],['Tortilla wrap','1 large'],['Skyr','1 small cup (≈150 g)'],['Cucumber or cherry tomatoes','a handful']],sw:'Swap: the oats breakfast any day.'},
-  {n:'Lunch',time:'12:00–13:30',kc:690,items:[['Pork tenderloin (cooked)','1.5 palms (≈180 g)'],['Grikiai','1 heaped cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Tenderloin (išpjova) is as lean as chicken.'},
-  {n:'Gym snack',time:'16:00',kc:225,items:[['Protein shake','1 scoop with water'],['Banana','1']],sw:'Easy to carry to the gym.'},
+ {name:'Gym day B',kcal:'≈2,260',p:'≈214 g',c:'≈202 g',f:'≈63 g',meals:[{n:'Breakfast (eggs)',time:'08:45–09:30',kc:490,items:[['Eggs, scrambled in a dry pan','3'],['Tortilla wrap','1 large'],['Skyr','1 small cup (≈150 g)'],['Cucumber or cherry tomatoes','a handful']],sw:'Gym days: eat 1.5 h before training. Swap: the oats breakfast any day.'},
+  {n:'Lunch',time:'13:00–13:30',kc:690,items:[['Pork tenderloin (cooked)','1.5 palms (≈180 g)'],['Grikiai','1 heaped cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Right after gym and sauna. Tenderloin (išpjova) is as lean as chicken.'},
+  {n:'Snack',time:'16:00',kc:225,items:[['Protein shake','1 scoop with water'],['Banana','1']],sw:'Lunch later than 13:30? Have this straight after the gym instead.'},
   {n:'Dinner',time:'19:00–20:00',kc:610,items:[['Chicken breast (cooked)','1.5 palms'],['Rice','¾ cup cooked'],['Veg','2 fists'],['Olive oil','1 tsp']],sw:'Lazy version: half a roasted chicken, skin off.'},
   {n:'Evening',time:'21:00',kc:250,items:[['Skyr','1 small cup'],['Berries + nuts','handful + few']],sw:''}]},
  {name:'Rest day',kcal:'≈2,150',p:'≈185 g',c:'≈208 g',f:'≈63 g',meals:[BF,
-  {n:'Lunch bowl',time:'12:00–13:30',kc:570,items:[['Grikiai, weighed dry','80 g (≈250 g cooked)'],['Boiled eggs','2'],['Tuna in own juice','80 g drained'],['Veg: frozen mix, cucumber or sauerkraut','2 fists']],sw:'Your go-to bowl. Boil 10 eggs at once on Sunday. On gym days use 100 g dry grikiai.'},
+  {n:'Lunch bowl',time:'13:00–13:30',kc:570,items:[['Grikiai, weighed dry','80 g (≈250 g cooked)'],['Boiled eggs','2'],['Tuna in own juice','80 g drained'],['Veg: frozen mix, cucumber or sauerkraut','2 fists']],sw:'Your go-to bowl. Boil 10 eggs at once on Sunday. On gym days use 100 g dry grikiai.'},
   {n:'Snack',time:'16:00',kc:215,items:[['Liesa varškė','1 pack'],['Berries','a handful']],sw:''},
   {n:'Dinner',time:'19:00–20:00',kc:645,items:[['Salmon fillet','1 portion'],['Potatoes','2 small (≈200 g)'],['Veg','2–3 fists'],['Olive oil','2 tsp']],sw:'Less carbs on rest days; more veg instead.'},
   {n:'Evening',time:'21:00',kc:220,items:[['Kefir','1 glass (250 ml)'],['Nuts','small palmful']],sw:''}]},
@@ -866,38 +870,38 @@ const R='/e-parduotuve/lt/produktai/';
 /* [name, Lithuanian, how many, Rimi product id or null, Rimi price (29 Nov), link path] */
 const S=[
  ['Protein','M4 11h16a8 8 0 0 1-16 0z',[
-  ['Chicken breast fillet','Viščiukų krūtinėlių filė RIMI, 500 g','4–5 packs','813427','€3.49','mesa-ir-zuvis-/sviezia-paukstiena/vistiena/visciuku-krutineliu-file-rimi-500-g/p/813427'],
-  ['Pork tenderloin','Atšaldyta kiaulienos išpjova','≈500 g','','€6.99/kg','mesa-ir-zuvis-/sviezia-mesa/kiauliena/atsaldyta-kiaulienos-ispjova-1-kg/p/812455'],
-  ['Salmon fillet, skinless','Lašišų filė be kaulų, be odos, RIMI, 500 g','1 pack','807669','€14.99','mesa-ir-zuvis-/sviezios-zuvys-ir-juru-gerybes/zuvu-file/lasisu-file-be-kaulu-be-odos-rimi-500-g/p/807669'],
-  ['Eggs','Laisvai laikomų vištų kiaušiniai RIMI, 10 vnt.','2 packs (20)','813719','€2.95','pieno-produktai-ir-kiausiniai/kiausiniai/1---laisvai-laikomu-vistu-kiausiniai-/laisvai-laikomu-vistu-kiausiniai-rimi-10-vnt-/p/813719'],
-  ['Tuna in own juice','Smulk. tunas savo sultyse RIMI SMART, 185 g','3 cans','811479','€1.39','mesa-ir-zuvis-/apdorotos-zuvies-gaminiai/konservuota-zuvis-ir-juros-gerybes/smulk-tunas-savo-sultyse-rimi-smart-185-g/p/811479'],
-  ['Whey protein, unflavoured or vanilla','išrūgų baltymai (sports shop; not a "mass gainer")','1 kg / 3–4 weeks','','','']]],
+  ['Chicken breast fillet','Viščiukų krūtinėlių filė RIMI, 500 g','4–5 packs','813427','€3.49','mesa-ir-zuvis-/sviezia-paukstiena/vistiena/visciuku-krutineliu-file-rimi-500-g/p/813427','turkey breast fillet (kalakutienos filė) or chicken inner fillet'],
+  ['Pork tenderloin','Atšaldyta kiaulienos išpjova','≈500 g','','€6.99/kg','mesa-ir-zuvis-/sviezia-mesa/kiauliena/atsaldyta-kiaulienos-ispjova-1-kg/p/812455','chicken or turkey fillet, or pork loin (nugarinė) with fat cut off'],
+  ['Salmon fillet, skinless','Lašišų filė be kaulų, be odos, RIMI, 500 g','1 pack','807669','€14.99','mesa-ir-zuvis-/sviezios-zuvys-ir-juru-gerybes/zuvu-file/lasisu-file-be-kaulu-be-odos-rimi-500-g/p/807669','trout (upėtakis) or mackerel (skumbrė), same omega-3. Cod (menkė) works too: add 1 tsp olive oil'],
+  ['Eggs','Laisvai laikomų vištų kiaušiniai RIMI, 10 vnt.','2 packs (20)','813719','€2.95','pieno-produktai-ir-kiausiniai/kiausiniai/1---laisvai-laikomu-vistu-kiausiniai-/laisvai-laikomu-vistu-kiausiniai-rimi-10-vnt-/p/813719','any brand, size M or L'],
+  ['Tuna in own juice','Smulk. tunas savo sultyse RIMI SMART, 185 g','3 cans','811479','€1.39','mesa-ir-zuvis-/apdorotos-zuvies-gaminiai/konservuota-zuvis-ir-juros-gerybes/smulk-tunas-savo-sultyse-rimi-smart-185-g/p/811479','any tuna in water or own juice (not in oil), or 120 g cooked chicken'],
+  ['Whey protein, unflavoured or vanilla','išrūgų baltymai (sports shop; not a "mass gainer")','1 kg / 3–4 weeks','','','','any whey with 70 g+ protein per 100 g']]],
  ['Dairy','M8 3h8l-1 4v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V7z',[
-  ['Greek yogurt','Graikiškas jogurtas be priedų RIMI, 400 g','4 tubs','808085','€0.52','pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/graikiskas-jogurtas-be-priedu-rimi-400-g/p/808085'],
-  ['Lean curd cheese','Liesa varškė RIMI SMART 0,5 %, 180 g','4 packs','813690','€0.69','pieno-produktai-ir-kiausiniai/varskes-produktai/varske/liesa-varske-rimi-smart-0-5-rieb-180-g/p/813690'],
-  ['Skyr','Jogurtas SALLING SKYR 0,2 %, 1 kg','1 tub','817521','€3.79','pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/jogurtas-salling-skyr-0-2-rieb-1-kg/p/817521'],
-  ['Kefir','Kefyras RIMI SMART 2,5 %, 0,9 kg','1','804862','€0.69','pieno-produktai-ir-kiausiniai/kefyras-rugpienis-ir-pasukos/kefyras/kefyras-rimi-smart-2-5-rieb-0-9-kg/p/804862']]],
+  ['Greek yogurt','Graikiškas jogurtas be priedų RIMI, 400 g','4 tubs','808085','€0.52','pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/graikiskas-jogurtas-be-priedu-rimi-400-g/p/808085','skyr, or any plain 0–2 % yogurt with 8 g+ protein per 100 g'],
+  ['Lean curd cheese','Liesa varškė RIMI SMART 0,5 %, 180 g','4 packs','813690','€0.69','pieno-produktai-ir-kiausiniai/varskes-produktai/varske/liesa-varske-rimi-smart-0-5-rieb-180-g/p/813690','any liesa varškė (0–0.5 %) or grūdėta varškė (cottage cheese)'],
+  ['Skyr','Jogurtas SALLING SKYR 0,2 %, 1 kg','1 tub','817521','€3.79','pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/jogurtas-salling-skyr-0-2-rieb-1-kg/p/817521','Greek yogurt, liesa varškė, or a sugar-free protein yogurt'],
+  ['Kefir','Kefyras RIMI SMART 2,5 %, 0,9 kg','1','804862','€0.69','pieno-produktai-ir-kiausiniai/kefyras-rugpienis-ir-pasukos/kefyras/kefyras-rimi-smart-2-5-rieb-0-9-kg/p/804862','rūgpienis (soured milk) or plain yogurt']]],
  ['Carbs','M8 8a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z',[
-  ['Oats','Pilno grūdo avižiniai dribsniai RIMI, 500 g','1','805618','€1.45','bakaleja/kruopos/dribsniai/pilno-grudo-aviziniai-dribsniai-rimi-500-g/p/805618'],
-  ['Rice','Ilgagrūdžiai ryžiai RIMI BASIC, 800 g','1','804297','€0.87','bakaleja/kruopos/ryziai/ilgagrudziai-ryziai-rimi-basic-800-g/p/804297'],
-  ['Buckwheat','Grikių kruopos EKOFRISA, 800 g','1','129516','€1.69','bakaleja/kruopos/grikiai/grikiu-kruopos-ekofrisa-800-g/p/129516'],
-  ['Potatoes','Bulvės DELIKATESS RIMI, 900 g','2 bags','299238','€2.39','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/bulves/bulves-delikatess-rimi-900-g/p/299238'],
-  ['Whole-grain tortilla wraps','Piln. grūd. tortilijos RIMI PLANET, 370 g','1 pack','811273','€2.89','bakaleja/pasaulio-skoniai/meksikos-virtuve/piln-grud-kviet-tortilijos-rimi-planet-370g/p/811273'],
-  ['Bananas','Bananai Cavendish','5','','€1.29/kg','vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/bananai/bananai-cavendish-20-cm-1kg/p/270939'],
-  ['Apples','Obuoliai ROYAL GALA','5','','€2.29/kg','vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/obuoliai-/obuoliai-royal-gala-1-kg/p/269153']]],
+  ['Oats','Pilno grūdo avižiniai dribsniai RIMI, 500 g','1','805618','€1.45','bakaleja/kruopos/dribsniai/pilno-grudo-aviziniai-dribsniai-rimi-500-g/p/805618','any rolled oats (avižiniai dribsniai) or buckwheat flakes'],
+  ['Rice','Ilgagrūdžiai ryžiai RIMI BASIC, 800 g','1','804297','€0.87','bakaleja/kruopos/ryziai/ilgagrudziai-ryziai-rimi-basic-800-g/p/804297','any rice (basmati, jasmine), or grikiai'],
+  ['Buckwheat','Grikių kruopos EKOFRISA, 800 g','1','129516','€1.69','bakaleja/kruopos/grikiai/grikiu-kruopos-ekofrisa-800-g/p/129516','any brand of grikiai, or rice'],
+  ['Potatoes','Bulvės DELIKATESS RIMI, 900 g','2 bags','299238','€2.39','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/bulves/bulves-delikatess-rimi-900-g/p/299238','loose potatoes, sweet potato, or rice'],
+  ['Whole-grain tortilla wraps','Piln. grūd. tortilijos RIMI PLANET, 370 g','1 pack','811273','€2.89','bakaleja/pasaulio-skoniai/meksikos-virtuve/piln-grud-kviet-tortilijos-rimi-planet-370g/p/811273','2 slices rye bread (ruginė duona) or 1 wholegrain pita'],
+  ['Bananas','Bananai Cavendish','5','','€1.29/kg','vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/bananai/bananai-cavendish-20-cm-1kg/p/270939','any fruit: pear, orange or 2 mandarins'],
+  ['Apples','Obuoliai ROYAL GALA','5','','€2.29/kg','vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/obuoliai-/obuoliai-royal-gala-1-kg/p/269153','pear, orange or 2 mandarins']]],
  ['Veg and fruit','M12 21c-5 0-8-4-8-9 4 0 7 2 8 5 1-3 4-5 8-5 0 5-3 9-8 9z',[
-  ['Frozen vegetable mix','Šaldytų daržovių mišinys HORTEX MEXICO, 400 g','4 bags','224240','€1.59','saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldytos-darzoves-ir-darzoviu-misiniai/saldytu-darzoviu-misinys-hortex-mexico-400-g/p/224240'],
-  ['Frozen blueberries','Greitai užšaldytos šilauogės RIMI, 400 g','2 bags','811169','€3.49','saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldyti-vaisiai-ir-uogos/greitai-uzsaldytos-silauoges-rimi-400-g/p/811169'],
-  ['Cucumber','Lietuviškas ilgavaisis agurkas RIMI','2','975432','€1.19','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/agurkai/lietuviskas-ilgavaisis-agurkas-rimi-1-vnt/p/975432'],
-  ['Cherry tomatoes','Vyšniniai pomidorai RIMI, 250 g','2','295324','€1.69','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/pomidorai/vysniniai-pomidorai-rimi-1-kl-250-g/p/295324'],
-  ['Romaine lettuce','Salotos ROMAN RIMI, 200 g','2','297912','€1.79','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/salotos-ir-ju-misiniai/salotos-roman-rimi-1kl-200-g/p/297912'],
-  ['Sauerkraut','Rauginti kopūstai su morkomis RIMI, 500 g','1','816027','€1.55','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/apdorotos-darzoves/rauginti-kopustai-su-morkomis-rimi-500g/p/816027']]],
+  ['Frozen vegetable mix','Šaldytų daržovių mišinys HORTEX MEXICO, 400 g','4 bags','224240','€1.59','saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldytos-darzoves-ir-darzoviu-misiniai/saldytu-darzoviu-misinys-hortex-mexico-400-g/p/224240','any frozen mix without sauce, broccoli or green beans'],
+  ['Frozen blueberries','Greitai užšaldytos šilauogės RIMI, 400 g','2 bags','811169','€3.49','saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldyti-vaisiai-ir-uogos/greitai-uzsaldytos-silauoges-rimi-400-g/p/811169','any frozen berries or forest-fruit mix'],
+  ['Cucumber','Lietuviškas ilgavaisis agurkas RIMI','2','975432','€1.19','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/agurkai/lietuviskas-ilgavaisis-agurkas-rimi-1-vnt/p/975432','any cucumber, or bell pepper'],
+  ['Cherry tomatoes','Vyšniniai pomidorai RIMI, 250 g','2','295324','€1.69','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/pomidorai/vysniniai-pomidorai-rimi-1-kl-250-g/p/295324','any tomatoes, or bell pepper'],
+  ['Romaine lettuce','Salotos ROMAN RIMI, 200 g','2','297912','€1.79','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/salotos-ir-ju-misiniai/salotos-roman-rimi-1kl-200-g/p/297912','any lettuce, iceberg or a bag of mixed salad'],
+  ['Sauerkraut','Rauginti kopūstai su morkomis RIMI, 500 g','1','816027','€1.55','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/apdorotos-darzoves/rauginti-kopustai-su-morkomis-rimi-500g/p/816027','pickled cucumbers (rauginti agurkai) or fresh cabbage']]],
  ['Extras','M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z',[
-  ['Olive oil','Ypač tyras alyvuogių aliejus RIMI, 1 l','1 / month','808052','€14.99','bakaleja/aliejus-ir-actas/alyvuogiu-aliejus/ypac-tyras-alyvuogiu-aliejus-rimi-1l/p/808052'],
-  ['Walnuts','Graikiniai riešutai RIMI, 150 g','1','812513','€1.89','saldumynai-ir-uzkandziai/dziovinti-vaisiai-ir-riesutai/dziovinti-riesutai-pakuotese/graikiniai-riesutai-rimi-be-kevalui-150-g/p/812513'],
-  ['Sparkling water','Gazuotas mineralinis vanduo RIMI, 1,5 l','as needed','1364649','€0.35','gerimai/vanduo/gazuotas-vanduo/naturalus-gazuot-mineral-vanduo-rimi-1-5l/p/1364649'],
-  ['Creatine monohydrate','Kreatino monohidratas ICONFIT, 300 g','1 / 2 months','1014897','€12.99','bakaleja/funkcinis-maistas/sporto-mityba/kreatino-monohidratas-iconfit-300-g/p/1014897'],
-  ['Light sauces (salsa, mustard)','lengvi padažai','1–2','','',''],
+  ['Olive oil','Ypač tyras alyvuogių aliejus RIMI, 1 l','1 / month','808052','€14.99','bakaleja/aliejus-ir-actas/alyvuogiu-aliejus/ypac-tyras-alyvuogiu-aliejus-rimi-1l/p/808052','rapeseed oil (rapsų aliejus)'],
+  ['Walnuts','Graikiniai riešutai RIMI, 150 g','1','812513','€1.89','saldumynai-ir-uzkandziai/dziovinti-vaisiai-ir-riesutai/dziovinti-riesutai-pakuotese/graikiniai-riesutai-rimi-be-kevalui-150-g/p/812513','almonds or unsalted mixed nuts'],
+  ['Sparkling water','Gazuotas mineralinis vanduo RIMI, 1,5 l','as needed','1364649','€0.35','gerimai/vanduo/gazuotas-vanduo/naturalus-gazuot-mineral-vanduo-rimi-1-5l/p/1364649','any still or sparkling water'],
+  ['Creatine monohydrate','Kreatino monohidratas ICONFIT, 300 g','1 / 2 months','1014897','€12.99','bakaleja/funkcinis-maistas/sporto-mityba/kreatino-monohidratas-iconfit-300-g/p/1014897','any plain creatine monohydrate (skip blends)'],
+  ['Light sauces (salsa, mustard)','lengvi padažai','1–2','','','','tomato passata, or plain yogurt with garlic'],
   ['Spices: paprika, garlic, chicken seasoning','prieskoniai','as needed','','','']]],
 ];
 const IMGU=id=>`https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_limit,f_auto,q_auto,w_160,h_160/d_ecommerce:backend-fallback.png/MAT_${id}_PCE_LT`;
@@ -908,7 +912,7 @@ const IMGB=id=>`https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_lim
 let checked=LS.get('leanShop2',{});
 function renderShop(){
   let n=0,c=0;
-  $('#shoplist').innerHTML=S.map((g,gi)=>`<div class="card sgrp"><h3><span class="ic" style="width:30px;height:30px;border-radius:9px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="${g[1]}"/></svg></span>${g[0]}</h3>${g[2].map((it,ii)=>{const id=gi+'-'+ii;n++;if(checked[id])c++;return `<label class="item"><input type="checkbox" data-id="${id}" ${checked[id]?'checked':''}><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span>${(()=>{const k=SKEYS[S.slice(0,gi).reduce((n,g)=>n+g[2].length,0)+ii],al=ALT[k]||[],can=it[3]||al.length;return `<span class="thumb${can?' zoomable':''}"${can?` data-k="${k}" data-g="${gi}" data-i="${ii}" role="button" aria-label="Compare ${it[0]} across stores"`:''}>${it[3]?`<img loading="lazy" src="${IMGU(it[3])}" alt="">`:al.length?`<img loading="lazy" src="${al[0].img}" alt="">`:`<span class="perkg">${(it[4]||'').includes('/kg')?'by<br>weight':'any<br>brand'}</span>`}${can?'<i class="zm"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i>':''}</span>`})()}<span class="t"><b>${it[0]}</b><small>${it[1]}</small><span class="meta"><em class="q2">${it[2]}</em>${it[4]?`<a class="rimi" href="https://www.rimi.lt${R}${it[5]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Rimi ${it[4]} ↗</a>`:''}</span></span><span class="q">${it[2]}</span></label>`}).join('')}</div>`).join('');
+  $('#shoplist').innerHTML=S.map((g,gi)=>`<div class="card sgrp"><h3><span class="ic" style="width:30px;height:30px;border-radius:9px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="${g[1]}"/></svg></span>${g[0]}</h3>${g[2].map((it,ii)=>{const id=gi+'-'+ii;n++;if(checked[id])c++;return `<label class="item"><input type="checkbox" data-id="${id}" ${checked[id]?'checked':''}><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span>${(()=>{const k=SKEYS[S.slice(0,gi).reduce((n,g)=>n+g[2].length,0)+ii],al=ALT[k]||[],can=it[3]||al.length;return `<span class="thumb${can?' zoomable':''}"${can?` data-k="${k}" data-g="${gi}" data-i="${ii}" role="button" aria-label="Compare ${it[0]} across stores"`:''}>${it[3]?`<img loading="lazy" src="${IMGU(it[3])}" alt="">`:al.length?`<img loading="lazy" src="${al[0].img}" alt="">`:`<span class="perkg">${(it[4]||'').includes('/kg')?'by<br>weight':'any<br>brand'}</span>`}${can?'<i class="zm"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i>':''}</span>`})()}<span class="t"><b>${it[0]}</b><small>${it[1]}</small>${it[6]?`<span class="nalt"><svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><span><b>Not there?</b> ${it[6]}</span></span>`:''}<span class="meta"><em class="q2">${it[2]}</em>${it[4]?`<a class="rimi" href="https://www.rimi.lt${R}${it[5]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Rimi ${it[4]} ↗</a>`:''}</span></span><span class="q">${it[2]}</span></label>`}).join('')}</div>`).join('');
   $$('#shoplist .zoomable').forEach(t=>t.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openProd(+t.dataset.g,+t.dataset.i,t.dataset.k)}));
   $$('#shoplist input').forEach(i=>i.onchange=()=>{checked[i.dataset.id]=i.checked;LS.set('leanShop2',checked);updShop()});
   updShop();
