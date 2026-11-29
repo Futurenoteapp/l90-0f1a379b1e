@@ -174,6 +174,14 @@ details.acc[open] summary .chev{transform:rotate(180deg)}
 .item .t{flex:1;min-width:0}
 .item .t b{font-weight:600;font-size:14.5px;transition:color .25s}
 .item .t small{display:block;font-size:13px;color:#6b6b66}
+.thumb{width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden;color:var(--ink3);transition:opacity .3s,filter .3s}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:4px}
+.perkg{font-size:9px;font-weight:700;line-height:1.2;text-align:center;color:var(--ink3);text-transform:uppercase;letter-spacing:0}
+.item input:checked ~ .thumb{opacity:.45;filter:grayscale(1)}
+.q2{display:none}
+@media (max-width:720px){.item{gap:10px;padding:10px 14px}.item .q{display:none}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}.meta .rimi{margin-top:0}.q2{display:inline-block;font-style:normal;font-size:12px;font-weight:650;color:var(--acc);background:var(--accs);padding:1px 7px;border-radius:99px;margin:3px 0 1px}.thumb{width:48px;height:48px}.sgrp h3{padding-left:14px}}
+.rimi{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--acc);text-decoration:none;padding:1px 0}
+.rimi:hover{text-decoration:underline}
 .item .q{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
 .item input:checked ~ .t b{color:var(--ink3);text-decoration:line-through;text-decoration-color:#bdb8ad}
 
@@ -216,6 +224,76 @@ details.acc[open] summary .chev{transform:rotate(180deg)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.24s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* exercise rows */
+tr.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+tr.tap td{transition:background .2s}
+tr.tap:hover td,tr.tap:active td{background:#fbfaf7}
+td.go{width:44px;padding-left:0;text-align:right}
+.play{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:99px;background:var(--accs);color:var(--acc);transition:transform .3s var(--ease),background .2s}
+tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
+.play svg{width:13px;height:13px;fill:currentColor;stroke:none;margin-left:2px}
+
+/* exercise sheet */
+#scrim{position:fixed;inset:0;z-index:40;background:rgba(18,20,24,.38);opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+#scrim.on{opacity:1;pointer-events:auto}
+#ex{position:fixed;left:0;right:0;bottom:0;top:0;z-index:50;background:var(--bg);transform:translateY(104%);transition:transform .6s var(--ease);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 20px)}
+#ex.on{transform:none}
+#ex.drag{transition:none}
+.exin{max-width:620px;margin:0 auto;padding:0 18px}
+.grab{width:40px;height:5px;border-radius:99px;background:#d6d2c9;margin:2px auto 10px}
+.exbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.exbar .pos{font-size:13px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
+.iconbtn{margin-left:auto;width:38px;height:38px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);cursor:pointer;transition:transform .2s,background .2s}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:18px;height:18px}
+.stage{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:#e9e6df;box-shadow:var(--sh)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:opacity,transform;backface-visibility:hidden}
+.tempo{display:flex;align-items:center;gap:10px;margin-top:10px;padding:0 2px}
+.tbar{flex:1;height:4px;border-radius:99px;background:rgba(0,0,0,.1);position:relative;overflow:hidden}
+.tbar i{position:absolute;inset:0;background:var(--acc);border-radius:99px;transform-origin:left;transform:scaleX(0);will-change:transform,opacity}
+.tlab{font-size:12.5px;font-weight:650;color:var(--ink);min-width:58px;font-variant-numeric:tabular-nums}
+.pp{width:30px;height:30px;border-radius:99px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.pp svg{width:13px;height:13px;fill:currentColor;stroke:none}
+.exh{margin:18px 0 4px;font-size:25px;line-height:1.2}
+.exsub{color:var(--ink2);font-size:14.5px}
+.exchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.exchips .chip{background:var(--card);border:1px solid var(--line);font-size:14px;padding:7px 12px}
+.exchips .chip b{color:var(--ink)}
+.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:12px 0 12px 40px;border-top:1px solid var(--line);font-size:15px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:99px;background:var(--accs);color:var(--acc);font-size:13px;font-weight:700;display:grid;place-items:center}
+.avoid{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--ambers);font-size:14.5px;color:#6b4a12;display:flex;gap:10px}
+.avoid svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--amber)}
+.rest{margin-top:16px;display:flex;align-items:center;gap:14px;padding:14px 16px}
+.ring{position:relative;width:58px;height:58px;flex:none}
+.ring svg{width:58px;height:58px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--acc);stroke-linecap:round}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.rest .rt{flex:1;min-width:0}
+.rest .rt b{display:block;font-size:15px}
+.rest .rt small{color:var(--ink3);font-size:13px}
+.rest.done{animation:pulse 1s var(--ease) 3}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--accs)}}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc2)}
+.exnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.exnav .btn{justify-content:center;padding:12px}
+.exnav .btn:disabled{opacity:.5;pointer-events:none;background:transparent}
+.credit{font-size:12px;color:var(--ink3);margin-top:16px;text-align:center}
+.exbody.swapx{animation:swapIn .45s var(--ease)}
+@media (min-width:900px){
+  #ex{display:flex;align-items:center;justify-content:center;padding:24px;background:transparent;transform:none;opacity:0;pointer-events:none;overflow:hidden;transition:opacity .4s var(--ease)}
+  #ex.on{transform:none;opacity:1;pointer-events:auto}
+  .exin{width:640px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:24px;padding:18px 24px 22px;box-shadow:0 30px 80px rgba(0,0,0,.25);transform:translateY(18px) scale(.97);transition:transform .6s var(--ease)}
+  #ex.on .exin{transform:none}
+  .grab{display:none}
+  .stage{aspect-ratio:auto;height:24vh}
+  .exnav{position:sticky;bottom:-22px;background:var(--bg);padding:12px 0 6px;margin-top:8px}
+  .exnav::before{content:"";position:absolute;left:0;right:0;top:-28px;height:28px;background:linear-gradient(rgba(246,245,241,0),var(--bg));pointer-events:none}
+}
 
 /* responsive */
 @media (max-width:900px){
@@ -386,7 +464,7 @@ details.acc[open] summary .chev{transform:rotate(180deg)}
       <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM7 10V7M12 10V5M17 10V7"/></svg></span>Lazy cooking: 2 preps a week, ~45 min each<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="accbody"><ul>
         <li><b>Sunday and Wednesday.</b> Oven 200 °C (or air fryer 190 °C): 1–1.2 kg chicken breast with salt, paprika, garlic, 20–25 min. Same tray: pork tenderloin, 25 min, rest 5 min, slice.</li>
-        <li>At the same time cook a big pot of rice or grikiai (boil-in-bag pouches are easiest). Keeps 3–4 days in the fridge.</li>
+        <li>At the same time cook a big pot of rice or grikiai. Keeps 3–4 days in the fridge.</li>
         <li>Box it: protein + carb + frozen veg (microwave the veg fresh each day).</li>
         <li>Salmon: oven 200 °C, 12–15 min on baking paper, done in the time it takes to shower.</li>
         <li>No-cook days: ready-roasted chicken from the store's hot counter (skip the skin), canned tuna, varškė, skyr, ready salads.</li>
@@ -425,7 +503,7 @@ details.acc[open] summary .chev{transform:rotate(180deg)}
 <!-- SHOPPING -->
 <section id="shop">
   <div class="shead">
-    <div><h2>Weekly shopping list</h2><p>Enough for 7 days. Lidl, Rimi and IKI all stock these basics; store own brands are fine. Tap to tick off; the list remembers.</p></div>
+    <div><h2>Weekly shopping list</h2><p>Enough for 7 days. Photos and prices are from the Rimi e-shop, checked 29 Nov 2026 (prices change; some may be offers). Lidl and IKI have the same kinds of products. Tap a row to tick it off.</p></div>
   </div>
   <div class="shopbar">
     <div class="sprog"><i id="sprog"></i></div>
@@ -486,6 +564,14 @@ details.acc[open] summary .chev{transform:rotate(180deg)}
   <p class="note-line"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>General plan for a healthy adult (age assumed ~30). Calories are estimates from your height, weight and activity. If you have a medical condition or take medication, check with a doctor first.</p>
 </section>
 
+<div id="scrim"></div>
+<div id="ex" role="dialog" aria-modal="true" aria-label="Exercise"><div class="exin">
+  <div class="grab"></div>
+  <div class="exbar"><span class="pos" id="expos"></span><button class="iconbtn" id="exclose" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="exbody" id="exbody"></div>
+  <div class="exnav"><button class="btn" id="exprev"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Previous</button><button class="btn pri" id="exnext">Next<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <p class="credit">Exercise photos: Free Exercise DB (public domain)</p>
+</div></div>
 </main>
 
 <script>
@@ -532,9 +618,99 @@ function renderWeek(){
 function renderPanel(){
   const w=W[sel];
   $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${w.d} · ${w.t}</h3><p class="faint" style="font-size:14px">${w.focus}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>1–2 reps left</span></div></div>
-  <table><thead><tr><th></th><th>Exercise</th><th>Sets × reps</th></tr></thead><tbody>${w.ex.map((e,i)=>`<tr><td class="n">${i+1}</td><td>${e[0]}${e[2]?`<span class="note">${e[2]}</span>`:''}</td><td class="sr">${e[1]}</td></tr>`).join('')}</tbody></table>
+  <table><thead><tr><th></th><th>Exercise</th><th>Sets × reps</th><th></th></tr></thead><tbody>${w.ex.map((e,i)=>{const t=EX[e[0]];return `<tr${t?` class="tap" data-i="${i}"`:''}><td class="n">${i+1}</td><td>${e[0]}${e[2]?`<span class="note">${e[2]}</span>`:''}</td><td class="sr">${e[1]}</td><td class="go">${t?'<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>':''}</td></tr>`}).join('')}</tbody></table>
   <div class="foot"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px;color:var(--acc)"><path d="M5 12l4 4 10-10"/></svg>${w.after}</div></div>`;
 }
+/* ---------- exercise demos ---------- */
+const EX={
+'Bench press':['Barbell_Bench_Press_-_Medium_Grip','Chest, shoulders, triceps',['Eyes under the bar, feet flat, shoulder blades squeezed together.','Lower the bar slowly to the middle of your chest.','Press up and slightly back until arms are straight.'],'Bouncing the bar off your chest or lifting your hips.',150],
+'Barbell or chest-supported row':['Bent_Over_Barbell_Row','Upper back, lats, biceps',['Hinge forward to about 45°, back flat, bar at the knees.','Pull the bar to your lower ribs, elbows back.','Pause, then lower it under control.'],'Rounding your back or swinging the weight up.',150],
+'Overhead press (barbell or DB)':['Standing_Military_Press','Shoulders, triceps',['Bar on the front of your shoulders, glutes and abs tight.','Press straight up, moving your head back out of the way.','Lock out over your head, then lower to the start.'],'Leaning back to push the weight up.',120],
+'Lat pulldown or pull-ups':['Wide-Grip_Lat_Pulldown','Lats, upper back, biceps',['Grip a bit wider than shoulders, chest up.','Pull the bar to your upper chest, elbows down and back.','Let it rise slowly until your arms are straight.'],'Pulling behind the neck or rocking your body.',90],
+'Pull-ups or lat pulldown':['Pullups','Lats, upper back, biceps',['Hang with straight arms, grip just outside shoulders.','Pull your chest toward the bar, elbows down.','Lower all the way down each rep.'],'Half reps or kicking your legs.',120],
+'Lateral raise':['Side_Lateral_Raise','Side shoulders',['Dumbbells at your sides, slight bend in the elbows.','Raise out to the sides to shoulder height.','Lower slowly, about 2 seconds.'],'Swinging or shrugging the weight up.',75],
+'Triceps pushdown':['Triceps_Pushdown','Triceps',['Elbows pinned to your sides.','Push down until your arms are straight.','Let it back up to about 90° at the elbow.'],'Elbows drifting forward.',75],
+'EZ-bar curl':['EZ-Bar_Curl','Biceps',['Stand tall, elbows at your sides.','Curl the bar up without moving your elbows.','Lower slowly to straight arms.'],'Swinging your back to lift it.',75],
+'Back squat (or hack squat)':['Barbell_Squat','Quads, glutes',['Bar on your upper back, feet shoulder-width.','Sit down between your heels, chest up, knees over toes.','Go to at least parallel, then drive up.'],'Knees caving in or heels lifting.',150],
+'Romanian deadlift':['Romanian_Deadlift','Hamstrings, glutes, lower back',['Stand with the bar, soft knees.','Push your hips back, bar sliding down your thighs.','Stop at a big hamstring stretch, then stand up tall.'],'Rounding your back or squatting the weight down.',150],
+'Leg press':['Leg_Press','Quads, glutes',['Feet shoulder-width in the middle of the plate.','Lower until knees are near 90°, lower back stays on the pad.','Press up without locking your knees hard.'],'Letting your hips roll off the seat at the bottom.',90],
+'Lying or seated leg curl':['Lying_Leg_Curls','Hamstrings',['Pad just above your heels, hips down.','Curl your heels toward your glutes.','Lower slowly, about 2 seconds.'],'Lifting your hips to cheat the weight up.',75],
+'Leg curl':['Seated_Leg_Curl','Hamstrings',['Pad just above your heels, thigh pad snug.','Curl down and back as far as you can.','Return slowly.'],'Rushing the way back up.',75],
+'Standing calf raise':['Standing_Calf_Raises','Calves',['Balls of your feet on the edge, heels hanging.','Rise up as high as you can and squeeze.','Lower into a deep stretch and pause 1 second.'],'Bouncing at the bottom.',60],
+'Ab wheel or plank':['Ab_Roller','Abs, core',['Kneel, hands on the wheel under your shoulders.','Roll forward slowly, keeping your back flat.','Pull back with your abs, not your arms.'],'Letting your lower back sag.',60],
+'Incline walk or outdoor walk':['Walking_Treadmill','Fat burning, heart',['Incline 8–12 %, speed 4.5–5.5 km/h.','Stand tall, arms swinging, no holding the rails.','You should be able to talk in short sentences.'],'Holding the rails, which cancels most of the effort.',0],
+'Incline walk #3 (or outdoor walk)':['Walking_Treadmill','Fat burning, heart',['Incline 8–12 %, speed 4.5–5.5 km/h.','Stand tall, arms swinging, no holding the rails.','You should be able to talk in short sentences.'],'Holding the rails, which cancels most of the effort.',0],
+'Incline walk':['Walking_Treadmill','Fat burning, heart',['Incline 8–12 %, speed 4.5–5.5 km/h.','Stand tall, arms swinging, no holding the rails.','Or bike intervals: 8 × 30 s hard / 90 s easy.'],'Holding the rails, which cancels most of the effort.',0],
+'Mobility routine':['Kneeling_Hip_Flexor','Hips, posture after sitting',['Kneel on one knee, other foot forward.','Squeeze the glute of the back leg and shift forward gently.','Hold 30 s per side, then 15 glute bridges.'],'Arching your lower back instead of tucking the hips.',0],
+'Incline dumbbell press':['Incline_Dumbbell_Press','Upper chest, shoulders',['Bench at about 30°, dumbbells at chest level.','Press up and slightly together.','Lower slowly until you feel a chest stretch.'],'Setting the bench too steep; it becomes a shoulder press.',120],
+'Seated cable row':['Seated_Cable_Rows','Mid back, lats',['Sit tall, knees slightly bent.','Pull the handle to your belly, squeeze your shoulder blades.','Let your arms go long without rounding your back.'],'Rocking back and forth to move the weight.',90],
+'Seated dumbbell shoulder press':['Dumbbell_Shoulder_Press','Shoulders, triceps',['Sit with back support, dumbbells at ear height.','Press up until arms are nearly straight.','Lower back to ear height under control.'],'Arching your back off the pad.',90],
+'Cable or machine chest fly':['Butterfly','Chest',['Sit tall, slight bend in the elbows.','Bring your hands together in a wide hug.','Open slowly until you feel a stretch.'],'Bending the elbows more to turn it into a press.',75],
+'Rear-delt fly or face pull':['Face_Pull','Rear shoulders, upper back, posture',['Rope at face height, thumbs pointing back.','Pull toward your face, hands ending beside your ears.','Return slowly.'],'Using too much weight and leaning back.',75],
+'Face pull':['Face_Pull','Rear shoulders, upper back, posture',['Rope at face height, thumbs pointing back.','Pull toward your face, hands ending beside your ears.','Return slowly.'],'Using too much weight and leaning back.',75],
+'Curl + triceps superset':['Hammer_Curls','Biceps, forearms (then triceps)',['Curl with palms facing each other, elbows still.','Lower slowly, then go straight to pushdowns.','Rest after both exercises, not between.'],'Swinging the dumbbells.',75],
+'Deadlift or trap-bar deadlift':['Barbell_Deadlift','Glutes, hamstrings, back, grip',['Bar over mid-foot, grip just outside your knees.','Chest up, back flat, push the floor away.','Stand tall, then lower the bar the same path.'],'Rounding your lower back or jerking the bar.',180],
+'Bulgarian split squat':['Split_Squat_with_Dumbbells','Quads, glutes',['Rear foot on a bench, front foot a big step forward.','Lower straight down until the back knee nearly touches.','Push through the front heel to stand.'],'Front knee caving in.',90],
+'Hip thrust':['Barbell_Hip_Thrust','Glutes',['Upper back on a bench, bar over your hips (use a pad).','Drive your hips up until your body is flat, chin tucked.','Squeeze 1 second at the top, lower slowly.'],'Arching your lower back at the top.',90],
+'Leg extension':['Leg_Extensions','Quads',['Pad on your shins, knees in line with the pivot.','Straighten your legs and squeeze 1 second.','Lower slowly.'],'Kicking the weight up fast.',75],
+'Hanging knee or leg raise':['Hanging_Leg_Raise','Lower abs',['Hang with straight arms, no swinging.','Lift your knees (or straight legs) by curling your hips up.','Lower slowly.'],'Swinging to get momentum.',60],
+'Incline dumbbell curl':['Incline_Dumbbell_Curl','Biceps (long head)',['Lie back on an incline bench, arms hanging.','Curl up without moving your shoulders.','Lower all the way down.'],'Shoulders rolling forward.',60],
+'Overhead triceps extension':['Cable_Rope_Overhead_Triceps_Extension','Triceps (long head)',['Face away from the cable, rope behind your head.','Straighten your arms forward and up.','Bend back slowly into a stretch.'],'Elbows flaring wide.',60],
+'Push-ups':['Pushups','Chest, triceps, core',['Hands just wider than shoulders, body straight.','Lower your chest to just above the floor.','Push up to straight arms.'],'Hips sagging or piking up.',60],
+};
+let exDay=0,exIdx=0,exRaf=0,exPlay=true,exT0=0,exPaused=0,restEnd=0,restDur=0,restRaf=0;
+const IMG=id=>[`ex/${id}_0.jpg`,`ex/${id}_1.jpg`];
+const fmtS=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function exList(){return W[exDay].ex.map((e,i)=>({e,i})).filter(x=>EX[x.e[0]])}
+function renderEx(anim){
+  const L=exList(), k=L.findIndex(x=>x.i===exIdx), cur=L[k], e=cur.e, t=EX[e[0]], [a,b]=IMG(t[0]);
+  $('#expos').textContent=`${W[exDay].d} · ${W[exDay].t} · ${k+1} of ${L.length}`;
+  $('#exprev').disabled=k===0; $('#exnext').disabled=k===L.length-1;
+  stopRest();
+  $('#exbody').className='exbody'+(anim?' swapx':'');
+  $('#exbody').innerHTML=`<div class="stage" id="stage"><img id="ia" src="${a}" alt=""><img id="ib" src="${b}" alt="" style="opacity:0"></div><div class="tempo"><button class="pp" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span class="tlab" id="tlab">Start</span><div class="tbar"><i id="tbar"></i></div></div>
+  <h2 class="exh">${e[0]}</h2><p class="exsub">${t[1]}</p>
+  <div class="exchips"><span class="chip"><b>${e[1]}</b></span>${t[4]?`<span class="chip">Rest <b>${fmtS(t[4])}</b></span>`:''}<span class="chip">1–2 reps left</span></div>
+  <ol class="steps">${t[2].map(x=>`<li>${x}</li>`).join('')}</ol>
+  <div class="avoid"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"/></svg><span><b>Avoid:</b> ${t[3]}</span></div>
+  ${t[4]?`<div class="card rest" id="rest"><div class="ring"><svg viewBox="0 0 58 58"><circle class="bg" cx="29" cy="29" r="25"/><circle class="fg" id="rfg" cx="29" cy="29" r="25" stroke-dasharray="157.1" stroke-dashoffset="0"/></svg><span id="rnum">${fmtS(t[4])}</span></div><div class="rt"><b id="rtitle">Rest timer</b><small id="rsub">Tap start after each set</small></div><button class="btn pri" id="rbtn">Start</button></div>`:''}`;
+  $('#pp').onclick=()=>{exPlay=!exPlay;if(exPlay){exT0+=performance.now()-exPaused;loopEx()}else{exPaused=performance.now();cancelAnimationFrame(exRaf)}$('#pp').innerHTML=exPlay?'<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>'};
+  if($('#rbtn'))$('#rbtn').onclick=()=>restEnd?stopRest():startRest(t[4]);
+  exPlay=true;cancelAnimationFrame(exRaf);
+  const ia=$('#ia'),ib=$('#ib');Promise.all([ia,ib].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(()=>{if($('#ia')!==ia)return;exT0=performance.now();if(RM){$('.tempo').style.display='none';return}loopEx()});
+  L.forEach(x=>{if(Math.abs(L.indexOf(x)-k)===1)IMG(EX[x.e[0]][0]).forEach(u=>{new Image().src=u})});
+}
+/* one cycle: hold start, ease to finish, hold, ease back. Continuous, never stepped. */
+const CYC=4200, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function phase(u){const ease=x=>.5-.5*Math.cos(Math.PI*x);if(u<.3)return 0;if(u<.5)return ease((u-.3)/.2);if(u<.8)return 1;return 1-ease((u-.8)/.2)}
+function loopEx(){
+  const ia=$('#ia'),ib=$('#ib'),bar=$('#tbar'),lab=$('#tlab');if(!ib)return;
+  const u=((performance.now()-exT0)%CYC)/CYC, p=phase(u), z=1.035-.025*p;
+  ib.style.opacity=p.toFixed(3);ia.style.transform=ib.style.transform=`scale(${z.toFixed(4)})`;
+  bar.style.transform=`scaleX(${u.toFixed(4)})`;bar.style.opacity=(u>.96?(1-u)/.04:u<.04?u/.04:1).toFixed(3);
+  const L=u<.5?'Start':u<.8?'Finish':'Return'; if(lab.textContent!==L)lab.textContent=L;
+  exRaf=requestAnimationFrame(loopEx);
+}
+function startRest(sec){restDur=sec;restEnd=performance.now()+sec*1000;$('#rbtn').textContent='Stop';$('#rtitle').textContent='Resting';$('#rsub').textContent='Next set when it hits 0:00';$('#rest').classList.remove('done');tickRest()}
+function tickRest(){const left=Math.max(0,(restEnd-performance.now())/1000);$('#rnum').textContent=fmtS(Math.ceil(left));$('#rfg').style.strokeDashoffset=(157.1*(1-left/restDur)).toFixed(1);
+  if(left<=0){restEnd=0;$('#rbtn').textContent='Again';$('#rtitle').textContent='Go: next set';$('#rsub').textContent='Rest is over';$('#rest').classList.add('done');if(navigator.vibrate)navigator.vibrate([200,100,200]);return}
+  restRaf=requestAnimationFrame(tickRest)}
+function stopRest(){cancelAnimationFrame(restRaf);if(restEnd&&$('#rbtn')){restEnd=0;const s=restDur;$('#rbtn').textContent='Start';$('#rnum').textContent=fmtS(s);$('#rfg').style.strokeDashoffset=0;$('#rtitle').textContent='Rest timer';$('#rsub').textContent='Tap start after each set'}restEnd=0}
+function openEx(day,i){exDay=day;exIdx=i;renderEx(false);exSc().scrollTop=0;$('#ex').style.transform='';$('#scrim').classList.add('on');$('#ex').classList.add('on');document.documentElement.style.overflow='hidden'}
+function closeEx(){$('#ex').classList.remove('on');$('#ex').style.transform='';$('#scrim').classList.remove('on');document.documentElement.style.overflow='';stopRest();setTimeout(()=>cancelAnimationFrame(exRaf),600)}
+function stepEx(d){const L=exList(),k=L.findIndex(x=>x.i===exIdx)+d;if(L[k]){exIdx=L[k].i;renderEx(true);exSc().scrollTo({top:0,behavior:'smooth'})}}
+function exSc(){return innerWidth>=900?$('.exin'):$('#ex')}
+$('#ex').addEventListener('click',e=>{if(e.target.id==='ex')closeEx()});
+$('#exclose').onclick=closeEx;$('#scrim').onclick=closeEx;$('#exprev').onclick=()=>stepEx(-1);$('#exnext').onclick=()=>stepEx(1);
+addEventListener('keydown',e=>{if(!$('#ex').classList.contains('on'))return;if(e.key==='Escape')closeEx();if(e.key==='ArrowRight')stepEx(1);if(e.key==='ArrowLeft')stepEx(-1)});
+/* swipe down from the top of the sheet to close (phones) */
+(()=>{const ex=$('#ex');let y0=null,dy=0;
+ ex.addEventListener('touchstart',e=>{if(innerWidth>=900||ex.scrollTop>0){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+ ex.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0){ex.classList.add('drag');ex.style.transform=`translateY(${dy}px)`}},{passive:true});
+ ex.addEventListener('touchend',()=>{if(y0===null)return;ex.classList.remove('drag');if(dy>120)closeEx();else ex.style.transform='';y0=null});
+})();
+$('#panel').addEventListener('click',e=>{const tr=e.target.closest('tr.tap');if(tr)openEx(sel,+tr.dataset.i)});
+
 renderWeek();renderPanel();
 {const wk=$('#week'),on=wk.querySelector('.day.on');if(on&&wk.scrollWidth>wk.clientWidth)wk.scrollLeft=on.offsetLeft-wk.clientWidth/2+on.offsetWidth/2;}
 
@@ -568,49 +744,54 @@ segb.forEach((b,i)=>b.onclick=()=>renderFood(i));
 renderFood(0);
 
 /* ---------- shopping ---------- */
+const R='/e-parduotuve/lt/produktai/';
+/* [name, Lithuanian, how many, Rimi product id or null, Rimi price (29 Nov), link path] */
 const S=[
  ['Protein','M4 11h16a8 8 0 0 1-16 0z',[
-  ['Chicken breast fillet','vištienos krūtinėlės filė','2–2.5 kg'],
-  ['Pork tenderloin','kiaulienos išpjova','1 piece (≈500 g)'],
-  ['Salmon fillet, fresh or frozen','lašišos filė','4 portions'],
-  ['Eggs','kiaušiniai','10'],
-  ['Tuna in own juice','tunas savo sultyse','3 cans'],
-  ['Whey protein (if running low)','išrūgų baltymai','1 kg tub / 3–4 weeks']]],
+  ['Chicken breast fillet','Viščiukų krūtinėlių filė RIMI, 500 g','4–5 packs','813427','€3.49','mesa-ir-zuvis-/sviezia-paukstiena/vistiena/visciuku-krutineliu-file-rimi-500-g/p/813427'],
+  ['Pork tenderloin','Atšaldyta kiaulienos išpjova','≈500 g','','€6.99/kg','mesa-ir-zuvis-/sviezia-mesa/kiauliena/atsaldyta-kiaulienos-ispjova-1-kg/p/812455'],
+  ['Salmon fillet, skinless','Lašišų filė be kaulų, be odos, RIMI, 500 g','1 pack','807669','€14.99','mesa-ir-zuvis-/sviezios-zuvys-ir-juru-gerybes/zuvu-file/lasisu-file-be-kaulu-be-odos-rimi-500-g/p/807669'],
+  ['Eggs','Laisvai laikomų vištų kiaušiniai RIMI, 10 vnt.','10','813719','€2.95','pieno-produktai-ir-kiausiniai/kiausiniai/1---laisvai-laikomu-vistu-kiausiniai-/laisvai-laikomu-vistu-kiausiniai-rimi-10-vnt-/p/813719'],
+  ['Tuna in own juice','Smulk. tunas savo sultyse RIMI SMART, 185 g','3 cans','811479','€1.39','mesa-ir-zuvis-/apdorotos-zuvies-gaminiai/konservuota-zuvis-ir-juros-gerybes/smulk-tunas-savo-sultyse-rimi-smart-185-g/p/811479'],
+  ['Whey protein, unflavoured or vanilla','išrūgų baltymai (sports shop; not a "mass gainer")','1 kg / 3–4 weeks','','','']]],
  ['Dairy','M8 3h8l-1 4v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V7z',[
-  ['Greek yogurt 0–2 %','graikiškas jogurtas','4 × 400 g'],
-  ['Lean curd cheese','liesa varškė','4 packs'],
-  ['Skyr','skyr','5 cups or 2 big tubs'],
-  ['Kefir','kefyras','1 L']]],
+  ['Greek yogurt','Graikiškas jogurtas be priedų RIMI, 400 g','4 tubs','808085','€0.52','pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/graikiskas-jogurtas-be-priedu-rimi-400-g/p/808085'],
+  ['Lean curd cheese','Liesa varškė RIMI SMART 0,5 %, 180 g','4 packs','813690','€0.69','pieno-produktai-ir-kiausiniai/varskes-produktai/varske/liesa-varske-rimi-smart-0-5-rieb-180-g/p/813690'],
+  ['Skyr','Jogurtas SALLING SKYR 0,2 %, 1 kg','1 tub','817521','€3.79','pieno-produktai-ir-kiausiniai/jogurtai-ir-desertai/jogurtai-be-pagardu/jogurtas-salling-skyr-0-2-rieb-1-kg/p/817521'],
+  ['Kefir','Kefyras RIMI SMART 2,5 %, 0,9 kg','1','804862','€0.69','pieno-produktai-ir-kiausiniai/kefyras-rugpienis-ir-pasukos/kefyras/kefyras-rimi-smart-2-5-rieb-0-9-kg/p/804862']]],
  ['Carbs','M8 8a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z',[
-  ['Oats','avižiniai dribsniai','500 g'],
-  ['Rice (boil-in-bag is easiest)','ryžiai (virimo maišeliuose)','1 kg'],
-  ['Buckwheat (boil-in-bag)','grikiai (virimo maišeliuose)','1 pack'],
-  ['Potatoes','bulvės','1.5 kg'],
-  ['Large tortilla wraps','tortilijos','1 pack'],
-  ['Bananas and apples','bananai, obuoliai','5 + 5']]],
+  ['Oats','Pilno grūdo avižiniai dribsniai RIMI, 500 g','1','805618','€1.45','bakaleja/kruopos/dribsniai/pilno-grudo-aviziniai-dribsniai-rimi-500-g/p/805618'],
+  ['Rice','Ilgagrūdžiai ryžiai RIMI BASIC, 800 g','1','804297','€0.87','bakaleja/kruopos/ryziai/ilgagrudziai-ryziai-rimi-basic-800-g/p/804297'],
+  ['Buckwheat','Grikių kruopos EKOFRISA, 800 g','1','129516','€1.69','bakaleja/kruopos/grikiai/grikiu-kruopos-ekofrisa-800-g/p/129516'],
+  ['Potatoes','Bulvės DELIKATESS RIMI, 900 g','2 bags','299238','€2.39','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/bulves/bulves-delikatess-rimi-900-g/p/299238'],
+  ['Whole-grain tortilla wraps','Piln. grūd. tortilijos RIMI PLANET, 370 g','1 pack','811273','€2.89','bakaleja/pasaulio-skoniai/meksikos-virtuve/piln-grud-kviet-tortilijos-rimi-planet-370g/p/811273'],
+  ['Bananas','Bananai Cavendish','5','','€1.29/kg','vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/bananai/bananai-cavendish-20-cm-1kg/p/270939'],
+  ['Apples','Obuoliai ROYAL GALA','5','','€2.29/kg','vaisiai-darzoves-ir-geles/vaisiai-ir-uogos/obuoliai-/obuoliai-royal-gala-1-kg/p/269153']]],
  ['Veg and fruit','M12 21c-5 0-8-4-8-9 4 0 7 2 8 5 1-3 4-5 8-5 0 5-3 9-8 9z',[
-  ['Frozen vegetable mix','šaldytų daržovių mišinys','4 bags'],
-  ['Frozen berries','šaldytos uogos','2 bags'],
-  ['Cucumbers and tomatoes','agurkai, pomidorai','for salads'],
-  ['Salad mix','salotų mišinys','2 bags'],
-  ['Sauerkraut','rauginti kopūstai','1 pack']]],
+  ['Frozen vegetable mix','Šaldytų daržovių mišinys HORTEX MEXICO, 400 g','4 bags','224240','€1.59','saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldytos-darzoves-ir-darzoviu-misiniai/saldytu-darzoviu-misinys-hortex-mexico-400-g/p/224240'],
+  ['Frozen blueberries','Greitai užšaldytos šilauogės RIMI, 400 g','2 bags','811169','€3.49','saldytas-maistas/saldytos-darzoves-vaisiai-ir-uogos/saldyti-vaisiai-ir-uogos/greitai-uzsaldytos-silauoges-rimi-400-g/p/811169'],
+  ['Cucumber','Lietuviškas ilgavaisis agurkas RIMI','2','975432','€1.19','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/agurkai/lietuviskas-ilgavaisis-agurkas-rimi-1-vnt/p/975432'],
+  ['Cherry tomatoes','Vyšniniai pomidorai RIMI, 250 g','2','295324','€1.69','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/pomidorai/vysniniai-pomidorai-rimi-1-kl-250-g/p/295324'],
+  ['Romaine lettuce','Salotos ROMAN RIMI, 200 g','2','297912','€1.79','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/salotos-ir-ju-misiniai/salotos-roman-rimi-1kl-200-g/p/297912'],
+  ['Sauerkraut','Rauginti kopūstai su morkomis RIMI, 500 g','1','816027','€1.55','vaisiai-darzoves-ir-geles/darzoves-ir-grybai/apdorotos-darzoves/rauginti-kopustai-su-morkomis-rimi-500g/p/816027']]],
  ['Extras','M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z',[
-  ['Olive oil','alyvuogių aliejus','1 bottle / month'],
-  ['Light sauces (salsa, sweet chili, mustard)','lengvi padažai','1–2'],
-  ['Nuts (unsalted)','riešutai','200 g'],
-  ['Spices: paprika, garlic, chicken seasoning','prieskoniai','as needed'],
-  ['Zero drinks, sparkling water','gazuotas vanduo','as needed'],
-  ['Creatine monohydrate','kreatinas','1 tub / 2–3 months']]],
+  ['Olive oil','Ypač tyras alyvuogių aliejus RIMI, 1 l','1 / month','808052','€14.99','bakaleja/aliejus-ir-actas/alyvuogiu-aliejus/ypac-tyras-alyvuogiu-aliejus-rimi-1l/p/808052'],
+  ['Walnuts','Graikiniai riešutai RIMI, 150 g','1','812513','€1.89','saldumynai-ir-uzkandziai/dziovinti-vaisiai-ir-riesutai/dziovinti-riesutai-pakuotese/graikiniai-riesutai-rimi-be-kevalui-150-g/p/812513'],
+  ['Sparkling water','Gazuotas mineralinis vanduo RIMI, 1,5 l','as needed','1364649','€0.35','gerimai/vanduo/gazuotas-vanduo/naturalus-gazuot-mineral-vanduo-rimi-1-5l/p/1364649'],
+  ['Creatine monohydrate','Kreatino monohidratas ICONFIT, 300 g','1 / 2 months','1014897','€12.99','bakaleja/funkcinis-maistas/sporto-mityba/kreatino-monohidratas-iconfit-300-g/p/1014897'],
+  ['Light sauces (salsa, mustard)','lengvi padažai','1–2','','',''],
+  ['Spices: paprika, garlic, chicken seasoning','prieskoniai','as needed','','','']]],
 ];
-let checked=LS.get('leanShop',{});
+const IMGU=id=>`https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_limit,f_auto,q_auto,w_160,h_160/d_ecommerce:backend-fallback.png/MAT_${id}_PCE_LT`;
+let checked=LS.get('leanShop2',{});
 function renderShop(){
   let n=0,c=0;
-  $('#shoplist').innerHTML=S.map((g,gi)=>`<div class="card sgrp"><h3><span class="ic" style="width:30px;height:30px;border-radius:9px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="${g[1]}"/></svg></span>${g[0]}</h3>${g[2].map((it,ii)=>{const id=gi+'-'+ii;n++;if(checked[id])c++;return `<label class="item"><input type="checkbox" data-id="${id}" ${checked[id]?'checked':''}><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span class="t"><b>${it[0]}</b><small>${it[1]}</small></span><span class="q">${it[2]}</span></label>`}).join('')}</div>`).join('');
-  $$('#shoplist input').forEach(i=>i.onchange=()=>{checked[i.dataset.id]=i.checked;LS.set('leanShop',checked);updShop()});
+  $('#shoplist').innerHTML=S.map((g,gi)=>`<div class="card sgrp"><h3><span class="ic" style="width:30px;height:30px;border-radius:9px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="${g[1]}"/></svg></span>${g[0]}</h3>${g[2].map((it,ii)=>{const id=gi+'-'+ii;n++;if(checked[id])c++;return `<label class="item"><input type="checkbox" data-id="${id}" ${checked[id]?'checked':''}><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span class="thumb">${it[3]?`<img loading="lazy" src="${IMGU(it[3])}" alt="">`:`<span class="perkg">${it[4].includes('/kg')?'by<br>weight':'any<br>brand'}</span>`}</span><span class="t"><b>${it[0]}</b><small>${it[1]}</small><span class="meta"><em class="q2">${it[2]}</em>${it[4]?`<a class="rimi" href="https://www.rimi.lt${R}${it[5]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Rimi ${it[4]} ↗</a>`:''}</span></span><span class="q">${it[2]}</span></label>`}).join('')}</div>`).join('');
+  $$('#shoplist input').forEach(i=>i.onchange=()=>{checked[i.dataset.id]=i.checked;LS.set('leanShop2',checked);updShop()});
   updShop();
 }
 function updShop(){const all=$$('#shoplist input'),c=all.filter(i=>i.checked).length;$('#scount').textContent=`${c} of ${all.length} in the basket`;$('#sprog').style.width=(all.length?c/all.length*100:0)+'%'}
-$('#sreset').onclick=()=>{checked={};LS.set('leanShop',checked);$$('#shoplist input').forEach(i=>i.checked=false);updShop()};
+$('#sreset').onclick=()=>{checked={};LS.set('leanShop2',checked);$$('#shoplist input').forEach(i=>i.checked=false);updShop()};
 renderShop();
 
 /* ---------- timeline (relative dates) ---------- */
