@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f5f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lean 90">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Lean to 90 kg · Plan</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#16181d; --ink2:#4b5160; --ink3:#7d8391;
+  --line:#e6e3dc; --soft:#efede7; --acc:#1f6f5c; --acc2:#2b8a72; --accs:#e3f1ec;
+  --amber:#b7791f; --ambers:#fbf1df; --blue:#2f5fb3; --blues:#e7eefb;
+  --r:16px; --sh:0 1px 2px rgba(20,20,30,.04),0 8px 24px rgba(20,20,30,.05);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+@media (min-width:1100px){body{zoom:1.15}}
+@media (min-width:1440px){body{zoom:1.3}}
+@media (min-width:1800px){body{zoom:1.45}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{letter-spacing:-.02em;margin:0}
+h2{font-size:26px;line-height:1.2}
+h3{font-size:18px}
+p{margin:0}
+.muted{color:var(--ink2)} .faint{color:var(--ink3)}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.top{padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;white-space:nowrap}
+.dot{width:28px;height:28px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:#fff}
+.dot svg{width:16px;height:16px}
+nav.tabs{position:relative;display:flex;gap:2px;margin-left:auto;background:var(--soft);padding:4px;border-radius:12px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{position:relative;z-index:1;padding:7px 14px;border-radius:9px;color:var(--ink2);text-decoration:none;font-size:14px;font-weight:550;white-space:nowrap;transition:color .25s}
+nav.tabs a.on{color:var(--ink)}
+.pill{position:absolute;z-index:0;top:4px;height:calc(100% - 8px);background:#fff;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:left .45s var(--ease),width .45s var(--ease)}
+
+/* hero */
+.hero{padding:44px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--acc);background:var(--accs);padding:5px 11px;border-radius:99px}
+.hero h1{font-size:40px;line-height:1.1;margin:14px 0 10px}
+.hero p.lead{font-size:18px;color:var(--ink2);max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.stat .k{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.stat .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:13.5px;color:var(--ink2)}
+
+/* progress journey */
+.journey{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.jtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.track{position:relative;height:10px;background:var(--soft);border-radius:99px;margin:18px 0 10px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:99px;transition:width 1.6s var(--ease)}
+.jlabels{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+/* sections */
+section{padding:46px 0 4px;scroll-margin-top:70px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.shead p{color:var(--ink2);max-width:620px;margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.pad{padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* rules */
+.rule{display:flex;gap:14px;align-items:flex-start;padding:18px 20px}
+.ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--accs);color:var(--acc)}
+.ic.a{background:var(--ambers);color:var(--amber)} .ic.b{background:var(--blues);color:var(--blue)}
+.rule h3{font-size:16px;margin-bottom:3px}
+.rule p{font-size:14.5px;color:var(--ink2)}
+
+@media (min-width:1100px){.tips{grid-template-columns:repeat(4,1fr);gap:12px}.tips .rule{flex-direction:column;gap:10px;padding:16px}.tips .rule p{font-size:13.5px}}
+/* week strip */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 10px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .35s var(--ease),border-color .25s,box-shadow .35s var(--ease),background .25s}
+.day:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.day .dn{font-size:12px;font-weight:650;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.day .dt{font-weight:650;font-size:14.5px;margin-top:4px;line-height:1.25}
+.day .tag{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--ink2)}
+.day.lift .tag{background:var(--accs);color:var(--acc)}
+.day.opt .tag{background:var(--ambers);color:var(--amber)}
+.day.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.today-chip{font-size:10.5px;font-weight:700;color:#fff;background:var(--acc);padding:1px 6px;border-radius:99px;margin-left:4px;vertical-align:1px}
+
+/* workout panel */
+.panel{margin-top:14px;overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph .meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:550;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--ink2)}
+.chip svg{width:15px;height:15px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:650;text-align:left;padding:11px 22px;border-bottom:1px solid var(--line)}
+td{padding:12px 22px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{color:var(--ink3);width:34px;padding-right:0}
+td .note{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+td.sr{white-space:nowrap;font-weight:600}
+.swap{animation:swapIn .5s var(--ease)}
+@keyframes swapIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.foot{padding:14px 22px;background:#fbfaf7;border-top:1px solid var(--line);font-size:14px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start}
+
+/* accordions */
+details.acc{border-top:1px solid var(--line)}
+details.acc:first-of-type{border-top:0}
+details.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 22px;font-weight:600}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .chev{margin-left:auto;transition:transform .35s var(--ease);color:var(--ink3)}
+details.acc[open] summary .chev{transform:rotate(180deg)}
+.accbody{padding:0 22px 18px;color:var(--ink2);font-size:15px}
+.accbody ul{margin:0;padding-left:18px}
+.accbody li{margin:4px 0}
+
+/* meals */
+.seg{display:inline-flex;background:var(--soft);padding:4px;border-radius:12px;position:relative}
+.seg button{position:relative;z-index:1;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);padding:8px 14px;border-radius:9px;cursor:pointer;transition:color .25s}
+.seg button.on{color:var(--ink)}
+.seg .pill{top:4px}
+.mealtot{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 14px}
+.mt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:110px}
+.mt .k{font-size:12px;color:var(--ink3);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.mt .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.meals{columns:2;column-gap:12px}
+.meals .meal{break-inside:avoid;margin-bottom:12px;display:block}
+.meal{padding:16px 18px}
+.meal .mh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.meal .time{font-size:12.5px;color:var(--ink3);font-weight:600}
+.meal .kc{margin-left:auto;font-size:13px;font-weight:650;color:var(--acc);background:var(--accs);padding:2px 9px;border-radius:99px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meal ul{list-style:none;margin:0;padding:0}
+.meal li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px dashed var(--line);font-size:14.5px}
+.meal li:first-child{border-top:0}
+.meal li span:first-child{flex:1;min-width:0}
+.meal li span:last-child{color:var(--ink2);text-align:right;white-space:nowrap}
+.meal .swapline{font-size:13.5px;color:#6b6b66;margin-top:8px}
+
+/* hand guide */
+.hands{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hand{padding:16px}
+.hand b{display:block;font-size:15px;margin:8px 0 2px}
+.hand span{font-size:13.5px;color:var(--ink2)}
+
+/* shopping */
+.shopbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.sprog{flex:1;min-width:180px;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.sprog i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .5s var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;font-weight:600;color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--soft)} .btn:active{transform:scale(.97)}
+.btn svg{width:16px;height:16px}
+.shop{columns:2;column-gap:14px}
+.sgrp{break-inside:avoid;margin-bottom:14px}
+.sgrp h3{display:flex;align-items:center;gap:10px;padding:16px 18px 8px;font-size:16px}
+.item{display:flex;align-items:center;gap:12px;padding:9px 18px;cursor:pointer;user-select:none;border-top:1px solid var(--line);transition:background .2s}
+.item:hover{background:#fbfaf7}
+.item input{position:absolute;opacity:0;pointer-events:none}
+.box{width:22px;height:22px;border-radius:7px;border:1.6px solid #cfcbc2;display:grid;place-items:center;flex:none;transition:all .25s var(--ease)}
+.box svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s var(--ease) .05s}
+.item input:checked + .box{background:var(--acc);border-color:var(--acc)}
+.item input:checked + .box svg{stroke-dashoffset:0}
+.item .t{flex:1;min-width:0}
+.item .t b{font-weight:600;font-size:14.5px;transition:color .25s}
+.item .t small{display:block;font-size:13px;color:#6b6b66}
+.item .q{font-size:13px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item input:checked ~ .t b{color:var(--ink3);text-decoration:line-through;text-decoration-color:#bdb8ad}
+
+/* timeline */
+.tl{position:relative;padding:6px 0}
+.tli{display:grid;grid-template-columns:170px 18px 1fr;gap:14px;align-items:start;padding:10px 0}
+.tli .when b{display:block;font-size:15px}
+.tli .when small{color:var(--ink3);font-size:13px}
+.node{width:14px;height:14px;border-radius:99px;border:2.5px solid var(--acc);background:var(--card);margin-top:4px;position:relative}
+.node::after{content:"";position:absolute;left:50%;top:14px;width:2px;height:58px;background:var(--line);transform:translateX(-50%)}
+.tli:last-child .node::after{display:none}
+.tli.goal .node{background:var(--acc)}
+.tli.hol .node{border-color:var(--amber)}
+.tli .what b{font-size:15px}
+.tli .what p{font-size:14px;color:var(--ink2)}
+.kg{font-variant-numeric:tabular-nums;font-weight:700}
+
+/* check-in */
+.ci{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.inputs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0}
+.field label{display:block;font-size:12px;font-weight:650;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;text-align:center}
+.field input{width:100%;font:inherit;font-size:16px;font-weight:600;text-align:center;padding:10px 4px;border:1.5px solid var(--line);border-radius:11px;background:#fbfaf7;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.field input::-webkit-outer-spin-button,.field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--accs);background:#fff}
+.lastw{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lastw .field{width:150px}
+.lastw .field label{text-align:left}
+.verdict{padding:20px 22px;border-radius:var(--r);background:var(--soft);transition:background .4s}
+.verdict .vk{font-size:12.5px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.verdict .vv{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.verdict p{color:var(--ink2);font-size:15px}
+.verdict.good{background:var(--accs)} .verdict.slow{background:var(--ambers)} .verdict.fast{background:var(--blues)}
+.adj{margin-top:14px}
+.adj li{margin:6px 0}
+
+.note-line{font-size:13.5px;color:var(--ink3);margin:26px 0 50px;display:flex;gap:8px;align-items:flex-start}
+
+/* load-in motion (no scroll trigger, so nothing stays hidden) */
+.rise{animation:rise .8s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}.d4{animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* responsive */
+@media (max-width:900px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hands{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  .ci{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .top .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;gap:10px}
+  nav.tabs{margin-left:0;width:100%}
+  .hero{padding-top:28px}
+  .hero h1{font-size:31px}
+  .hero p.lead{font-size:16.5px}
+  h2{font-size:23px}
+  .grid2{grid-template-columns:1fr}
+  .meals{columns:1}
+  .tips{grid-template-columns:1fr 1fr;gap:10px}
+  .tips .rule{flex-direction:column;gap:8px;padding:14px}
+  .tips .rule h3{font-size:14.5px}
+  .tips .rule p{font-size:13px}
+  .tips .ic{width:34px;height:34px;border-radius:10px}
+  .week{padding-right:40px;scroll-padding-inline:20px}
+  .mealtot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .week{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .stat .v{font-size:23px;white-space:nowrap}
+  .day .tag{white-space:nowrap;font-size:11px}
+  .shop{columns:1}
+  .week{grid-template-columns:repeat(7,minmax(86px,1fr));overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .day{scroll-snap-align:start}
+  th,td{padding-left:16px;padding-right:16px}
+  .ph,.foot{padding-left:16px;padding-right:16px}
+  .inputs{grid-template-columns:repeat(4,1fr)}
+  .tli{grid-template-columns:112px 16px 1fr;gap:10px}
+  .node::after{height:72px}
+}
+@media (max-width:360px){
+  .wrap{padding:0 14px}
+  .stats{gap:8px}
+  .stat{padding:13px 14px}
+  .stat .v{font-size:23px}
+  .hands{grid-template-columns:1fr 1fr;gap:8px}
+  .tli{grid-template-columns:96px 14px 1fr}
+  td.n{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12M4 9v6M20 9v6M2 11v2M22 11v2"/></svg></span>Lean to 90</div>
+    <nav class="tabs" id="tabs">
+      <span class="pill" id="tabpill"></span>
+      <a href="#plan" class="on">Plan</a>
+      <a href="#training">Training</a>
+      <a href="#food">Food</a>
+      <a href="#shop">Shopping</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#checkin">Check-in</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- PLAN -->
+<section id="plan" class="hero">
+  <span class="eyebrow rise"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M12 3v18M3 12h18" /></svg>Fat loss, muscle kept · starts Mon 30 Nov</span>
+  <h1 class="rise d1">95.1 kg → 90 kg, lean and strong</h1>
+  <p class="lead rise d2">Lift heavy, walk a lot, eat high protein at a steady deficit. Simple meals, hand portions, no weighing everything.</p>
+
+  <div class="stats rise d3">
+    <div class="stat"><div class="k">Daily food</div><div class="v">≈2,250</div><div class="s">kcal (2,100 on rest days)</div></div>
+    <div class="stat"><div class="k">Protein</div><div class="v">190–220 g</div><div class="s">40–60 g in every main meal</div></div>
+    <div class="stat"><div class="k">Steps</div><div class="v">9–10k</div><div class="s">every day, desk breaks</div></div>
+    <div class="stat"><div class="k">Pace</div><div class="v">0.5–0.8</div><div class="s">kg per week after week 1</div></div>
+  </div>
+
+  <div class="journey rise d4">
+    <div class="jtop">
+      <h3>Your progress</h3>
+      <span class="faint" id="jnote">Enter weigh-ins in Check-in to move the bar</span>
+    </div>
+    <div class="track"><div class="fill" id="jfill"></div></div>
+    <div class="jlabels"><span>Start 95.1 kg</span><span id="jnow">Now 95.1 kg</span><span>Goal 90.0 kg</span></div>
+  </div>
+
+  <div class="grid2 tips" style="margin-top:14px">
+    <div class="card rule"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></div><div><h3>Keep lifting heavy</h3><p>Heavy weights are what tell your body to keep its muscle while you eat less. Same 4–5 gym days, same strength focus.</p></div></div>
+    <div class="card rule"><div class="ic a"><svg class="i" viewBox="0 0 24 24"><path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M10 15l-2 6"/></svg></div><div><h3>Walk more than you think</h3><p>You sit a lot, so daily steps are your biggest fat-loss lever. 9–10k a day plus 3 incline walks a week.</p></div></div>
+    <div class="card rule"><div class="ic b"><svg class="i" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg></div><div><h3>Protein in every meal</h3><p>Chicken, Greek yogurt, varškė, salmon, pork, eggs. Fill half the plate with veg. Rice, grikiai or potatoes in a fist-sized portion.</p></div></div>
+    <div class="card rule"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5z"/></svg></div><div><h3>Sleep 7–8 hours</h3><p>Short sleep makes you hungrier and weaker in the gym. Fixed bedtime, phone away 30 min before.</p></div></div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="shead">
+    <div><h2>Training week</h2><p>Upper / lower split, 4 lifting days plus an optional 5th. Tap a day to see the session.</p></div>
+  </div>
+
+  <div class="week" id="week"></div>
+
+  <div class="card panel" id="panel"></div>
+
+  <div class="card" style="margin-top:14px">
+    <details class="acc" open>
+      <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M4 19l5-6 4 3 7-9"/></svg></span>How to progress (the rule that keeps muscle)<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li><b>Stop each set with 1–2 reps left.</b> Hard, but no grinding to failure on big lifts.</li>
+        <li><b>Double progression:</b> when you hit the top of the rep range on every set, add the smallest weight step next time (2.5 kg on bars, 1–2 kg on dumbbells).</li>
+        <li><b>Rest</b> 2–3 min on the first two lifts, 60–90 s on the rest.</li>
+        <li><b>Goal while dieting:</b> keep your weights the same or slowly rising. If your main lifts drop two weeks in a row, check sleep and protein first, then add 150 kcal.</li>
+        <li>Warm up with 2–3 lighter sets on the first exercise; they don't count.</li>
+      </ul></div>
+    </details>
+    <details class="acc">
+      <summary><span class="ic a" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M3 20l18-8M3 20h18"/></svg></span>Incline walking settings<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li><b>3 times a week, 25–35 min</b>: after Upper A, after Upper B, and on Wednesday or Sunday.</li>
+        <li>Incline 8–12 %, speed 4.5–5.5 km/h. Start lower in week 1. Don't hold the rails; slow down instead.</li>
+        <li>You should be able to talk in short sentences. If you can't, it's too hard.</li>
+        <li>Not after leg days: it eats into leg recovery.</li>
+      </ul></div>
+    </details>
+    <details class="acc">
+      <summary><span class="ic b" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Desk-day routine (you sit a lot)<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li>Every 45–60 min: stand up, walk 3–5 min, refill water. A timer helps.</li>
+        <li>Take calls walking. A 15-min walk after lunch and dinner adds ~3k steps.</li>
+        <li>5 min daily: hip-flexor stretch 2×30 s per side, doorway chest stretch, 15 glute bridges, 10 cat-cows.</li>
+        <li>Water: 2.5–3.5 L a day. Coffee is fine; keep it black or with a splash of milk.</li>
+      </ul></div>
+    </details>
+    <details class="acc">
+      <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Fasting: optional, not needed<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li>Fasting burns no extra fat by itself; only the total food per day matters.</li>
+        <li>Your oats breakfast is a good habit, so keep it. Use fasting only if it makes the day easier, e.g. eat 10:00–20:00 and skip late-night snacks.</li>
+        <li>Never fast before a heavy leg session; eat 1–3 h before training.</li>
+      </ul></div>
+    </details>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <div class="shead">
+    <div><h2>What to eat</h2><p>Three day types to rotate. Portions by hand, cup or pack; numbers are approximate on purpose.</p></div>
+    <div class="seg" id="seg"><span class="pill" id="segpill"></span><button data-d="0" class="on">Gym day A</button><button data-d="1">Gym day B</button><button data-d="2">Rest day</button></div>
+  </div>
+
+  <div class="mealtot" id="mealtot"></div>
+  <div class="meals" id="meals"></div>
+
+  <h3 style="margin:28px 0 12px">Portion guide, no scale needed</h3>
+  <div class="hands">
+    <div class="card hand"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M7 11V6a1.5 1.5 0 0 1 3 0v5M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V12M16 11a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a1.5 1.5 0 0 1 2.5-1.6L7 14"/></svg></div><b>Protein: 1.5 palms</b><span>≈ 180 g cooked meat or fish, or half a 500 g raw pack</span></div>
+    <div class="card hand"><div class="ic a"><svg class="i" viewBox="0 0 24 24"><path d="M8 8a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z"/><path d="M8 12h8"/></svg></div><b>Carbs: 1 fist</b><span>≈ 1 cup cooked rice or grikiai, or 2 medium potatoes</span></div>
+    <div class="card hand"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 21c-5 0-8-4-8-9 4 0 7 2 8 5 1-3 4-5 8-5 0 5-3 9-8 9zM12 17V7M12 7c0-2 1-3 3-4"/></svg></div><b>Veg: 2 fists</b><span>≈ half a frozen veg bag or a big salad bowl</span></div>
+    <div class="card hand"><div class="ic b"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/></svg></div><b>Fat: 1 thumb</b><span>≈ 2 tsp olive oil or a small palmful of nuts</span></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <details class="acc" open>
+      <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M4 10h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM7 10V7M12 10V5M17 10V7"/></svg></span>Lazy cooking: 2 preps a week, ~45 min each<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li><b>Sunday and Wednesday.</b> Oven 200 °C (or air fryer 190 °C): 1–1.2 kg chicken breast with salt, paprika, garlic, 20–25 min. Same tray: pork tenderloin, 25 min, rest 5 min, slice.</li>
+        <li>At the same time cook a big pot of rice or grikiai (boil-in-bag pouches are easiest). Keeps 3–4 days in the fridge.</li>
+        <li>Box it: protein + carb + frozen veg (microwave the veg fresh each day).</li>
+        <li>Salmon: oven 200 °C, 12–15 min on baking paper, done in the time it takes to shower.</li>
+        <li>No-cook days: ready-roasted chicken from the store's hot counter (skip the skin), canned tuna, varškė, skyr, ready salads.</li>
+      </ul></div>
+    </details>
+    <details class="acc">
+      <summary><span class="ic a" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M3 11h18M5 11l1 9h12l1-9M9 7l3-4 3 4"/></svg></span>Eating out or ordering in<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li>Pick grilled meat or fish + salad or rice: šašlykai, a chicken rice bowl, grilled salmon, poke with double protein.</li>
+        <li>Sauces on the side. Skip fries, or share them.</li>
+        <li>Cepelinai, kibinai, pizza: fine once a week as one meal, then back to normal the next meal. No "saving up" by skipping protein.</li>
+        <li>Alcohol: max 1–2 drinks, choose light beer or wine; it slows fat loss and recovery.</li>
+      </ul></div>
+    </details>
+    <details class="acc">
+      <summary><span class="ic b" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M10 3h4M12 3v3M8 6h8l-1 15H9z"/></svg></span>Supplements worth having<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li><b>Whey protein</b>: easy 25 g protein when a meal falls short.</li>
+        <li><b>Creatine monohydrate 3–5 g daily</b>, any time. Helps you keep strength in a deficit (may add ~1 kg water early on; that's not fat).</li>
+        <li><b>Vitamin D in winter</b>: there is very little sun in Lithuania now. Ask a doctor or pharmacist for your dose.</li>
+        <li>Fish oil only if you eat salmon less than twice a week.</li>
+      </ul></div>
+    </details>
+    <details class="acc">
+      <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M12 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 12 3zM9 21h6"/></svg></span>When you're hungry<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li>More veg first: cucumbers, tomatoes, sauerkraut (rauginti kopūstai), frozen veg are almost free.</li>
+        <li>Extra protein next: skyr, varškė or a shake.</li>
+        <li>Sparkling water, zero drinks and black coffee help in the afternoon dip.</li>
+        <li>Evening hunger: kefir or skyr with cinnamon instead of sweets.</li>
+      </ul></div>
+    </details>
+  </div>
+</section>
+
+<!-- SHOPPING -->
+<section id="shop">
+  <div class="shead">
+    <div><h2>Weekly shopping list</h2><p>Enough for 7 days. Lidl, Rimi and IKI all stock these basics; store own brands are fine. Tap to tick off; the list remembers.</p></div>
+  </div>
+  <div class="shopbar">
+    <div class="sprog"><i id="sprog"></i></div>
+    <span class="faint" id="scount">0 of 0</span>
+    <button class="btn" id="sreset"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>New week</button>
+  </div>
+  <div class="shop" id="shoplist"></div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="shead">
+    <div><h2>Timeline to 90 kg</h2><p>Expected Sunday weights. Real weight jumps around day to day; the trend is what counts. 90 kg most likely lands in the second half of January.</p></div>
+  </div>
+  <div class="card pad"><div class="tl" id="tl"></div></div>
+  <div class="card" style="margin-top:14px">
+    <details class="acc" open>
+      <summary><span class="ic a" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></span>Christmas and New Year without losing the progress<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="accbody"><ul>
+        <li><b>Kūčios (24 Dec)</b> is mostly fish and vegetables: eat herring, fish and salads freely, small portions of the rest. That's a good day.</li>
+        <li><b>25–26 Dec:</b> eat normally (about 2,900 kcal), keep a protein food in every meal, take a long walk each day. You'll hold your weight, not lose it, and that's the plan.</li>
+        <li><b>31 Dec:</b> train in the morning, light day until dinner, choose drinks you enjoy most and stop at 2–3.</li>
+        <li>The scale may show +1–2 kg after the holidays: mostly salt and water, gone in 3–5 days of the normal plan. No crash dieting.</li>
+      </ul></div>
+    </details>
+  </div>
+</section>
+
+<!-- CHECK-IN -->
+<section id="checkin">
+  <div class="shead">
+    <div><h2>Sunday check-in</h2><p>Weigh every morning after the toilet, before food. On Sunday compare this week's average with last week's.</p></div>
+  </div>
+  <div class="ci">
+    <div class="card pad">
+      <h3>This week's weigh-ins (kg)</h3>
+      <div class="inputs" id="inputs"></div>
+      <div class="lastw">
+        <div class="field"><label for="lastavg">Last week's average</label><input id="lastavg" type="number" step="0.1" inputmode="decimal" placeholder="95.1"></div>
+        <span class="faint" style="font-size:13.5px;flex:1;min-width:160px">Week 1: use 95.1. Your numbers stay saved in this browser.</span>
+      </div>
+    </div>
+    <div class="verdict" id="verdict">
+      <div class="vk">This week</div>
+      <div class="vv" id="vv">Waiting for weigh-ins</div>
+      <p id="vp">Enter at least 3 mornings to see your weekly change and what to adjust.</p>
+    </div>
+  </div>
+  <div class="card pad adj">
+    <h3 style="margin-bottom:8px">Adjustment rules</h3>
+    <ul class="muted" style="margin:0;padding-left:18px">
+      <li>Losing <b>0.5–1.0 kg a week</b>: change nothing.</li>
+      <li>Losing <b>less than 0.5 kg</b> two weeks in a row: add 2k steps a day, or drop the evening snack (about −200 kcal).</li>
+      <li>Losing <b>more than 1.2 kg a week</b> after week 1, or strength dropping: add a fist of carbs at lunch. Faster than that costs muscle.</li>
+      <li>Also measure your waist at the belly button every Sunday. Waist down while weight stalls is still fat loss.</li>
+    </ul>
+  </div>
+  <p class="note-line"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>General plan for a healthy adult (age assumed ~30). Calories are estimates from your height, weight and activity. If you have a medical condition or take medication, check with a doctor first.</p>
+</section>
+
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- pills (tabs + segmented) ---------- */
+function movePill(pill,el){if(!el)return;pill.style.left=el.offsetLeft+'px';pill.style.width=el.offsetWidth+'px'}
+const tabpill=$('#tabpill'), tabs=$$('#tabs a');
+function setTab(a){tabs.forEach(t=>t.classList.toggle('on',t===a));movePill(tabpill,a);const nv=$('#tabs');if(nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}
+tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));window.scrollTo({top:t.getBoundingClientRect().top+scrollY-(innerWidth<=720?110:70),behavior:'smooth'});}));
+const secs=$$('main section');
+function onScroll(){
+  $('#top').classList.toggle('scrolled',scrollY>8);
+  let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*0.35)cur=s});
+  if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=secs[secs.length-1];
+  const a=tabs.find(t=>t.getAttribute('href')==='#'+cur.id); if(a&&!a.classList.contains('on'))setTab(a);
+}
+addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- training ---------- */
+const W=[
+ {d:'Mon',t:'Upper A',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Heavy chest, back, shoulders',ex:[
+  ['Bench press','4 × 5–7','Main lift, 2–3 min rest'],['Barbell or chest-supported row','4 × 6–8',''],['Overhead press (barbell or DB)','3 × 6–8',''],['Lat pulldown or pull-ups','3 × 8–10',''],['Lateral raise','3 × 12–15','Light, slow'],['Triceps pushdown','2 × 10–12',''],['EZ-bar curl','2 × 10–12','']],after:'Then incline walk 25 min (8–12 %, 4.5–5.5 km/h).'},
+ {d:'Tue',t:'Lower A',k:'lift',tag:'Lift',time:'60 min',focus:'Squat focus',ex:[
+  ['Back squat (or hack squat)','4 × 5–7','Main lift, 2–3 min rest'],['Romanian deadlift','3 × 6–8','Feel the hamstrings'],['Leg press','3 × 10–12',''],['Lying or seated leg curl','3 × 10–12',''],['Standing calf raise','3 × 10–15','Pause at the bottom'],['Ab wheel or plank','3 × 8–12 / 40 s','']],after:'No incline walk today. Normal daily steps are enough.'},
+ {d:'Wed',t:'Rest + walk',k:'rest',tag:'Active rest',time:'30–35 min',focus:'Recovery and steps',ex:[
+  ['Incline walk #3 (or outdoor walk)','30–35 min','Easy pace, talk-able'],['Mobility routine','5–10 min','Hip flexors, chest, glute bridges'],['Steps','9–10k','Spread over the day']],after:'Good day for food prep #2.'},
+ {d:'Thu',t:'Upper B',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Volume: incline press and back width',ex:[
+  ['Incline dumbbell press','4 × 8–10','Main lift'],['Pull-ups or lat pulldown','4 × 6–10','Add weight when 10 is easy'],['Seated cable row','3 × 10–12',''],['Seated dumbbell shoulder press','3 × 8–10',''],['Cable or machine chest fly','2 × 12–15',''],['Rear-delt fly or face pull','3 × 12–15','Good for desk posture'],['Curl + triceps superset','2 × 12 each','']],after:'Then incline walk 25 min.'},
+ {d:'Fri',t:'Lower B',k:'lift',tag:'Lift',time:'60 min',focus:'Hinge focus',ex:[
+  ['Deadlift or trap-bar deadlift','3 × 4–6','Main lift, 3 min rest'],['Bulgarian split squat','3 × 8–10 / leg',''],['Hip thrust','3 × 8–10',''],['Leg extension','3 × 12–15',''],['Leg curl','3 × 10–12',''],['Hanging knee or leg raise','3 × 10–15','']],after:'No incline walk today.'},
+ {d:'Sat',t:'Day 5 (optional)',k:'opt',tag:'Optional',time:'45 + 30 min',focus:'Shoulders, arms, conditioning',ex:[
+  ['Lateral raise','4 × 12–15',''],['Face pull','3 × 15',''],['Incline dumbbell curl','3 × 10–12',''],['Overhead triceps extension','3 × 10–12',''],['Push-ups','2 × near max',''],['Incline walk','30 min','Or bike: 8 × 30 s hard / 90 s easy']],after:'Skip it if you are tired or sleeping badly; 4 days is enough.'},
+ {d:'Sun',t:'Rest',k:'rest',tag:'Rest',time:'Easy day',focus:'Long walk, food prep, check-in',ex:[
+  ['Long walk outside','45–60 min','Daylight helps sleep and mood'],['Food prep #1','45 min','See Food › Lazy cooking'],['Sunday check-in','2 min','Weekly average + waist']],after:'Plan the week: when you train and when you prep.'},
+];
+const todayIdx=(new Date().getDay()+6)%7;
+let sel=todayIdx;
+function renderWeek(){
+  $('#week').innerHTML=W.map((w,i)=>`<button class="day ${w.k==='lift'?'lift':w.k==='opt'?'opt':''} ${i===sel?'on':''}" data-i="${i}"><div class="dn">${w.d}${i===todayIdx?'<span class="today-chip">Today</span>':''}</div><div class="dt">${w.t}</div><span class="tag">${w.tag}</span></button>`).join('');
+  $$('#week .day').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;renderWeek();renderPanel()});
+}
+function renderPanel(){
+  const w=W[sel];
+  $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${w.d} · ${w.t}</h3><p class="faint" style="font-size:14px">${w.focus}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>1–2 reps left</span></div></div>
+  <table><thead><tr><th></th><th>Exercise</th><th>Sets × reps</th></tr></thead><tbody>${w.ex.map((e,i)=>`<tr><td class="n">${i+1}</td><td>${e[0]}${e[2]?`<span class="note">${e[2]}</span>`:''}</td><td class="sr">${e[1]}</td></tr>`).join('')}</tbody></table>
+  <div class="foot"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px;color:var(--acc)"><path d="M5 12l4 4 10-10"/></svg>${w.after}</div></div>`;
+}
+renderWeek();renderPanel();
+{const wk=$('#week'),on=wk.querySelector('.day.on');if(on&&wk.scrollWidth>wk.clientWidth)wk.scrollLeft=on.offsetLeft-wk.clientWidth/2+on.offsetWidth/2;}
+
+/* ---------- food ---------- */
+const BF={n:'Breakfast',time:'07:00–09:00',kc:500,items:[['Oats','6 heaped tbsp (≈60 g)'],['Greek yogurt 0–2 %','half a 400 g tub'],['Protein powder','1 scoop'],['Frozen berries','a big handful']],sw:'Swap: 3 eggs + 1 slice rye bread + skyr cup.'};
+const D=[
+ {name:'Gym day A',kcal:'≈2,280',p:'≈210 g',c:'≈215 g',f:'≈60 g',meals:[BF,
+  {n:'Lunch',time:'12:00–13:30',kc:730,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Rice','1 cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Swap rice for grikiai any time.'},
+  {n:'Snack (pre/post gym)',time:'16:00',kc:250,items:[['Liesa varškė','1 pack (≈200 g)'],['Apple','1']],sw:'Swap: skyr cup + banana.'},
+  {n:'Dinner',time:'19:00–20:00',kc:555,items:[['Salmon fillet','1 portion (≈150 g)'],['Potatoes','2 small (≈200 g)'],['Veg or big salad','2 fists']],sw:'Salmon up to 4 times a week; other days chicken or pork.'},
+  {n:'Evening',time:'21:00',kc:245,items:[['Skyr','1 small cup (≈150 g)'],['Nuts','small palmful']],sw:'Swap: kefir glass + nuts.'}]},
+ {name:'Gym day B',kcal:'≈2,270',p:'≈225 g',c:'≈220 g',f:'≈52 g',meals:[BF,
+  {n:'Lunch',time:'12:00–13:30',kc:690,items:[['Pork tenderloin (cooked)','1.5 palms (≈180 g)'],['Grikiai','1 heaped cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Tenderloin (išpjova) is as lean as chicken.'},
+  {n:'Snack (pre/post gym)',time:'16:00',kc:225,items:[['Protein shake','1 scoop with water'],['Banana','1']],sw:'Easy to carry to the gym.'},
+  {n:'Dinner',time:'19:00–20:00',kc:610,items:[['Chicken breast (cooked)','1.5 palms'],['Rice','¾ cup cooked'],['Veg','2 fists'],['Olive oil','1 tsp']],sw:'Lazy version: half a roasted chicken, skin off.'},
+  {n:'Evening',time:'21:00',kc:250,items:[['Skyr','1 small cup'],['Berries + nuts','handful + few']],sw:''}]},
+ {name:'Rest day',kcal:'≈2,115',p:'≈190 g',c:'≈180 g',f:'≈67 g',meals:[BF,
+  {n:'Lunch (no-cook)',time:'12:00–13:30',kc:535,items:[['Tuna in own juice','1 can, drained'],['Boiled eggs','2'],['Tortilla wrap','1 large'],['Salad veg + light sauce','1 fist + 1 tbsp']],sw:'Eggs: boil 10 at once on Sunday.'},
+  {n:'Snack',time:'16:00',kc:215,items:[['Liesa varškė','1 pack'],['Berries','a handful']],sw:''},
+  {n:'Dinner',time:'19:00–20:00',kc:645,items:[['Salmon fillet','1 portion'],['Grikiai','¾ cup cooked'],['Veg','2–3 fists'],['Olive oil','2 tsp']],sw:'Less carbs on rest days; more veg instead.'},
+  {n:'Evening',time:'21:00',kc:220,items:[['Kefir','1 glass (250 ml)'],['Nuts','small palmful']],sw:''}]},
+];
+const segpill=$('#segpill'), segb=$$('#seg button');
+function renderFood(i){
+  segb.forEach((b,j)=>b.classList.toggle('on',j===i));movePill(segpill,segb[i]);
+  const d=D[i];
+  $('#mealtot').innerHTML=[['Calories',d.kcal],['Protein',d.p],['Carbs',d.c],['Fat',d.f]].map(x=>`<div class="mt swap"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');
+  $('#meals').innerHTML=d.meals.map((m,k)=>`<div class="card meal swap" style="animation-delay:${k*40}ms"><div class="mh"><h3 style="font-size:16px">${m.n}</h3><span class="time">${m.time}</span><span class="kc">≈${m.kc} kcal</span></div><ul>${m.items.map(it=>`<li><span>${it[0]}</span><span>${it[1]}</span></li>`).join('')}</ul>${m.sw?`<div class="swapline">${m.sw}</div>`:''}</div>`).join('');
+}
+segb.forEach((b,i)=>b.onclick=()=>renderFood(i));
+renderFood(0);
+
+/* ---------- shopping ---------- */
+const S=[
+ ['Protein','M4 11h16a8 8 0 0 1-16 0z',[
+  ['Chicken breast fillet','vištienos krūtinėlės filė','2–2.5 kg'],
+  ['Pork tenderloin','kiaulienos išpjova','1 piece (≈500 g)'],
+  ['Salmon fillet, fresh or frozen','lašišos filė','4 portions'],
+  ['Eggs','kiaušiniai','10'],
+  ['Tuna in own juice','tunas savo sultyse','3 cans'],
+  ['Whey protein (if running low)','išrūgų baltymai','1 kg tub / 3–4 weeks']]],
+ ['Dairy','M8 3h8l-1 4v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V7z',[
+  ['Greek yogurt 0–2 %','graikiškas jogurtas','4 × 400 g'],
+  ['Lean curd cheese','liesa varškė','4 packs'],
+  ['Skyr','skyr','5 cups or 2 big tubs'],
+  ['Kefir','kefyras','1 L']]],
+ ['Carbs','M8 8a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z',[
+  ['Oats','avižiniai dribsniai','500 g'],
+  ['Rice (boil-in-bag is easiest)','ryžiai (virimo maišeliuose)','1 kg'],
+  ['Buckwheat (boil-in-bag)','grikiai (virimo maišeliuose)','1 pack'],
+  ['Potatoes','bulvės','1.5 kg'],
+  ['Large tortilla wraps','tortilijos','1 pack'],
+  ['Bananas and apples','bananai, obuoliai','5 + 5']]],
+ ['Veg and fruit','M12 21c-5 0-8-4-8-9 4 0 7 2 8 5 1-3 4-5 8-5 0 5-3 9-8 9z',[
+  ['Frozen vegetable mix','šaldytų daržovių mišinys','4 bags'],
+  ['Frozen berries','šaldytos uogos','2 bags'],
+  ['Cucumbers and tomatoes','agurkai, pomidorai','for salads'],
+  ['Salad mix','salotų mišinys','2 bags'],
+  ['Sauerkraut','rauginti kopūstai','1 pack']]],
+ ['Extras','M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z',[
+  ['Olive oil','alyvuogių aliejus','1 bottle / month'],
+  ['Light sauces (salsa, sweet chili, mustard)','lengvi padažai','1–2'],
+  ['Nuts (unsalted)','riešutai','200 g'],
+  ['Spices: paprika, garlic, chicken seasoning','prieskoniai','as needed'],
+  ['Zero drinks, sparkling water','gazuotas vanduo','as needed'],
+  ['Creatine monohydrate','kreatinas','1 tub / 2–3 months']]],
+];
+let checked=LS.get('leanShop',{});
+function renderShop(){
+  let n=0,c=0;
+  $('#shoplist').innerHTML=S.map((g,gi)=>`<div class="card sgrp"><h3><span class="ic" style="width:30px;height:30px;border-radius:9px"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="${g[1]}"/></svg></span>${g[0]}</h3>${g[2].map((it,ii)=>{const id=gi+'-'+ii;n++;if(checked[id])c++;return `<label class="item"><input type="checkbox" data-id="${id}" ${checked[id]?'checked':''}><span class="box"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><span class="t"><b>${it[0]}</b><small>${it[1]}</small></span><span class="q">${it[2]}</span></label>`}).join('')}</div>`).join('');
+  $$('#shoplist input').forEach(i=>i.onchange=()=>{checked[i.dataset.id]=i.checked;LS.set('leanShop',checked);updShop()});
+  updShop();
+}
+function updShop(){const all=$$('#shoplist input'),c=all.filter(i=>i.checked).length;$('#scount').textContent=`${c} of ${all.length} in the basket`;$('#sprog').style.width=(all.length?c/all.length*100:0)+'%'}
+$('#sreset').onclick=()=>{checked={};LS.set('leanShop',checked);$$('#shoplist input').forEach(i=>i.checked=false);updShop()};
+renderShop();
+
+/* ---------- timeline (relative dates) ---------- */
+const MS=86400000, today=new Date();today.setHours(0,0,0,0);
+function rel(d){const n=Math.round((d-today)/MS);if(n===0)return'Today';if(n===1)return'Tomorrow';if(n===-1)return'Yesterday';if(n>1)return n<14?`In ${n} days`:`In ${Math.round(n/7)} weeks`;return -n<14?`${-n} days ago`:`${Math.round(-n/7)} weeks ago`}
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const T=[
+ ['2026-11-30','Start','95.1 kg','Day 1: first weigh-in, first Upper A.',''],
+ ['2026-12-06','Week 1 check-in','≈93.5–94 kg','Biggest drop: part water and less food in the gut. Normal.',''],
+ ['2026-12-13','Week 2','≈92.8–93.2 kg','Real fat-loss pace starts: about 0.5–0.8 kg a week.',''],
+ ['2026-12-20','Week 3','≈92–92.5 kg','Last full week before the holidays.',''],
+ ['2026-12-24','Kūčios + Christmas','hold ≈92 kg','Eat at maintenance 25–26 Dec, keep walking.','hol'],
+ ['2027-01-03','After New Year','≈92 kg','Back to the plan the morning of 1 Jan; water weight clears in a few days.','hol'],
+ ['2027-01-10','Week 6','≈91.3 kg','If you stalled, use the adjustment rules.',''],
+ ['2027-01-17','Week 7','≈90.6 kg','Almost there; keep everything the same.',''],
+ ['2027-01-24','Week 8','≈90 kg','Earliest likely 90 kg.',''],
+ ['2027-01-31','Week 9','90 kg reached','Latest likely date. Then: hold for 2 weeks at ~2,700 kcal, or keep cutting to 87–88 kg for visible abs.','goal'],
+];
+$('#tl').innerHTML=T.map(t=>{const d=new Date(t[0]+'T00:00:00');return `<div class="tli ${t[4]}"><div class="when"><b>${rel(d)}</b><small>${fmt(d)}</small></div><div class="node"></div><div class="what"><b>${t[1]} · <span class="kg">${t[2]}</span></b><p>${t[3]}</p></div></div>`}).join('');
+
+/* ---------- check-in ---------- */
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let wi=LS.get('leanWeigh',{w:Array(7).fill(''),last:''});
+$('#inputs').innerHTML=days.map((d,i)=>`<div class="field"><label for="w${i}">${d}</label><input id="w${i}" type="number" step="0.1" inputmode="decimal" value="${wi.w[i]||''}" placeholder="—"></div>`).join('');
+$('#lastavg').value=wi.last||'';
+function calc(){
+  wi.w=days.map((_,i)=>$('#w'+i).value);wi.last=$('#lastavg').value;LS.set('leanWeigh',wi);
+  const v=wi.w.map(parseFloat).filter(x=>x>40&&x<200);
+  const last=parseFloat(wi.last)||95.1;
+  const vd=$('#verdict');vd.className='verdict';
+  if(v.length){const avg=v.reduce((a,b)=>a+b,0)/v.length;setJourney(avg);}else setJourney(null);
+  if(v.length<3){$('#vv').textContent=v.length?`${v.length} of 3 mornings`:'Waiting for weigh-ins';$('#vp').textContent='Enter at least 3 mornings to see your weekly change and what to adjust.';return}
+  const avg=v.reduce((a,b)=>a+b,0)/v.length, ch=avg-last;
+  $('#vv').textContent=`${avg.toFixed(1)} kg avg · ${ch<=0?'−':'+'}${Math.abs(ch).toFixed(1)} kg`;
+  const left=Math.max(0,avg-90), wk=left>0?Math.ceil(left/0.7):0;
+  if(ch<=-1.2){vd.classList.add('fast');$('#vp').textContent=`Fast. Fine in week 1 (water). After that, add a fist of carbs at lunch so you keep muscle. ${left>0?`About ${wk} more weeks to 90 kg.`:'Goal reached.'}`}
+  else if(ch<=-0.5){vd.classList.add('good');$('#vp').textContent=`On track. Change nothing. ${left>0?`About ${wk} more weeks to 90 kg at this pace.`:'You are at 90 kg.'}`}
+  else {vd.classList.add('slow');$('#vp').textContent='Slower than 0.5 kg. If last week was slow too: add 2k steps a day or drop the evening snack. One slow week alone is normal; check sleep, salt and stress.'}
+}
+function setJourney(cur){const c=cur??95.1;const pct=Math.min(100,Math.max(0,(95.1-c)/(95.1-90)*100));$('#jfill').style.width=Math.max(pct,cur?2:0)+'%';$('#jnow').textContent=`Now ${c.toFixed(1)} kg`;$('#jnote').textContent=cur?`${Math.max(0,c-90).toFixed(1)} kg to go`:'Enter weigh-ins in Check-in to move the bar'}
+$$('#inputs input,#lastavg').forEach(i=>i.addEventListener('input',calc));
+
+/* ---------- init ---------- */
+function layout(){setTab($('#tabs a.on'));movePill(segpill,$('#seg button.on'))}
+addEventListener('resize',layout);
+requestAnimationFrame(()=>{layout();calc();onScroll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
