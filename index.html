@@ -99,6 +99,29 @@ section{padding:46px 0 4px;scroll-margin-top:70px}
 .today-chip{font-size:10.5px;font-weight:700;color:#fff;background:var(--acc);padding:1px 6px;border-radius:99px;margin-left:4px;vertical-align:1px}
 
 /* workout panel */
+.crows{margin-top:10px}
+.crow{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:11px 10px;margin:0 -10px;border-radius:12px;position:relative}
+.crow+.crow::before{content:'';position:absolute;left:10px;right:10px;top:0;border-top:1px solid var(--line)}
+.crow.tap{cursor:pointer;transition:background .2s}
+.crow.tap:active{background:var(--accs)}
+@media (hover:hover){.crow.tap:hover{background:#fbfaf7}.crow.tap:hover .play{transform:scale(1.08);background:#d4ebe3}}
+.ct{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.ct b{font-size:15px;font-weight:600}
+.cdur{font-size:13px;font-weight:600;color:#5b616e;background:var(--soft);padding:2px 9px;border-radius:99px;white-space:nowrap}
+.crow p{grid-column:1/-1;margin:3px 0 0;font-size:13.5px;color:#6b7280;line-height:1.45}
+.cblk{border-bottom:0;padding-bottom:8px}
+.sblk{padding:16px 22px;border-bottom:1px solid var(--line)}
+.sbh{display:flex;align-items:center;gap:12px}
+.sbh b{display:block;font-size:15.5px}
+.sbh small{display:block;font-size:13px;color:#6b7280}
+.sbic{width:34px;height:34px;border-radius:10px;background:var(--accs);display:grid;place-items:center;flex:none}
+.sbic svg{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round}
+.mus{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.mus span{font-size:13px;font-weight:600;color:var(--acc);background:var(--accs);padding:4px 11px;border-radius:99px}
+.srules{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.srules li{position:relative;padding-left:16px;font-size:14.5px;color:var(--ink2)}
+.srules li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#b9b3a6}
+@media (max-width:520px){.sblk{padding:14px 16px}}
 .panel{margin-top:14px;overflow:hidden}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ph .meta{display:flex;gap:8px;flex-wrap:wrap}
@@ -607,7 +630,7 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
 <!-- TRAINING -->
 <section id="training">
   <div class="shead">
-    <div><h2>Training week</h2><p>Upper / lower split, 4 lifting days plus an optional 5th. Tap a day to see the session.</p></div>
+    <div><h2>Training week</h2><p>Upper / lower split, 4 lifting days plus an optional 5th. You choose the exercises; cardio is spelled out.</p></div>
   </div>
 
   <div class="week" id="week"></div>
@@ -616,11 +639,11 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
 
   <div class="card" style="margin-top:14px">
     <details class="acc" open>
-      <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M4 19l5-6 4 3 7-9"/></svg></span>How to progress (the rule that keeps muscle)<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <summary><span class="ic" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M4 19l5-6 4 3 7-9"/></svg></span><span class="lt">How to progress<small>The rule that keeps muscle</small></span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="accbody"><ul>
         <li><b>Stop each set with 1–2 reps left.</b> Hard, but no grinding to failure on big lifts.</li>
         <li><b>Double progression:</b> when you hit the top of the rep range on every set, add the smallest weight step next time (2.5 kg on bars, 1–2 kg on dumbbells).</li>
-        <li><b>Rest</b> 2–3 min on the first two lifts, 60–90 s on the rest.</li>
+        <li><b>Rest</b> 2–3 min after the heavy first lift, 60–90 s on the rest.</li>
         <li><b>Goal while dieting:</b> keep your weights the same or slowly rising. If your main lifts drop two weeks in a row, check sleep and protein first, then add 150 kcal.</li>
         <li>Warm up with 2–3 lighter sets on the first exercise; they don't count.</li>
       </ul></div>
@@ -628,7 +651,7 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
     <details class="acc">
       <summary><span class="ic a" style="width:32px;height:32px;border-radius:10px"><svg class="i" viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M3 20l18-8M3 20h18"/></svg></span>Incline walking settings<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="accbody"><ul>
-        <li><b>3 times a week, 25–35 min</b>: after Upper A, after Upper B, and on Wednesday or Sunday.</li>
+        <li><b>3 times a week, 25–35 min</b>: after both upper-body days and on Wednesday.</li>
         <li>Incline 8–12 %, speed 4.5–5.5 km/h. Start lower in week 1. Don't hold the rails; slow down instead.</li>
         <li>You should be able to talk in short sentences. If you can't, it's too hard.</li>
         <li>Not after leg days: it eats into leg recovery.</li>
@@ -809,19 +832,18 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- training ---------- */
+const UPR=['Chest','Back','Shoulders','Arms'], LWR=['Quads','Hamstrings','Glutes','Calves','Core'];
 const W=[
- {d:'Mon',t:'Upper A',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Heavy chest, back, shoulders',ex:[
-  ['Bench press','4 × 5–7','Main lift, 2–3 min rest'],['Barbell or chest-supported row','4 × 6–8',''],['Overhead press (barbell or DB)','3 × 6–8',''],['Lat pulldown or pull-ups','3 × 8–10',''],['Lateral raise','3 × 12–15','Light, slow'],['Triceps pushdown','2 × 10–12',''],['EZ-bar curl','2 × 10–12','']],after:'Then incline walk 25 min (8–12 %, 4.5–5.5 km/h).'},
- {d:'Tue',t:'Lower A',k:'lift',tag:'Lift',time:'60 min',focus:'Squat focus',ex:[
-  ['Back squat (or hack squat)','4 × 5–7','Main lift, 2–3 min rest'],['Romanian deadlift','3 × 6–8','Feel the hamstrings'],['Leg press','3 × 10–12',''],['Lying or seated leg curl','3 × 10–12',''],['Standing calf raise','3 × 10–15','Pause at the bottom'],['Ab wheel or plank','3 × 8–12 / 40 s','']],after:'No incline walk today. Normal daily steps are enough.'},
- {d:'Wed',t:'Rest + walk',k:'rest',tag:'Active rest',time:'30–35 min',focus:'Recovery and steps',ex:[
-  ['Incline walk #3 (or outdoor walk)','30–35 min','Easy pace, talk-able'],['Mobility routine','5–10 min','Hip flexors, chest, glute bridges'],['Steps','9–10k','Spread over the day']],after:'Good day for food prep #2.'},
- {d:'Thu',t:'Upper B',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Volume: incline press and back width',ex:[
-  ['Incline dumbbell press','4 × 8–10','Main lift'],['Pull-ups or lat pulldown','4 × 6–10','Add weight when 10 is easy'],['Seated cable row','3 × 10–12',''],['Seated dumbbell shoulder press','3 × 8–10',''],['Cable or machine chest fly','2 × 12–15',''],['Rear-delt fly or face pull','3 × 12–15','Good for desk posture'],['Curl + triceps superset','2 × 12 each','']],after:'Then incline walk 25 min.'},
- {d:'Fri',t:'Lower B',k:'lift',tag:'Lift',time:'60 min',focus:'Hinge focus',ex:[
-  ['Deadlift or trap-bar deadlift','3 × 4–6','Main lift, 3 min rest'],['Bulgarian split squat','3 × 8–10 / leg',''],['Hip thrust','3 × 8–10',''],['Leg extension','3 × 12–15',''],['Leg curl','3 × 10–12',''],['Hanging knee or leg raise','3 × 10–15','']],after:'No incline walk today.'},
- {d:'Sat',t:'Day 5 (optional)',k:'opt',tag:'Optional',time:'45 + 30 min',focus:'Shoulders, arms, conditioning',ex:[
-  ['Lateral raise','4 × 12–15',''],['Face pull','3 × 15',''],['Incline dumbbell curl','3 × 10–12',''],['Overhead triceps extension','3 × 10–12',''],['Push-ups','2 × near max',''],['Incline walk','30 min','Or bike: 8 × 30 s hard / 90 s easy']],after:'Skip it if you are tired or sleeping badly; 4 days is enough.'},
+ {d:'Mon',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Heavier day',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
+  ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
+ {d:'Tue',t:'Lower body',k:'lift',tag:'Lift',time:'60 min',focus:'Squat-focused day',mus:LWR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs; normal daily steps are enough. Sauna after.'},
+ {d:'Wed',t:'Cardio',k:'rest',tag:'Cardio',time:'30–35 min',focus:'Heart fitness and recovery',ex:[
+  ['Incline walk','30–35 min','Weeks 1–2. Easy pace, you can still talk'],['4×4 intervals','≈30 min','From week 3, instead of the walk: bike or steep incline, 4 min hard, 3 min easy, 4 rounds'],['Mobility routine','5–10 min','Hip flexors, chest, glute bridges'],['Steps','9–10k','Spread over the day']],after:'Good day for food prep #2.'},
+ {d:'Thu',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'More-reps day',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift: 8–10 reps, rest 2 min','The rest: 10–15 reps, rest 60–90 s'],ex:[
+  ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
+ {d:'Fri',t:'Lower body',k:'lift',tag:'Lift',time:'60 min',focus:'Hinge-focused day',mus:LWR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 4–6 reps, rest 3 min','The rest: 8–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs. Sauna after.'},
+ {d:'Sat',t:'Optional',k:'opt',tag:'Optional',time:'45 + 30 min',focus:'Shoulders and arms, then cardio',mus:['Shoulders','Arms'],rules:['3–4 exercises of your choice, 3 sets each','10–15 reps, rest 60 s'],ex:[
+  ['Incline walk','30 min','8–12 %, 4.5–5.5 km/h'],['Bike intervals','20 min','Or instead: 8 × 30 s hard, 90 s easy']],after:'Skip it if you are tired or sleeping badly; 4 days is enough.'},
  {d:'Sun',t:'Rest',k:'rest',tag:'Rest',time:'Easy day',focus:'Long walk, food prep, check-in',ex:[
   ['Long walk outside','45–60 min','Daylight helps sleep and mood'],['Food prep #1','45 min','See Food › Lazy cooking'],['Sunday check-in','2 min','Weekly average + waist']],after:'Plan the week: when you train and when you prep.'},
 ];
@@ -833,8 +855,11 @@ function renderWeek(){
 }
 function renderPanel(){
   const w=W[sel];
-  $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${w.d} · ${w.t}</h3><p class="faint" style="font-size:14px">${w.focus}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg>1–2 reps left</span></div></div>
-  <table><thead><tr><th></th><th>Exercise</th><th>Sets × reps</th><th></th></tr></thead><tbody>${w.ex.map((e,i)=>{const t=EX[e[0]];return `<tr${t?` class="tap" data-i="${i}"`:''}><td class="n">${i+1}</td><td>${e[0]}${e[2]?`<span class="note">${e[2]}</span>`:''}</td><td class="sr">${e[1]}</td><td class="go">${t?'<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>':''}</td></tr>`}).join('')}</tbody></table>
+  const lift=w.rules?`<div class="sblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span><div><b>Strength: your own exercises</b><small>Hit every muscle below</small></div></div><div class="mus">${w.mus.map(m=>`<span>${m}</span>`).join('')}</div><ul class="srules">${w.rules.map(r=>`<li>${r}</li>`).join('')}<li>Stop each set with 1–2 reps left</li></ul></div>`:'';
+  const isLift=w.k==='lift'||w.k==='opt', ch=isLift?['Cardio','Right after lifting']:w.k==='rest'&&w.t==='Cardio'?['Today\'s session','Pick by week, then move']:['Today','Easy day, still moving'];
+  const rows=w.ex.length?`<div class="sblk cblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><b>${ch[0]}</b><small>${ch[1]}</small></div></div><div class="crows">${w.ex.map((e,i)=>{const t=EX[e[0]];return `<div class="crow${t?' tap':''}"${t?` data-i="${i}" role="button" tabindex="0"`:''}><div class="ct"><b>${e[0]}</b><span class="cdur">${e[1]}</span></div>${t?'<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>':''}${e[2]?`<p>${e[2]}</p>`:''}</div>`}).join('')}</div></div>`:'';
+  $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${w.d} · ${w.t}</h3><p class="faint" style="font-size:14px">${w.focus}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span></div></div>
+  ${lift}${rows}
   <div class="foot"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px;color:var(--acc)"><path d="M5 12l4 4 10-10"/></svg>${w.after}</div></div>`;
 }
 /* ---------- exercise demos ---------- */
@@ -856,6 +881,7 @@ const EX={
 'Ab wheel or plank':['Ab_Roller','Abs, core',['Kneel, hands on the wheel under your shoulders.','Roll forward slowly, keeping your back flat.','Pull back with your abs, not your arms.'],'Letting your lower back sag.',60],
 'Incline walk or outdoor walk':['Walking_Treadmill','Fat burning, heart',['Incline 8–12 %, speed 4.5–5.5 km/h.','Stand tall, arms swinging, no holding the rails.','You should be able to talk in short sentences.'],'Holding the rails, which cancels most of the effort.',0],
 'Incline walk #3 (or outdoor walk)':['Walking_Treadmill','Fat burning, heart',['Incline 8–12 %, speed 4.5–5.5 km/h.','Stand tall, arms swinging, no holding the rails.','You should be able to talk in short sentences.'],'Holding the rails, which cancels most of the effort.',0],
+'4×4 intervals':['Walking_Treadmill','Heart fitness (VO₂max)',['Warm up 5 min easy.','4 min hard: bike or steep incline, you can say only a few words. Then 3 min easy.','Do 4 rounds, then 5 min easy to cool down.'],'Going all-out in round 1 and fading; the 4th round should feel as hard as the first.',0],
 'Incline walk':['Walking_Treadmill','Fat burning, heart',['Incline 8–12 %, speed 4.5–5.5 km/h.','Stand tall, arms swinging, no holding the rails.','Or bike intervals: 8 × 30 s hard / 90 s easy.'],'Holding the rails, which cancels most of the effort.',0],
 'Mobility routine':['Kneeling_Hip_Flexor','Hips, posture after sitting',['Kneel on one knee, other foot forward.','Squeeze the glute of the back leg and shift forward gently.','Hold 30 s per side, then 15 glute bridges.'],'Arching your lower back instead of tucking the hips.',0],
 'Incline dumbbell press':['Incline_Dumbbell_Press','Upper chest, shoulders',['Bench at about 30°, dumbbells at chest level.','Press up and slightly together.','Lower slowly until you feel a chest stretch.'],'Setting the bench too steep; it becomes a shoulder press.',120],
@@ -967,7 +993,8 @@ addEventListener('keydown',e=>{if(!$('#ex').classList.contains('on'))return;if(e
  ex.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0){ex.classList.add('drag');ex.style.transform=`translateY(${dy}px)`}},{passive:true});
  ex.addEventListener('touchend',()=>{if(y0===null)return;ex.classList.remove('drag');if(dy>120)closeEx();else ex.style.transform='';y0=null});
 })();
-$('#panel').addEventListener('click',e=>{const tr=e.target.closest('tr.tap');if(tr)openEx(sel,+tr.dataset.i)});
+$('#panel').addEventListener('click',e=>{const tr=e.target.closest('.crow.tap');if(tr)openEx(sel,+tr.dataset.i)});
+$('#panel').addEventListener('keydown',e=>{const tr=e.target.closest('.crow.tap');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openEx(sel,+tr.dataset.i)}});
 
 renderWeek();renderPanel();
 {const wk=$('#week'),on=wk.querySelector('.day.on');if(on&&wk.scrollWidth>wk.clientWidth)wk.scrollLeft=on.offsetLeft-wk.clientWidth/2+on.offsetWidth/2;}
