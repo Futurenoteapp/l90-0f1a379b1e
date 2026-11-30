@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>Lean to 90 kg · Plan</title>
+<script>(function(){try{var q=location.search;if(/[?&]v2\b/.test(q))localStorage.setItem('leanV2','1');if(/[?&]v1\b/.test(q))localStorage.removeItem('leanV2');if(localStorage.getItem('leanV2'))document.documentElement.classList.add('v2')}catch(e){}})()</script>
 <style>
 :root{
   --bg:#f6f5f1; --card:#ffffff; --ink:#16181d; --ink2:#4b5160; --ink3:#7d8391;
@@ -614,6 +615,94 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
   .tli{grid-template-columns:96px 14px 1fr}
   td.n{display:none}
 }
+
+/* ===== v2 look (30 Nov refs): neutral ground, white cards, black + one orange accent ===== */
+html.v2{--bg:#f1f1ee;--card:#fff;--ink:#111214;--ink2:#565a61;--ink3:#8d9097;--line:#ebebe7;--soft:#f1f1ee;--acc:#111214;--acc2:#2b2d31;--accs:#f1f1ee;--hot:#ff6a3d;--hots:#fff0ea;--amber:#111214;--ambers:#f1f1ee;--blue:#111214;--blues:#f1f1ee;--r:24px;--sh:0 1px 2px rgba(17,18,20,.03),0 10px 30px rgba(17,18,20,.04)}
+html.v2 body{background:var(--bg)}
+html.v2 .top{background:rgba(241,241,238,.88)}
+html.v2 .dot{background:#111214;border-radius:10px}
+html.v2 nav.tabs{background:#fff;border-radius:99px;padding:5px;box-shadow:var(--sh)}
+html.v2 nav.tabs a{border-radius:99px;font-weight:600}
+html.v2 nav.tabs a.on{color:#fff}
+html.v2 .pill{background:#111214;border-radius:99px;box-shadow:none;top:5px;height:calc(100% - 10px)}
+html.v2 h1,html.v2 h2{font-weight:760;letter-spacing:-.03em}
+html.v2 .hero h1{font-size:42px}
+html.v2 .eyebrow{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+html.v2 .eyebrow svg{color:var(--hot)}
+html.v2 .card,html.v2 .stat,html.v2 .mt,html.v2 .day,html.v2 .lgx,html.v2 .lgd,html.v2 .lgpick,html.v2 .alt{border-color:transparent!important;box-shadow:var(--sh)}
+html.v2 .card,html.v2 .stat,html.v2 .journey{border-radius:24px}
+html.v2 .stat{padding:18px 20px}
+html.v2 .stat .k,html.v2 .mt .k{font-size:11px;letter-spacing:.09em;color:var(--ink3)}
+html.v2 .stat .v{font-size:30px;font-weight:760;letter-spacing:-.03em}
+html.v2 .mt .v{font-weight:760;letter-spacing:-.02em}
+/* progress hero: dark card like the "Activity overview" reference */
+html.v2 .journey{background:#111214;border:0;color:#fff;box-shadow:0 14px 34px rgba(17,18,20,.18)}
+html.v2 .journey .faint,html.v2 .journey .jlabels{color:rgba(255,255,255,.62)}
+html.v2 .journey .track{background:rgba(255,255,255,.13)}
+html.v2 .journey .fill{background:var(--hot)}
+/* icons: one neutral tile style */
+html.v2 .ic,html.v2 .ic.a,html.v2 .ic.b,html.v2 .sbic,html.v2 .lic{background:#f1f1ee;color:#111214}
+html.v2 .sbic svg{stroke:#111214}
+html.v2 .stic{background:var(--hots);color:var(--hot)}
+/* buttons and chips: black pills */
+html.v2 .btn{border-radius:99px}
+html.v2 .btn.pri,html.v2 .lgfin{background:#111214;border-color:#111214;color:#fff}
+html.v2 .btn.pri:hover{background:#2b2d31}
+html.v2 .lgfin[aria-disabled="true"]{background:#e9e9e5;border-color:#e9e9e5;color:#9a9da3}
+html.v2 .opts button{border-color:#e6e6e2}
+html.v2 .opts button[aria-selected="true"]{background:#111214;border-color:#111214;color:#fff}
+html.v2 .meal .kc,html.v2 .q2,html.v2 .ev.rct{background:#f1f1ee;color:#111214}
+html.v2 .ev.obs{background:var(--hots);color:#b4471f}
+html.v2 .chip{background:#f1f1ee}
+html.v2 .ip,html.v2 .lgpick{border-color:#e6e6e2}
+html.v2 .ip::before{border-left-color:var(--hot)}
+html.v2 .mus span{background:#f1f1ee;color:#111214}
+/* training week: selected day black, today orange chip */
+html.v2 .day{border-radius:18px}
+html.v2 .day.on{background:#111214;color:#fff}
+html.v2 .day.on .dn,html.v2 .day.on .dt{color:#fff}
+html.v2 .day.on .tag{background:rgba(255,255,255,.14);color:#fff}
+html.v2 .today-chip{background:var(--hot)!important;color:#fff!important}
+/* steps card */
+html.v2 .stbar{background:#eeeeea}
+html.v2 .stbar i{background:var(--hot)}
+html.v2 .stcol i{background:#e8e8e4}
+html.v2 .stcol.hit i{background:#111214}
+html.v2 .stcol.today i{background:var(--hot)}
+html.v2 .stdays small.today{color:var(--hot)}
+html.v2 .stgoal{border-top-color:#cfcfca}
+html.v2 .stbat svg .lv{fill:#111214}
+/* workout log */
+html.v2 .lgs input{border-color:#e6e6e2;background:#fafaf8}
+html.v2 .lgs input:focus{border-color:#111214;box-shadow:0 0 0 3px rgba(17,18,20,.08)}
+html.v2 .lgc{border-color:#e6e6e2}
+html.v2 .lgs.done .lgc{background:#111214;border-color:#111214}
+html.v2 .lgs.done input{background:#f1f1ee;border-color:transparent}
+html.v2 .lgdok{background:var(--hot)}
+html.v2 .lgmore{border-color:#cfcfca;color:#111214}
+html.v2 .lgedit,html.v2 .lgplus{color:#111214}
+html.v2 .lgplus{border-color:#d9d9d4}
+/* longevity day line, food totals, shopping */
+html.v2 .dline li.hl i{background:var(--hot);border-color:var(--hot)}
+html.v2 .mtnote svg{background:#f1f1ee;stroke:#111214}
+html.v2 .mt.hi{background:var(--hots);border-color:transparent}
+html.v2 .item input:checked + .box{background:#111214;border-color:#111214}
+html.v2 .item .t b{font-weight:650}
+html.v2 .rimi,html.v2 .lev .accbody a{color:#111214;text-decoration:underline;text-decoration-color:#cfcfca;text-underline-offset:3px}
+html.v2 .best{background:#111214!important;color:#fff!important}
+html.v2 .alt.on{border-color:#111214!important;box-shadow:0 0 0 1.5px #111214}
+html.v2 .stats>*{min-width:0}
+html.v2 .lgblk{background:#fff}
+html.v2 .foot{background:#f4f4f1;border-top-color:#ebebe7}
+html.v2 .nalt{background:none;padding:0;margin-top:3px;color:#6b7280}
+html.v2 .nalt b{color:var(--hot);font-weight:650}
+html.v2 .stcol.hit i{background:#b8b9b5}
+html.v2 .lgdok{background:#111214}
+html.v2 .stsubl{flex-direction:column;align-items:flex-start!important;row-gap:1px}
+html.v2 .stsubl>span:last-child{font-size:12px}
+html.v2 .day .dn{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px}
+html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
+@media (max-width:399px){html.v2 .stat .v{font-size:24px}html.v2 .stat{padding:16px}html.v2 .hero h1{font-size:34px}}
 </style>
 </head>
 <body>
@@ -662,7 +751,7 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
   <div class="grid2 tips" style="margin-top:14px">
     <div class="card rule"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></div><div><h3>Keep lifting heavy</h3><p>Heavy weights are what tell your body to keep its muscle while you eat less. Same 4–5 gym days, same strength focus.</p></div></div>
     <div class="card rule"><div class="ic a"><svg class="i" viewBox="0 0 24 24"><path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M10 15l-2 6"/></svg></div><div><h3>Walk more than you think</h3><p>You sit a lot, so daily steps are your biggest fat-loss lever. 9–10k a day plus 3 incline walks a week.</p></div></div>
-    <div class="card rule"><div class="ic b"><svg class="i" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg></div><div><h3>Protein in every meal</h3><p>Chicken, Greek yogurt, varškė, salmon, pork, eggs. Fill half the plate with veg. Rice, grikiai or potatoes in a fist-sized portion.</p></div></div>
+    <div class="card rule"><div class="ic b"><svg class="i" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg></div><div><h3>Protein in every meal</h3><p>Chicken, Greek yogurt, varškė, salmon, pork, eggs. Fill half the plate with veg. Rice, grikiai or potatoes as in your menu.</p></div></div>
     <div class="card rule"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5z"/></svg></div><div><h3>Sleep 7–8 hours</h3><p>Short sleep makes you hungrier and weaker in the gym. Fixed bedtime, phone away 30 min before.</p></div></div>
   </div>
 </section>
@@ -1425,7 +1514,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v22';
+const APPV='lean90-v23';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
