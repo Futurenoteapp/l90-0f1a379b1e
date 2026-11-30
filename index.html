@@ -154,6 +154,17 @@ section{padding:46px 0 4px;scroll-margin-top:70px}
 .lgmore{width:100%;margin-top:12px;height:48px;border:1px dashed #b9c9c1;border-radius:14px;background:#fff;font:inherit;font-size:15px;font-weight:650;color:var(--acc);cursor:pointer}
 .lgmore:active,.lgdrow:active{background:var(--accs)}
 @media (min-width:721px){.lgdlist,.lgmore{max-width:640px}}
+.stsubl{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:2px}
+.stbat{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;color:#6b7280;border:0;background:none;padding:0}
+.stbat svg{width:22px;height:12px;flex:none}
+.stbat svg rect{fill:none;stroke:#7d8391;stroke-width:1.4}
+.stbat svg rect:nth-child(2){fill:#7d8391;stroke:none}
+.stbat svg .lv{fill:var(--acc);stroke:none}
+.stbat b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.stbat.low svg .lv{fill:#c9821f}.stbat.low b{color:#a8650a}
+.stbat.need{cursor:pointer;color:var(--acc);font-weight:650}
+
 .stepc{margin-top:14px;padding:18px 20px}
 .sthead{display:flex;align-items:center;gap:12px}
 .stic{width:36px;height:36px;border-radius:11px;flex:none}
@@ -1324,7 +1335,7 @@ renderShop();
 renderFood();
 
 /* ---------- steps from Fitbit via Google Health ---------- */
-const FIT={cid:'779782151478-ati6saf5od5guahjhlkp33teu66pgu6d.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly',goal:10000};
+const FIT={cid:'779782151478-ati6saf5od5guahjhlkp33teu66pgu6d.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly https://www.googleapis.com/auth/googlehealth.settings.readonly',goal:10000};
 const fitTok=()=>{const f=LS.get('leanFit',null);return f&&f.exp>Date.now()?f.t:null};
 function fitConnect(){location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:FIT.cid,redirect_uri:location.origin+location.pathname,response_type:'token',scope:FIT.scope,state:'steps',include_granted_scopes:'true'})}
 const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
@@ -1336,8 +1347,16 @@ async function fitFetch(){const t=fitTok();if(!t||stepsBusy)return;stepsBusy=tru
     if(r.status===401||r.status===403){localStorage.removeItem('leanFit')}
     else if(r.ok){const j=await r.json(),days={};(j.rollupDataPoints||[]).forEach(p=>{const d=p.civilStartTime.date;days[`${d.year}-${String(d.month).padStart(2,'0')}-${String(d.day).padStart(2,'0')}`]=+(p.steps&&p.steps.countSum||0)});LS.set('leanSteps',{at:Date.now(),days});localStorage.removeItem('leanFitErr')}}
   catch(e){}
+  try{const r=await fetch('https://health.googleapis.com/v4/users/me/pairedDevices?pageSize=10',{headers:{Authorization:'Bearer '+t,Accept:'application/json'}});
+    if(r.ok){const j=await r.json(),d=(j.pairedDevices||[]).filter(x=>x.deviceType!=='SCALE').sort((a,b)=>String(b.lastSyncTime||'').localeCompare(String(a.lastSyncTime||'')))[0];
+      LS.set('leanDev',d?{name:d.deviceVersion||'Fitbit',pct:d.batteryLevel??null,st:d.batteryStatus||'',sync:d.lastSyncTime?Date.parse(d.lastSyncTime):null,at:Date.now()}:null)}
+    else if(r.status===403)LS.set('leanDev',{need:true})}catch(e){}
   stepsBusy=false;renderSteps(true)}
 const agoTxt=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`};
+function batChip(){const d=LS.get('leanDev',null);if(!d)return'';
+  if(d.need)return `<button class="stbat need" aria-label="Allow battery level">Battery: allow</button>`;
+  if(d.pct==null)return '';const p=Math.max(0,Math.min(100,d.pct)),low=p<=20;
+  return `<span class="stbat${low?' low':''}" title="${d.name}${d.sync?' · synced '+agoTxt(d.sync):''}"><svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1" width="21" height="12" rx="3.2"/><rect x="23" y="4.5" width="2.2" height="5" rx="1"/><rect class="lv" x="3" y="3" width="${(17*p/100).toFixed(1)}" height="8" rx="1.6"/></svg><b>${p}%</b><span>${d.name}</span></span>`}
 function renderSteps(anim){const el=$('#stepsCard');if(!el)return;const data=LS.get('leanSteps',null),tok=fitTok(),err=localStorage.getItem('leanFitErr');
   const ic='<span class="ic a stic"><svg class="i" viewBox="0 0 24 24"><path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M10 15l-2 6"/></svg></span>';
   if(!data){el.innerHTML=`<div class="sthead">${ic}<div class="stt"><b>Steps from your Fitbit</b><small>${err?'Connection was cancelled. Try again.':'Connect once with Google. Read-only, only steps.'}</small></div></div><button class="btn pri stconn">${stepsBusy?'Loading…':'Connect Google Health'}</button>`;return}
@@ -1345,14 +1364,14 @@ function renderSteps(anim){const el=$('#stepsCard');if(!el)return;const data=LS.
   const week=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-6+i);return {d,k:ymd(d),n:data.days[ymd(d)]??null}});
   const tn=week[6].n||0,past=week.slice(0,6).filter(x=>x.n!==null),avg=past.length?Math.round(past.reduce((a,x)=>a+x.n,0)/past.length):0,
     hits=week.filter(x=>x.n>=FIT.goal).length,mx=Math.max(FIT.goal*1.15,...week.map(x=>x.n||0)),pct=Math.min(100,tn/FIT.goal*100);
-  el.innerHTML=`<div class="sthead">${ic}<div class="stt"><b>Steps</b><small>From your Fitbit · updated ${agoTxt(data.at)}</small></div>
+  el.innerHTML=`<div class="sthead">${ic}<div class="stt"><b>Steps</b><small class="stsubl">${batChip()}<span>Updated ${agoTxt(data.at)}</span></small></div>
     <button class="stref${tok?'':' needs'}" aria-label="Update steps">${tok?`<svg viewBox="0 0 24 24"${stepsBusy?' class="spin"':''}><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>`:'Update'}</button></div>
    <div class="stmain"><div><div class="stnum"><span id="stToday">${fmtN(tn)}</span><small> today</small></div><div class="stbar"><i style="width:${anim?0:pct}%"></i></div><div class="stsub">${tn>=FIT.goal?'Goal reached today':`${fmtN(FIT.goal-tn)} to go for 10,000`}</div></div>
     <div class="ststats"><div><b>${fmtN(avg)}</b><small>last 6 days avg</small></div><div><b>${hits} of 7</b><small>days at 10k</small></div></div></div>
    <div class="stchart" role="img" aria-label="Steps, last 7 days"><div class="stbars"><span class="stgoal" style="bottom:${FIT.goal/mx*100}%"><em>10k</em></span>${week.map((x,i)=>`<div class="stcol${i===6?' today':''}${x.n>=FIT.goal?' hit':''}"><i style="height:${x.n?Math.max(3,x.n/mx*100):0}%;transition-delay:${i*45}ms"></i><span class="stv" style="bottom:${x.n?Math.max(3,x.n/mx*100):0}%">${x.n===null?'–':x.n>=1000?(x.n/1000).toFixed(1).replace('.0','')+'k':x.n}</span></div>`).join('')}</div><div class="stdays">${week.map((x,i)=>`<small${i===6?' class="today"':''}>${i===6?'Today':x.d.toLocaleDateString('en-GB',{weekday:'short'})}</small>`).join('')}</div></div></div>`;
   if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=el.querySelector('.stbar i');if(b)b.style.width=pct+'%';el.querySelectorAll('.stcol i').forEach(c=>c.classList.add('in'))}));
   else el.querySelectorAll('.stcol i').forEach(c=>c.classList.add('in'))}
-$('#stepsCard').addEventListener('click',e=>{if(e.target.closest('.stconn'))fitConnect();else if(e.target.closest('.stref')){fitTok()?fitFetch():fitConnect()}});
+$('#stepsCard').addEventListener('click',e=>{if(e.target.closest('.stconn')||e.target.closest('.stbat.need'))fitConnect();else if(e.target.closest('.stref')){fitTok()?fitFetch():fitConnect()}});
 renderSteps(true);
 {const d=LS.get('leanSteps',null);if(fitTok()&&(!d||Date.now()-d.at>10*60000))fitFetch()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const d=LS.get('leanSteps',null);if(fitTok()&&(!d||Date.now()-d.at>10*60000))fitFetch();else renderSteps()}});
@@ -1406,7 +1425,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v21';
+const APPV='lean90-v22';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
