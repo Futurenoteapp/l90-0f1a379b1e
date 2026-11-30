@@ -116,9 +116,19 @@ section{padding:46px 0 4px;scroll-margin-top:70px}
 .sbh small{display:block;font-size:13px;color:#6b7280}
 .sbic{width:34px;height:34px;border-radius:10px;background:var(--accs);display:grid;place-items:center;flex:none}
 .sbic svg{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:2;stroke-linecap:round}
+.ilab{font-size:12px;font-weight:650;letter-spacing:.05em;text-transform:uppercase;color:#6b7280;margin:16px 0 8px}
+.ideas{margin:0 0 4px;display:grid;gap:8px}
+.irow{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:start}
+.im{font-size:13px;font-weight:600;color:#6b7280;padding-top:7px}
+.ipills{display:flex;flex-wrap:wrap;gap:6px}
+.ip{border:1px solid #cfd8d3;background:#fff;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);padding:7px 14px 7px 12px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .2s,border-color .2s,transform .15s}
+.ip::before{content:'';width:0;height:0;border-left:6px solid var(--acc);border-top:4px solid transparent;border-bottom:4px solid transparent;opacity:.8}
+.ip:active{transform:scale(.96);background:var(--accs)}
+@media (hover:hover){.ip:hover{background:var(--soft);border-color:#c9c4b8}}
+@media (max-width:520px){.irow{grid-template-columns:1fr;gap:5px}.im{padding-top:0}.ip{font-size:13px;padding:5px 10px 5px 9px}.ipills{gap:5px}}
 .mus{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
 .mus span{font-size:13px;font-weight:600;color:var(--acc);background:var(--accs);padding:4px 11px;border-radius:99px}
-.srules{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.srules{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .srules li{position:relative;padding-left:16px;font-size:14.5px;color:var(--ink2)}
 .srules li::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:#b9b3a6}
 @media (max-width:520px){.sblk{padding:14px 16px}}
@@ -781,7 +791,7 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
       <h3>This week's weigh-ins (kg)</h3>
       <div class="inputs" id="inputs"></div>
       <div class="lastw">
-        <div class="field"><label for="lastavg">Last week's average</label><input id="lastavg" type="number" step="0.1" inputmode="decimal" placeholder="95.1"></div>
+        <div class="field"><label for="lastavg">Last week's average</label><input id="lastavg" class="kg" type="text" inputmode="decimal" autocomplete="off" placeholder="95.1"></div>
         <span class="faint" style="font-size:13.5px;flex:1;min-width:160px">Week 1: use 95.1. Your numbers stay saved in this browser.</span>
       </div>
     </div>
@@ -833,6 +843,16 @@ addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- training ---------- */
 const UPR=['Chest','Back','Shoulders','Arms'], LWR=['Quads','Hamstrings','Glutes','Calves','Core'];
+/* optional ideas per muscle; names match the demo library (EX) so each one opens its demo */
+const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Incline press'],['Cable or machine chest fly','Chest fly']],
+ Back:[['Lat pulldown or pull-ups','Pull-ups'],['Seated cable row','Cable row'],['Barbell or chest-supported row','Barbell row']],
+ Shoulders:[['Overhead press (barbell or DB)','Shoulder press'],['Lateral raise','Lateral raise'],['Face pull','Face pull']],
+ Arms:[['EZ-bar curl','EZ-bar curl'],['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps']],
+ Quads:[['Back squat (or hack squat)','Squat'],['Leg press','Leg press'],['Bulgarian split squat','Split squat']],
+ Hamstrings:[['Romanian deadlift','Romanian deadlift'],['Lying or seated leg curl','Leg curl']],
+ Glutes:[['Hip thrust','Hip thrust'],['Deadlift or trap-bar deadlift','Deadlift']],
+ Calves:[['Standing calf raise','Calf raise']],
+ Core:[['Hanging knee or leg raise','Leg raise'],['Ab wheel or plank','Ab wheel / plank']]};
 const W=[
  {d:'Mon',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Heavier day',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
@@ -855,7 +875,7 @@ function renderWeek(){
 }
 function renderPanel(){
   const w=W[sel];
-  const lift=w.rules?`<div class="sblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span><div><b>Strength: your own exercises</b><small>Hit every muscle below</small></div></div><div class="mus">${w.mus.map(m=>`<span>${m}</span>`).join('')}</div><ul class="srules">${w.rules.map(r=>`<li>${r}</li>`).join('')}<li>Stop each set with 1–2 reps left</li></ul></div>`:'';
+  const lift=w.rules?`<div class="sblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span><div><b>Strength</b><small>Your own exercises, hit every muscle</small></div></div><ul class="srules">${w.rules.map(r=>`<li>${r}</li>`).join('')}<li>Stop each set with 1–2 reps left</li></ul><div class="ilab">Ideas (optional) · tap for a demo</div><div class="ideas">${w.mus.map(m=>`<div class="irow"><span class="im">${m}</span><div class="ipills">${(IDEAS[m]||[]).map(x=>`<button class="ip" data-x="${x[0]}" data-m="${m}">${x[1]}</button>`).join('')}</div></div>`).join('')}</div></div>`:'';
   const isLift=w.k==='lift'||w.k==='opt', ch=isLift?['Cardio','Right after lifting']:w.k==='rest'&&w.t==='Cardio'?['Today\'s session','Pick by week, then move']:['Today','Easy day, still moving'];
   const rows=w.ex.length?`<div class="sblk cblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><b>${ch[0]}</b><small>${ch[1]}</small></div></div><div class="crows">${w.ex.map((e,i)=>{const t=EX[e[0]];return `<div class="crow${t?' tap':''}"${t?` data-i="${i}" role="button" tabindex="0"`:''}><div class="ct"><b>${e[0]}</b><span class="cdur">${e[1]}</span></div>${t?'<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>':''}${e[2]?`<p>${e[2]}</p>`:''}</div>`}).join('')}</div></div>`:'';
   $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${w.d} · ${w.t}</h3><p class="faint" style="font-size:14px">${w.focus}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span></div></div>
@@ -903,10 +923,11 @@ const EX={
 let exDay=0,exIdx=0,exRaf=0,exPlay=true,exT0=0,exPaused=0,restEnd=0,restDur=0,restRaf=0;
 const IMG=id=>[`ex/${id}_0.jpg`,`ex/${id}_1.jpg`];
 const fmtS=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-function exList(){return W[exDay].ex.map((e,i)=>({e,i})).filter(x=>EX[x.e[0]])}
+let exCustom=null,exLabel='';
+function exList(){return (exCustom||W[exDay].ex).map((e,i)=>({e,i})).filter(x=>EX[x.e[0]])}
 function renderEx(anim){
   const L=exList(), k=L.findIndex(x=>x.i===exIdx), cur=L[k], e=cur.e, t=EX[e[0]], [a,b]=IMG(t[0]);
-  $('#expos').textContent=`${W[exDay].d} · ${W[exDay].t} · ${k+1} of ${L.length}`;
+  $('#expos').textContent=`${W[exDay].d} · ${exCustom?exLabel:W[exDay].t} · ${k+1} of ${L.length}`;
   $('#exprev').disabled=k===0; $('#exnext').disabled=k===L.length-1;
   stopRest();
   $('#exbody').className='exbody'+(anim?' swapx':'');
@@ -980,7 +1001,7 @@ function openProd(gi,ii,k){
   });
   exSc().scrollTop=0;$('#scrim').classList.add('on');$('#ex').classList.add('on');document.documentElement.style.overflow='hidden';
 }
-function openEx(day,i){$('#ex').classList.remove('prod');exDay=day;exIdx=i;renderEx(false);exSc().scrollTop=0;$('#ex').style.transform='';$('#scrim').classList.add('on');$('#ex').classList.add('on');document.documentElement.style.overflow='hidden'}
+function openEx(day,i,list,label){$('#ex').classList.remove('prod');exCustom=list||null;exLabel=label||'';exDay=day;exIdx=i;renderEx(false);exSc().scrollTop=0;$('#ex').style.transform='';$('#scrim').classList.add('on');$('#ex').classList.add('on');document.documentElement.style.overflow='hidden'}
 function closeEx(){$('#ex').classList.remove('on');$('#ex').style.transform='';$('#scrim').classList.remove('on');document.documentElement.style.overflow='';stopRest();setTimeout(()=>cancelAnimationFrame(exRaf),600)}
 function stepEx(d){const L=exList(),k=L.findIndex(x=>x.i===exIdx)+d;if(L[k]){exIdx=L[k].i;renderEx(true);exSc().scrollTo({top:0,behavior:'smooth'})}}
 function exSc(){return innerWidth>=900?$('.exin'):$('#ex')}
@@ -993,7 +1014,7 @@ addEventListener('keydown',e=>{if(!$('#ex').classList.contains('on'))return;if(e
  ex.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);if(dy>0){ex.classList.add('drag');ex.style.transform=`translateY(${dy}px)`}},{passive:true});
  ex.addEventListener('touchend',()=>{if(y0===null)return;ex.classList.remove('drag');if(dy>120)closeEx();else ex.style.transform='';y0=null});
 })();
-$('#panel').addEventListener('click',e=>{const tr=e.target.closest('.crow.tap');if(tr)openEx(sel,+tr.dataset.i)});
+$('#panel').addEventListener('click',e=>{const ip=e.target.closest('.ip');if(ip){const m=ip.dataset.m,L=(IDEAS[m]||[]).map(x=>[x[0],'3–4 sets']);openEx(sel,L.findIndex(x=>x[0]===ip.dataset.x),L,m);return}const tr=e.target.closest('.crow.tap');if(tr)openEx(sel,+tr.dataset.i)});
 $('#panel').addEventListener('keydown',e=>{const tr=e.target.closest('.crow.tap');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openEx(sel,+tr.dataset.i)}});
 
 renderWeek();renderPanel();
@@ -1008,10 +1029,10 @@ const M=[
   {t:'Curd bowl',kc:470,p:50,items:[['Liesa varškė','1 pack (180 g)'],['Skyr','1 small cup (≈150 g)'],['Oats','4 tbsp (≈40 g)'],['Frozen berries','a handful'],['Banana','half']],sw:'No cooking, 2 minutes.'},
   {t:'Eggs on rye',kc:500,p:40,items:[['Eggs, fried or boiled','3'],['Rye bread','2 slices'],['Skyr','1 small cup (≈150 g)'],['Cucumber or cherry tomatoes','a handful']],sw:'Fry in a dry non-stick pan or with a drop of oil.'}]},
  {n:'Lunch',time:'13:00–14:00',o:[
-  {t:'Chicken + rice',kc:700,p:64,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Rice','1 cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Straight after the gym and sauna.'},
+  {t:'Chicken + rice',kc:700,p:64,items:[['Chicken breast','half a 500 g pack (≈250 g raw)'],['Rice','1 cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'One 500 g pack = 2 meals. Straight after the gym and sauna.'},
   {t:'Pork + grikiai',kc:670,p:61,items:[['Pork tenderloin (cooked)','1.5 palms (≈180 g)'],['Grikiai','1 heaped cup cooked'],['Frozen veg mix','half a bag'],['Olive oil + light sauce','2 tsp + 2 tbsp']],sw:'Tenderloin (išpjova) is as lean as chicken.'},
   {t:'Quick bowl',kc:690,p:61,items:[['Grikiai, weighed dry','100 g (≈300 g cooked)'],['Boiled eggs','2'],['Tuna in own juice','1 can, drained'],['Veg: cucumber, sauerkraut or frozen mix','2 fists']],sw:'Your go-to bowl. Boil 10 eggs at once on Sunday.'},
-  {t:'Chicken wraps',kc:670,p:60,items:[['Tortilla wrap','2'],['Chicken breast (cooked)','1 palm+ (≈150 g)'],['Salad leaves','2 handfuls'],['Salsa or yogurt-garlic sauce','2 tbsp']],sw:'Good with leftover chicken from the prep.'}]},
+  {t:'Chicken wraps',kc:720,p:70,items:[['Tortilla wrap','2'],['Chicken breast','half a 500 g pack (≈250 g raw)'],['Salad leaves','2 handfuls'],['Salsa or yogurt-garlic sauce','2 tbsp']],sw:'Good with leftover chicken from the prep.'}]},
  {n:'Snack',time:'16:00',o:[
   {t:'Varškė + apple',kc:215,p:29,items:[['Liesa varškė','1 pack (180 g)'],['Apple','1']],sw:''},
   {t:'Shake + banana',kc:240,p:25,items:[['Protein shake','1 scoop with water'],['Banana','1']],sw:'Lunch later than 13:30? Have this straight after the gym.'},
@@ -1019,9 +1040,9 @@ const M=[
   {t:'Tuna on rye',kc:245,p:36,items:[['Tuna in own juice','1 can, drained'],['Rye bread','1 slice'],['Cucumber','a few slices']],sw:''}]},
  {n:'Dinner',time:'19:00–20:00',o:[
   {t:'Salmon + potatoes',kc:555,p:37,items:[['Salmon fillet','1 portion (≈150 g)'],['Potatoes','2 small (≈200 g)'],['Veg or big salad','2 fists'],['Olive oil','1 tsp']],sw:'Salmon up to 4 times a week.'},
-  {t:'Chicken + rice',kc:560,p:62,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Rice','¾ cup cooked'],['Veg','2 fists'],['Olive oil','1 tsp']],sw:'Lazy version: half a roasted chicken, skin off.'},
+  {t:'Chicken + rice',kc:560,p:62,items:[['Chicken breast','half a 500 g pack (≈250 g raw)'],['Rice','¾ cup cooked'],['Veg','2 fists'],['Olive oil','1 tsp']],sw:'Lazy version: half a roasted chicken, skin off.'},
   {t:'Pork + potatoes',kc:545,p:55,items:[['Pork tenderloin (cooked)','1.5 palms (≈180 g)'],['Potatoes','2–3 small (≈250 g)'],['Sauerkraut','a big forkful'],['Olive oil','1 tsp']],sw:''},
-  {t:'Chicken + grikiai',kc:520,p:60,items:[['Chicken breast (cooked)','1.5 palms (≈180 g)'],['Grikiai','¾ cup cooked'],['Sauerkraut or cucumber','2 fists'],['Olive oil','1 tsp']],sw:''}]},
+  {t:'Chicken + grikiai',kc:520,p:60,items:[['Chicken breast','half a 500 g pack (≈250 g raw)'],['Grikiai','¾ cup cooked'],['Sauerkraut or cucumber','2 fists'],['Olive oil','1 tsp']],sw:''}]},
  {n:'Evening',time:'21:00',o:[
   {t:'Skyr + nuts',kc:220,p:22,items:[['Skyr','200 g'],['Nuts','small palmful']],sw:''},
   {t:'Varškė + berries',kc:175,p:29,items:[['Liesa varškė','1 pack (180 g)'],['Frozen berries','a handful']],sw:'Slow protein, best before sleep.'},
@@ -1039,7 +1060,7 @@ $('#meals').addEventListener('click',e=>{const li=e.target.closest('li.ftap');if
 $('#meals').addEventListener('keydown',e=>{const li=e.target.closest('li.ftap');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();li.click()}});
 const fmtN=n=>n.toLocaleString('en-US');
 function foodTot(){const kc=M.reduce((a,m,k)=>a+m.o[MP[k]].kc,0),p=M.reduce((a,m,k)=>a+m.o[MP[k]].p,0);
-  $('#mealtot').innerHTML=`<div class="mt"><div class="k">Your day</div><div class="v">≈${fmtN(kc)}<small> kcal</small></div></div><div class="mt"><div class="k">Protein</div><div class="v">≈${p}<small> g</small></div></div><div class="mtnote"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>On target: any mix lands at 2,050–2,270 kcal and 185–240 g protein.<small>Rest days: take ¾ of the rice, grikiai or potatoes.</small></span></div>`}
+  $('#mealtot').innerHTML=`<div class="mt"><div class="k">Your day</div><div class="v">≈${fmtN(kc)}<small> kcal</small></div></div><div class="mt"><div class="k">Protein</div><div class="v">≈${p}<small> g</small></div></div><div class="mtnote"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>On target: any mix lands at 2,050–2,290 kcal and 185–245 g protein.<small>Rest days: take ¾ of the rice, grikiai or potatoes.</small></span></div>`}
 function mealBody(k){const o=M[k].o[MP[k]];return `<ul>${o.items.map(it=>foodRow(it)).join('')}</ul>${o.sw?`<div class="swapline">${o.sw}</div>`:''}`}
 function renderFood(){
   $('#meals').innerHTML=M.map((m,k)=>`<div class="card meal" data-m="${k}"><div class="mh"><h3 style="font-size:16px">${m.n}</h3><span class="time">${m.time}</span><span class="kc">≈${m.o[MP[k]].kc} kcal</span></div><div class="opts" role="tablist" aria-label="${m.n} options">${m.o.map((o,j)=>`<button role="tab" aria-selected="${j===MP[k]}" data-j="${j}">${o.t}</button>`).join('')}</div><div class="mbody">${mealBody(k)}</div></div>`).join('');
@@ -1128,10 +1149,14 @@ $('#tl').innerHTML=T.map(t=>{const d=new Date(t[0]+'T00:00:00');return `<div cla
 
 /* ---------- check-in ---------- */
 const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-let wi=LS.get('leanWeigh',{w:Array(7).fill(''),last:''});
-$('#inputs').innerHTML=days.map((d,i)=>`<div class="field"><label for="w${i}">${d}</label><input id="w${i}" type="number" step="0.1" inputmode="decimal" value="${wi.w[i]||''}" placeholder="—"></div>`).join('');
+/* weights: accept 94.1 or 94,1; repair old saves where the comma was dropped (941 -> 94.1) */
+const kgClean=v=>String(v||'').replace(',','.').replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1').replace(/(\.\d).+/,'$1');
+const kgFix=v=>{v=kgClean(v);if(/^\d{3,4}$/.test(v)&&+v>400&&+v<2000)v=(v/10).toFixed(1);return v};
+let wi=LS.get('leanWeigh',{w:Array(7).fill(''),last:''});wi.w=wi.w.map(kgFix);wi.last=kgFix(wi.last);
+$('#inputs').innerHTML=days.map((d,i)=>`<div class="field"><label for="w${i}">${d}</label><input id="w${i}" class="kg" type="text" inputmode="decimal" autocomplete="off" value="${wi.w[i]||''}" placeholder="—"></div>`).join('');
 $('#lastavg').value=wi.last||'';
 function calc(){
+  $$('input.kg').forEach(el=>{const f=kgClean(el.value);if(f!==el.value)el.value=f});
   wi.w=days.map((_,i)=>$('#w'+i).value);wi.last=$('#lastavg').value;LS.set('leanWeigh',wi);
   const v=wi.w.map(parseFloat).filter(x=>x>40&&x<200);
   const last=parseFloat(wi.last)||95.1;
