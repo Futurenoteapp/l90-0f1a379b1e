@@ -1044,9 +1044,9 @@ const M=[
   {t:'Tuna on rye',kc:245,p:36,items:[['Tuna in own juice','1 can (185 g)'],['Rye bread (TOSTE)','1 slice (≈35 g)'],['Cucumber','100 g']],sw:''}]},
  {n:'Dinner',time:'19:00–20:00',o:[
   {t:'Salmon + potatoes',kc:555,p:37,items:[['Salmon fillet','150 g'],['Potatoes','200 g'],['Veg or salad','200 g'],['Olive oil','5 g (1 tsp)']],sw:'Salmon up to 4 times a week.'},
-  {t:'Chicken + rice',kc:695,p:66,items:[['Chicken breast','250 g (half a pack)'],['Rice','1 bag (100 g dry)'],['Veg (frozen mix or fresh)','200 g']],sw:'No oil needed: the bag of rice carries this meal.'},
+  {t:'Chicken + rice',kc:565,p:62,items:[['Chicken breast','250 g (half a pack)'],['Rice','½ bag (cook 1 bag, eat half)'],['Veg (frozen mix or fresh)','200 g'],['Olive oil','5 g (1 tsp)']],sw:'Keep the other half of the rice for tomorrow\'s dinner.'},
   {t:'Pork + potatoes',kc:545,p:55,items:[['Pork tenderloin','240 g'],['Potatoes','250 g'],['Sauerkraut','100 g'],['Olive oil','5 g (1 tsp)']],sw:''},
-  {t:'Chicken + grikiai',kc:660,p:71,items:[['Chicken breast','250 g (half a pack)'],['Grikiai','1 bag (100 g dry)'],['Sauerkraut or cucumber','200 g']],sw:''}]},
+  {t:'Chicken + grikiai',kc:530,p:65,items:[['Chicken breast','250 g (half a pack)'],['Grikiai','½ bag (cook 1 bag, eat half)'],['Sauerkraut or cucumber','200 g'],['Olive oil','5 g (1 tsp)']],sw:''}]},
  {n:'Evening',time:'21:00',o:[
   {t:'Skyr + nuts',kc:220,p:22,items:[['Skyr','200 g'],['Nuts','15 g']],sw:''},
   {t:'Varškė + berries',kc:175,p:29,items:[['Liesa varškė','180 g (1 pack)'],['Frozen berries','80 g']],sw:'Slow protein, best before sleep.'},
@@ -1063,8 +1063,8 @@ function foodRow(it){const k=foodKey(it[0]);if(!k)return `<li class="fplain"><sp
 $('#meals').addEventListener('click',e=>{const li=e.target.closest('li.ftap');if(li){const [gi,ii]=SPOSf()[li.dataset.k];openProd(gi,ii,li.dataset.k)}});
 $('#meals').addEventListener('keydown',e=>{const li=e.target.closest('li.ftap');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();li.click()}});
 const fmtN=n=>n.toLocaleString('en-US');
-function foodTot(){const kc=M.reduce((a,m,k)=>a+m.o[MP[k]].kc,0),p=M.reduce((a,m,k)=>a+m.o[MP[k]].p,0),hi=kc>2450;
-  $('#mealtot').innerHTML=`<div class="mt${hi?' hi':''}"><div class="k">Your day</div><div class="v">≈${fmtN(kc)}<small> kcal</small></div></div><div class="mt"><div class="k">Protein</div><div class="v">≈${p}<small> g</small></div></div><div class="mtnote${hi?' hi':''}">${hi?'<svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.5h.01"/></svg><span>A bit high today. Pick potatoes for dinner or a lighter evening to stay under 2,450 kcal.<small>Target: 2,100–2,450 kcal and 185 g+ protein.</small></span>':'<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>On target: 2,100–2,450 kcal and 185 g+ protein.<small>Rest days: choose a potato dinner or skip the 16:00 snack.</small></span>'}</div>`}
+function foodTot(){const kc=M.reduce((a,m,k)=>a+m.o[MP[k]].kc,0),p=M.reduce((a,m,k)=>a+m.o[MP[k]].p,0),hi=kc>2400;
+  $('#mealtot').innerHTML=`<div class="mt${hi?' hi':''}"><div class="k">Your day</div><div class="v">≈${fmtN(kc)}<small> kcal</small></div></div><div class="mt"><div class="k">Protein</div><div class="v">≈${p}<small> g</small></div></div><div class="mtnote${hi?' hi':''}">${hi?'<svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.5h.01"/></svg><span>A bit high today. Pick potatoes for dinner or a lighter evening to stay under 2,400 kcal.<small>Target: 2,050–2,350 kcal and 185 g+ protein.</small></span>':'<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>On target: 2,050–2,350 kcal and 185 g+ protein.<small>Rest days: choose a potato dinner or skip the 16:00 snack.</small></span>'}</div>`}
 function mealBody(k){const o=M[k].o[MP[k]];return `<ul>${o.items.map(it=>foodRow(it)).join('')}</ul>${o.sw?`<div class="swapline">${o.sw}</div>`:''}`}
 function renderFood(){
   $('#meals').innerHTML=M.map((m,k)=>`<div class="card meal" data-m="${k}"><div class="mh"><h3 style="font-size:16px">${m.n}</h3><span class="time">${m.time}</span><span class="kc">≈${m.o[MP[k]].kc} kcal</span></div><div class="opts" role="tablist" aria-label="${m.n} options">${m.o.map((o,j)=>`<button role="tab" aria-selected="${j===MP[k]}" data-j="${j}">${o.t}</button>`).join('')}</div><div class="mbody">${mealBody(k)}</div></div>`).join('');
@@ -1181,6 +1181,10 @@ $$('#inputs input,#lastavg').forEach(i=>i.addEventListener('input',calc));
 function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
+/* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
+const APPV='lean90-v17';
+async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
