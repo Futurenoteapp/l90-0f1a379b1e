@@ -132,6 +132,28 @@ section{padding:46px 0 4px;scroll-margin-top:70px}
 @media (max-width:399px){.lgpick{gap:8px;padding-right:8px}.lgpick .xth{width:40px;height:40px}.lgpick span:not(.xth){font-size:13px}}
 @media (max-width:360px){.lgpicks{grid-template-columns:1fr}}
 @media (min-width:721px){.lgpicks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lgdlist{margin-top:12px;display:grid;gap:8px}
+.lgd{background:#fff;border:1px solid #cfe3da;border-radius:14px;overflow:hidden}
+.lgdrow{width:100%;display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border:0;background:none;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.lgdrow .xth{width:44px;height:44px;border-radius:10px}
+.lgdt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.lgdt b{font-size:15px}
+.lgdt small{font-size:13px;color:#6b7280;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lgdok{width:22px;height:22px;flex:none;stroke:#fff;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;background:var(--acc);border-radius:50%;padding:4px;box-sizing:border-box}
+.lgdrow .chev{width:18px;height:18px;flex:none;stroke:var(--ink3);fill:none;stroke-width:2;transition:transform .35s var(--ease)}
+.lgd.open .chev{transform:rotate(180deg)}
+.lgdbody{padding:2px 14px 12px 64px;display:grid;gap:4px;animation:swapIn .35s var(--ease)}
+.lgdbody div{display:flex;justify-content:space-between;font-size:14px;color:#6b7280;border-top:1px solid var(--line);padding-top:6px}
+.lgdbody div:first-child{border-top:0;padding-top:0}
+.lgdbody em{font-style:normal;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.lgedit{justify-self:start;margin-top:2px;min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0 4px;margin-left:-4px;font:inherit;font-size:13.5px;font-weight:650;color:var(--acc);cursor:pointer}
+.lgfin{width:100%;justify-content:center;height:50px;margin-top:12px;font-size:15.5px;border-radius:12px}
+.lgfin[aria-disabled="true"]{background:#e8ebe9;border-color:#e8ebe9;color:#8a938f}
+.lgx.need{animation:nudge .35s}
+@keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.lgmore{width:100%;margin-top:12px;height:48px;border:1px dashed #b9c9c1;border-radius:14px;background:#fff;font:inherit;font-size:15px;font-weight:650;color:var(--acc);cursor:pointer}
+.lgmore:active,.lgdrow:active{background:var(--accs)}
+@media (min-width:721px){.lgdlist,.lgmore{max-width:640px}}
 .lgx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
 .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .lgh b{font-size:15.5px}
@@ -955,34 +977,53 @@ function relD(k){const [y,m,d]=k.split('-').map(Number),t=new Date(y,m-1,d),n=Ma
 /* one session per day and day type: key "YYYY-MM-DD|Upper body" */
 const dOf=k=>k.split('|')[0];
 function sess(type){const k=TODAY()+'|'+type;let x=LOG.s[k];if(!x){x=LOG.s[k]={type,ex:[]}}
-  if(!x.ex.length&&!x.seeded){x.seeded=1;const prev=Object.keys(LOG.s).filter(d=>dOf(d)<TODAY()&&LOG.s[d].type===type&&LOG.s[d].ex.some(e=>e.sets.some(z=>z.done))).sort().pop();
-    if(prev)x.ex=LOG.s[prev].ex.filter(e=>e.sets.some(z=>z.done)).map(e=>({n:e.n,sets:[{},{},{}]}))}
   return x}
 function hist(n){return Object.keys(LOG.s).filter(d=>dOf(d)<TODAY()).sort().reverse().map(d=>{const e=LOG.s[d].ex.find(z=>z.n===n);const st=e?e.sets.filter(z=>z.done&&z.r&&z.kg!==''):[];return st.length?{d:dOf(d),st}:null}).filter(Boolean).slice(0,3)}
 /* small moving picture: the demo's start and finish frames, softly blended back and forth */
 const SHORT=Object.fromEntries(Object.values(IDEAS).flat().map(x=>[x[0],x[1]]));
 const xThumb=n=>{const t=EX[n];return t?`<span class="xth" data-x="${n}" role="button" aria-label="Show ${n} demo"><img loading="lazy" src="ex/t/${t[0]}_0.jpg" alt=""><img loading="lazy" class="b" src="ex/t/${t[0]}_1.jpg" alt=""></span>`:`<span class="xth none"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span>`};
+const nReady=e=>e.sets.filter(z=>z.done||(z.r&&z.kg!==''&&z.kg!==undefined)).length;
+const finLbl=e=>{const n=nReady(e);return n?`Complete exercise · ${n} set${n>1?'s':''}`:'Complete exercise'};
+const setsTxt=st=>new Set(st.map(z=>nfmt(z.kg))).size===1?`${nfmt(st[0].kg)} kg × ${st.map(z=>z.r).join(', ')}`:st.map(z=>`${nfmt(z.kg)}×${z.r}`).join(', ');
+let LGOPEN={},LGPICK=false;
 function renderLog(){const el=$('#logblk');if(!el)return;const w=W[sel],x=sess(w.t),k=TODAY(),[r0,d0]=relD(k);
-  const ideas=(w.mus||[]).flatMap(m=>(IDEAS[m]||[]).map(i=>i[0])).filter(n=>!x.ex.some(e=>e.n===n));
-  el.innerHTML=`<div class="sblk lgblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></span><div><b>Your log</b><small>${r0} · ${d0}. Grey numbers are last time: tap ✓ to repeat them.</small></div></div>
-  ${x.ex.map((e,ei)=>{const h=hist(e.n),last=h[0]?h[0].st:[];return `<div class="lgx" data-e="${ei}"><div class="lgh">${xThumb(e.n)}<b>${e.n}</b><button class="lgrm" aria-label="Remove ${e.n}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-   ${h.length?`<div class="lghist">${h.map(o=>{const [r,ds]=relD(o.d);return `<div><span>${r} <i>${ds}</i></span><em>${new Set(o.st.map(z=>nfmt(z.kg))).size===1?`${nfmt(o.st[0].kg)} kg × ${o.st.map(z=>z.r).join(', ')}`:o.st.map(z=>`${nfmt(z.kg)}×${z.r}`).join(', ')}</em></div>`}).join('')}</div>`:'<div class="lghist none">First time logging this one.</div>'}
+  const done=x.ex.map((e,ei)=>({e,ei})).filter(o=>o.e.complete),act=x.ex.map((e,ei)=>({e,ei})).filter(o=>!o.e.complete);
+  /* picker: what you did last time on this day type first, then ideas */
+  const prev=Object.keys(LOG.s).filter(d=>dOf(d)<k&&LOG.s[d].type===w.t).sort().pop();
+  const lastNames=prev?LOG.s[prev].ex.filter(e=>e.sets.some(z=>z.done)).map(e=>e.n):[];
+  const pool=[...new Set([...lastNames,...(w.mus||[]).flatMap(m=>(IDEAS[m]||[]).map(i=>i[0]))])].filter(n=>!x.ex.some(e=>e.n===n)).slice(0,8);
+  const pickOpen=LGPICK||(!act.length&&!done.length);
+  el.innerHTML=`<div class="sblk lgblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></span><div><b>Your log</b><small>${r0} · ${d0}${done.length?` · ${done.length} done`:''}</small></div></div>
+  ${done.length?`<div class="lgdlist">${done.map(({e,ei})=>{const st=e.sets.filter(z=>z.done),op=LGOPEN[e.n];return `<div class="lgd${op?' open':''}" data-e="${ei}"><button class="lgdrow" aria-expanded="${!!op}">${xThumb(e.n)}<span class="lgdt"><b>${e.n}</b><small>${st.length} sets · ${setsTxt(st)}</small></span><svg class="lgdok" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+    ${op?`<div class="lgdbody">${st.map((z,si)=>`<div><span>Set ${si+1}</span><em>${nfmt(z.kg)} kg × ${z.r}</em></div>`).join('')}<button class="lgedit">Edit</button></div>`:''}</div>`}).join('')}</div>`:''}
+  ${act.map(({e,ei})=>{const h=hist(e.n),last=h[0]?h[0].st:[],ready=e.sets.some(z=>z.done||(z.r&&z.kg!==''&&z.kg!==undefined));return `<div class="lgx" data-e="${ei}"><div class="lgh">${xThumb(e.n)}<b>${e.n}</b><button class="lgrm" aria-label="Remove ${e.n}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+   ${h.length?`<div class="lghist">${h.map(o=>{const [r,ds]=relD(o.d);return `<div><span>${r} <i>${ds}</i></span><em>${setsTxt(o.st)}</em></div>`}).join('')}</div>`:'<div class="lghist none">First time logging this one.</div>'}
    <div class="lgsets"><div class="lgs lghd"><span></span><small>Reps</small><small>kg</small><span></span></div>${e.sets.map((z,si)=>{const pl=last[si]||last[last.length-1]||{};return `<div class="lgs${z.done?' done':''}" data-s="${si}"><span class="sn">${si+1}</span><label><input class="lgr" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${z.r??''}" placeholder="${pl.r||'–'}" aria-label="Set ${si+1} reps"></label><label><input class="lgk" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${z.kg??''}" placeholder="${pl.kg!==undefined&&pl.kg!==''?nfmt(pl.kg):'–'}" aria-label="Set ${si+1} kg"></label><button class="lgc" aria-label="Set ${si+1} done"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></button></div>`}).join('')}
-   ${e.sets.length<6?`<button class="lgplus">+ Add set ${e.sets.length+1}</button>`:''}</div></div>`}).join('')}
-  <div class="lgadd"><div class="ilab">Add an exercise</div><div class="lgpicks">${ideas.slice(0,8).map(n=>`<button class="lgpick" data-n="${n}">${xThumb(n)}<span>${(SHORT[n]||n).replace(/-/g,'‑')}</span><i>+</i></button>`).join('')}</div>
-   <div class="lgown"><input id="lgname" placeholder="Type your own exercise" autocomplete="off"><button class="btn pri" id="lgaddb">Add</button></div></div></div>`}
+   ${e.sets.length<6?`<button class="lgplus">+ Add set ${e.sets.length+1}</button>`:''}</div>
+   <button class="btn pri lgfin"${ready?'':' aria-disabled="true"'}>${finLbl(e)}</button></div>`}).join('')}
+  ${pickOpen?`<div class="lgadd"><div class="ilab">${act.length||done.length?'Add an exercise':'Pick your first exercise'}</div><div class="lgpicks">${pool.map(n=>`<button class="lgpick" data-n="${n}">${xThumb(n)}<span>${(SHORT[n]||n).replace(/-/g,'‑')}</span><i>+</i></button>`).join('')}</div>
+   <div class="lgown"><input id="lgname" placeholder="Type your own exercise" autocomplete="off"><button class="btn pri" id="lgaddb">Add</button></div></div>`:act.length?'':`<button class="lgmore">+ Add exercise</button>`}</div>`}
+const addEx=(x,n)=>{x.ex.push({n,sets:[{},{},{}]});LGPICK=false;saveLog();renderLog();const c=[...document.querySelectorAll('.lgx')].pop();if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#panel').addEventListener('click',e=>{const t=e.target;if(!t.closest('#logblk'))return;const x=sess(W[sel].t);
   {const th=t.closest('.lgh .xth[data-x]');if(th){openEx(sel,0,[[th.dataset.x,'3–4 sets']],'Your log');return}}
+  if(t.closest('.lgmore')){LGPICK=true;renderLog();return}
+  if(t.closest('.lgpick')){addEx(x,t.closest('.lgpick').dataset.n);return}
+  if(t.closest('#lgaddb')){const n=$('#lgname').value.trim();if(n)addEx(x,n.charAt(0).toUpperCase()+n.slice(1));return}
+  const dr=t.closest('.lgd');if(dr){const ei=+dr.dataset.e,e2=x.ex[ei];
+    if(t.closest('.lgedit')){e2.complete=false;delete LGOPEN[e2.n];while(e2.sets.length<3)e2.sets.push({});saveLog();renderLog();return}
+    if(t.closest('.lgdrow')){LGOPEN[e2.n]=!LGOPEN[e2.n];renderLog()}return}
   const ex=t.closest('.lgx'),ei=ex?+ex.dataset.e:-1;
-  if(t.closest('.lgpick')){x.ex.push({n:t.closest('.lgpick').dataset.n,sets:[{},{},{}]});saveLog();renderLog();return}
-  if(t.closest('#lgaddb')){const n=$('#lgname').value.trim();if(n){x.ex.push({n:n.charAt(0).toUpperCase()+n.slice(1),sets:[{},{},{}]});saveLog();renderLog()}return}
   if(t.closest('.lgrm')){const e2=x.ex[ei];if(e2.sets.some(z=>z.done||z.r||z.kg)&&!confirm(`Remove ${e2.n} and its sets from today?`))return;x.ex.splice(ei,1);saveLog();renderLog();return}
   if(t.closest('.lgplus')){x.ex[ei].sets.push({});saveLog();renderLog();return}
+  if(t.closest('.lgfin')){const e2=x.ex[ei];e2.sets.forEach(z=>{if(!z.done&&z.r&&z.kg!==''&&z.kg!==undefined)z.done=true});
+    if(!e2.sets.some(z=>z.done)){const f=ex.querySelector('.lgr');f&&f.focus();ex.classList.add('need');setTimeout(()=>ex.classList.remove('need'),700);return}
+    e2.sets=e2.sets.filter(z=>z.done);e2.complete=true;saveLog();if(navigator.vibrate)navigator.vibrate([12,40,12]);renderLog();return}
   const c=t.closest('.lgc');if(c){const row=c.closest('.lgs'),si=+row.dataset.s,z=x.ex[ei].sets[si],ri=row.querySelector('.lgr'),ki=row.querySelector('.lgk');
     if(z.done){z.done=false}else{const r=ri.value||(/^\d+$/.test(ri.placeholder)?ri.placeholder:''),kg=kgN(ki.value||(/^[\d.]+$/.test(ki.placeholder)?ki.placeholder:''));if(!r||kg===''){(r?ki:ri).focus();row.classList.add('need');setTimeout(()=>row.classList.remove('need'),700);return}z.r=r;z.kg=kg;z.done=true}
     saveLog();renderLog();if(navigator.vibrate&&z.done)navigator.vibrate(12)}});
-$('#panel').addEventListener('input',e=>{const t=e.target;if(!t.closest('.lgs'))return;const x=sess(W[sel].t),ei=+t.closest('.lgx').dataset.e,si=+t.closest('.lgs').dataset.s,z=x.ex[ei].sets[si];
-  if(t.classList.contains('lgk')){const f=kgN(t.value);if(f!==t.value)t.value=f;z.kg=f}else{t.value=t.value.replace(/\D/g,'').slice(0,3);z.r=t.value}saveLog()});
+$('#panel').addEventListener('input',e=>{const t=e.target;if(!t.closest('.lgs'))return;const x=sess(W[sel].t),ex=t.closest('.lgx'),ei=+ex.dataset.e,si=+t.closest('.lgs').dataset.s,z=x.ex[ei].sets[si];
+  if(t.classList.contains('lgk')){const f=kgN(t.value);if(f!==t.value)t.value=f;z.kg=f}else{t.value=t.value.replace(/\D/g,'').slice(0,3);z.r=t.value}saveLog();
+  const fin=ex.querySelector('.lgfin');if(fin){const ok=nReady(x.ex[ei])>0;ok?fin.removeAttribute('aria-disabled'):fin.setAttribute('aria-disabled','true');fin.textContent=finLbl(x.ex[ei])}});
 $('#panel').addEventListener('keydown',e=>{if(e.target.id==='lgname'&&e.key==='Enter'){e.preventDefault();$('#lgaddb').click()}});
 /* ---------- exercise demos ---------- */
 const EX={
@@ -1290,7 +1331,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v19';
+const APPV='lean90-v20';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
