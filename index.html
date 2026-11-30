@@ -154,6 +154,41 @@ section{padding:46px 0 4px;scroll-margin-top:70px}
 .lgmore{width:100%;margin-top:12px;height:48px;border:1px dashed #b9c9c1;border-radius:14px;background:#fff;font:inherit;font-size:15px;font-weight:650;color:var(--acc);cursor:pointer}
 .lgmore:active,.lgdrow:active{background:var(--accs)}
 @media (min-width:721px){.lgdlist,.lgmore{max-width:640px}}
+.stepc{margin-top:14px;padding:18px 20px}
+.sthead{display:flex;align-items:center;gap:12px}
+.stic{width:36px;height:36px;border-radius:11px;flex:none}
+.stt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.stt b{font-size:16px}.stt small{font-size:13px;color:#6b7280}
+.stconn{width:100%;justify-content:center;height:48px;margin-top:14px;font-size:15px;border-radius:12px}
+.stref{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;height:44px;min-width:44px;padding:0 10px;display:grid;place-items:center;cursor:pointer;font:inherit;font-size:13.5px;font-weight:650;color:var(--acc)}
+.stref svg{width:17px;height:17px;stroke:var(--ink2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stref svg.spin{animation:stspin .9s linear infinite}
+@keyframes stspin{to{transform:rotate(360deg)}}
+.stref.needs{background:var(--accs);border-color:transparent}
+.stmain{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.stnum span{font-size:34px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stnum small{font-size:14px;color:#6b7280;font-weight:600}
+.stbar{max-width:640px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0 6px}
+.stbar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.stsub{font-size:13px;color:#6b7280}
+.ststats{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left;max-width:640px}
+.ststats b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.ststats small{font-size:12px;color:#6b7280}
+.stchart{margin-top:30px;max-width:640px}
+.stbars{position:relative;height:96px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.stgoal{position:absolute;left:0;right:0;border-top:1.5px dashed #b9cdc3;pointer-events:none;z-index:1}
+.stgoal em{position:absolute;right:0;bottom:3px;font-style:normal;font-size:10.5px;font-weight:700;color:#7d9188;background:#fff;padding:0 3px;border-radius:4px}
+.stcol{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.stcol i{display:block;width:100%;max-width:34px;border-radius:8px 8px 4px 4px;background:#c3dccf;transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.stcol i.in{transform:scaleY(1)}
+.stcol.hit i{background:#6fae92}
+.stcol.today i{background:var(--acc)}
+.stv{position:absolute;left:50%;transform:translateX(-50%);margin-bottom:4px;background:#fff;padding:0 3px;border-radius:4px;z-index:2;font-size:11px;font-weight:650;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stdays{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px;text-align:center}
+.stdays small{font-size:11.5px;color:#6b7280;font-weight:600}
+.stdays small.today{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.stcol i,.stbar i{transition:none}}
+@media (max-width:360px){.stnum span{font-size:30px}}
 .lgx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
 .lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .lgh b{font-size:15.5px}
@@ -612,6 +647,7 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
     <div class="jlabels"><span>Start 95.1 kg</span><span id="jnow">Now 95.1 kg</span><span>Goal 90.0 kg</span></div>
   </div>
 
+  <div class="card stepc rise d4" id="stepsCard"></div>
   <div class="grid2 tips" style="margin-top:14px">
     <div class="card rule"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></div><div><h3>Keep lifting heavy</h3><p>Heavy weights are what tell your body to keep its muscle while you eat less. Same 4–5 gym days, same strength focus.</p></div></div>
     <div class="card rule"><div class="ic a"><svg class="i" viewBox="0 0 24 24"><path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M10 15l-2 6"/></svg></div><div><h3>Walk more than you think</h3><p>You sit a lot, so daily steps are your biggest fat-loss lever. 9–10k a day plus 3 incline walks a week.</p></div></div>
@@ -908,6 +944,11 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* Google Health (Fitbit steps): Google returns a 1-hour read-only token in the address after sign-in */
+(()=>{const h=new URLSearchParams(location.hash.slice(1));if(h.get('state')!=='steps')return;
+  try{if(h.get('access_token'))localStorage.setItem('leanFit',JSON.stringify({t:h.get('access_token'),exp:Date.now()+(+h.get('expires_in')||3600)*1000-60000}));
+    else if(h.get('error'))localStorage.setItem('leanFitErr',h.get('error'))}catch(e){}
+  history.replaceState(null,'',location.pathname+location.search+'#plan')})();
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- pills (tabs + segmented) ---------- */
@@ -1282,6 +1323,40 @@ $('#sreset').onclick=()=>{checked={};LS.set('leanShop2',checked);$$('#shoplist i
 renderShop();
 renderFood();
 
+/* ---------- steps from Fitbit via Google Health ---------- */
+const FIT={cid:'779782151478-ati6saf5od5guahjhlkp33teu66pgu6d.apps.googleusercontent.com',scope:'https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly',goal:10000};
+const fitTok=()=>{const f=LS.get('leanFit',null);return f&&f.exp>Date.now()?f.t:null};
+function fitConnect(){location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:FIT.cid,redirect_uri:location.origin+location.pathname,response_type:'token',scope:FIT.scope,state:'steps',include_granted_scopes:'true'})}
+const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+let stepsBusy=false;
+async function fitFetch(){const t=fitTok();if(!t||stepsBusy)return;stepsBusy=true;renderSteps();
+  const D=x=>({date:{year:x.getFullYear(),month:x.getMonth()+1,day:x.getDate()},time:{hours:0,minutes:0,seconds:0,nanos:0}});
+  const e=new Date();e.setHours(0,0,0,0);e.setDate(e.getDate()+1);const st=new Date(e);st.setDate(st.getDate()-14);
+  try{const r=await fetch('https://health.googleapis.com/v4/users/me/dataTypes/steps/dataPoints:dailyRollUp',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({range:{start:D(st),end:D(e)},windowSizeDays:1})});
+    if(r.status===401||r.status===403){localStorage.removeItem('leanFit')}
+    else if(r.ok){const j=await r.json(),days={};(j.rollupDataPoints||[]).forEach(p=>{const d=p.civilStartTime.date;days[`${d.year}-${String(d.month).padStart(2,'0')}-${String(d.day).padStart(2,'0')}`]=+(p.steps&&p.steps.countSum||0)});LS.set('leanSteps',{at:Date.now(),days});localStorage.removeItem('leanFitErr')}}
+  catch(e){}
+  stepsBusy=false;renderSteps(true)}
+const agoTxt=ms=>{const m=Math.round((Date.now()-ms)/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`};
+function renderSteps(anim){const el=$('#stepsCard');if(!el)return;const data=LS.get('leanSteps',null),tok=fitTok(),err=localStorage.getItem('leanFitErr');
+  const ic='<span class="ic a stic"><svg class="i" viewBox="0 0 24 24"><path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M10 15l-2 6"/></svg></span>';
+  if(!data){el.innerHTML=`<div class="sthead">${ic}<div class="stt"><b>Steps from your Fitbit</b><small>${err?'Connection was cancelled. Try again.':'Connect once with Google. Read-only, only steps.'}</small></div></div><button class="btn pri stconn">${stepsBusy?'Loading…':'Connect Google Health'}</button>`;return}
+  const today=new Date();today.setHours(0,0,0,0);
+  const week=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-6+i);return {d,k:ymd(d),n:data.days[ymd(d)]??null}});
+  const tn=week[6].n||0,past=week.slice(0,6).filter(x=>x.n!==null),avg=past.length?Math.round(past.reduce((a,x)=>a+x.n,0)/past.length):0,
+    hits=week.filter(x=>x.n>=FIT.goal).length,mx=Math.max(FIT.goal*1.15,...week.map(x=>x.n||0)),pct=Math.min(100,tn/FIT.goal*100);
+  el.innerHTML=`<div class="sthead">${ic}<div class="stt"><b>Steps</b><small>From your Fitbit · updated ${agoTxt(data.at)}</small></div>
+    <button class="stref${tok?'':' needs'}" aria-label="Update steps">${tok?`<svg viewBox="0 0 24 24"${stepsBusy?' class="spin"':''}><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>`:'Update'}</button></div>
+   <div class="stmain"><div><div class="stnum"><span id="stToday">${fmtN(tn)}</span><small> today</small></div><div class="stbar"><i style="width:${anim?0:pct}%"></i></div><div class="stsub">${tn>=FIT.goal?'Goal reached today':`${fmtN(FIT.goal-tn)} to go for 10,000`}</div></div>
+    <div class="ststats"><div><b>${fmtN(avg)}</b><small>last 6 days avg</small></div><div><b>${hits} of 7</b><small>days at 10k</small></div></div></div>
+   <div class="stchart" role="img" aria-label="Steps, last 7 days"><div class="stbars"><span class="stgoal" style="bottom:${FIT.goal/mx*100}%"><em>10k</em></span>${week.map((x,i)=>`<div class="stcol${i===6?' today':''}${x.n>=FIT.goal?' hit':''}"><i style="height:${x.n?Math.max(3,x.n/mx*100):0}%;transition-delay:${i*45}ms"></i><span class="stv" style="bottom:${x.n?Math.max(3,x.n/mx*100):0}%">${x.n===null?'–':x.n>=1000?(x.n/1000).toFixed(1).replace('.0','')+'k':x.n}</span></div>`).join('')}</div><div class="stdays">${week.map((x,i)=>`<small${i===6?' class="today"':''}>${i===6?'Today':x.d.toLocaleDateString('en-GB',{weekday:'short'})}</small>`).join('')}</div></div></div>`;
+  if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=el.querySelector('.stbar i');if(b)b.style.width=pct+'%';el.querySelectorAll('.stcol i').forEach(c=>c.classList.add('in'))}));
+  else el.querySelectorAll('.stcol i').forEach(c=>c.classList.add('in'))}
+$('#stepsCard').addEventListener('click',e=>{if(e.target.closest('.stconn'))fitConnect();else if(e.target.closest('.stref')){fitTok()?fitFetch():fitConnect()}});
+renderSteps(true);
+{const d=LS.get('leanSteps',null);if(fitTok()&&(!d||Date.now()-d.at>10*60000))fitFetch()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const d=LS.get('leanSteps',null);if(fitTok()&&(!d||Date.now()-d.at>10*60000))fitFetch();else renderSteps()}});
+
 /* ---------- timeline (relative dates) ---------- */
 const MS=86400000, today=new Date();today.setHours(0,0,0,0);
 function rel(d){const n=Math.round((d-today)/MS);if(n===0)return'Today';if(n===1)return'Tomorrow';if(n===-1)return'Yesterday';if(n>1)return n<14?`In ${n} days`:`In ${Math.round(n/7)} weeks`;return -n<14?`${-n} days ago`:`${Math.round(-n/7)} weeks ago`}
@@ -1331,7 +1406,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v20';
+const APPV='lean90-v21';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
