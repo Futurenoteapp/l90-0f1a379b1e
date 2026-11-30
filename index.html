@@ -703,6 +703,10 @@ html.v2 .stsubl>span:last-child{font-size:12px}
 html.v2 .day .dn{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px}
 html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 @media (max-width:399px){html.v2 .stat .v{font-size:24px}html.v2 .stat{padding:16px}html.v2 .hero h1{font-size:34px}}
+.remind{display:flex;align-items:center;gap:14px;margin:4px 22px 20px;padding:14px 16px;border-radius:16px;background:var(--soft)}
+.remind b{display:block;font-size:15px}.remind span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
+.remind .btn{flex:none;white-space:nowrap;text-decoration:none}
+@media (max-width:520px){.remind{flex-direction:column;align-items:stretch;margin:4px 16px 16px}.remind .btn{justify-content:center;height:46px}}
 </style>
 </head>
 <body>
@@ -776,6 +780,7 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
       <li><time>21:30</time><i></i><div><b>Wind down</b><span>Dim lights, phone away, cool bedroom (about 18 °C).</span></div></li>
       <li class="hl"><time>22:00–<br>23:00</time><i></i><div><b>Sleep, 8–9 h in bed</b><span>Aim for 7.5 h+ real sleep. This is when the fat comes off and the muscle stays.</span></div></li>
     </ol>
+    <div class="remind"><div><b>Get these as phone alerts</b><span>Weigh-in, breakfast 08:45–09:30, coffee, gym, lunch, snack, dinner, evening protein and wind-down ping you at the right time. Tap the button, then Add All.</span></div><a class="btn pri" href="reminders.ics">Add reminders to iPhone</a></div>
   </div>
 
   <h3 class="lsub">What the science says, and what you do with it</h3>
@@ -1514,7 +1519,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v24';
+const APPV='lean90-v25';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
