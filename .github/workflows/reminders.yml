@@ -6,15 +6,20 @@ on:
     - cron: '20 17 * * *'  # evening window (19:20 Vilnius winter)
   workflow_dispatch:
     inputs:
-      mode: {description: 'test, w1, w2 or w3', default: 'test'}
-concurrency: {group: reminders-${{ github.event.schedule || inputs.mode }}, cancel-in-progress: false}
+      mode:
+        description: 'test, w1, w2 or w3'
+        default: 'test'
+concurrency:
+  group: reminders-${{ github.event.schedule || inputs.mode }}
+  cancel-in-progress: false
 jobs:
   push:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: push}
+        with:
+          sparse-checkout: push
       - run: npm i --no-save --silent web-push@3
       - run: |
           case "${{ github.event.schedule }}" in
