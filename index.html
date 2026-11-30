@@ -110,6 +110,42 @@ section{padding:46px 0 4px;scroll-margin-top:70px}
 .cdur{font-size:13px;font-weight:600;color:#5b616e;background:var(--soft);padding:2px 9px;border-radius:99px;white-space:nowrap}
 .crow p{grid-column:1/-1;margin:3px 0 0;font-size:13.5px;color:#6b7280;line-height:1.45}
 .cblk{border-bottom:0;padding-bottom:8px}
+.lgblk{background:#fcfbf8}
+.lgx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.lgh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lgh b{font-size:15.5px}
+.lgrm{border:0;background:none;width:44px;height:44px;margin:-12px -12px -12px 0;border-radius:99px;display:grid;place-items:center;cursor:pointer;color:var(--ink3)}
+.lgrm svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.lgrm:active{background:var(--soft)}
+.lghist{margin:6px 0 10px;display:grid;gap:3px;font-size:13px;color:#6b7280}
+.lghist div{display:flex;gap:10px;justify-content:space-between}
+.lghist span{white-space:nowrap}.lghist em{white-space:nowrap}
+@media (max-width:360px){.lghist{font-size:12.5px}.lghist div{gap:6px}}.lghist i{font-style:normal;color:#9aa0aa;margin-left:4px}
+.lghist em{font-style:normal;font-weight:600;color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+.lghist.none{font-style:italic}
+.lgsets{display:grid;gap:8px}
+.lgs{display:grid;grid-template-columns:22px 1fr 1fr 46px;gap:8px;align-items:center;transition:opacity .2s}
+.lgs .sn{font-size:13px;font-weight:700;color:var(--ink3);text-align:center}
+.lgs label{position:relative;display:block}
+.lgs input{width:100%;box-sizing:border-box;height:46px;border:1px solid #d9d6cc;border-radius:12px;padding:0 8px;text-align:center;font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums;transition:border-color .2s,box-shadow .2s,background .2s}
+.lgs input::placeholder{color:#9a968a;font-weight:500}
+.lgs input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.lghd{margin-bottom:-4px}.lghd small{text-align:center;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.lgc{width:46px;height:46px;border-radius:12px;border:1.5px solid #cfd8d3;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s var(--ease),border-color .25s,transform .15s}
+.lgc svg{width:20px;height:20px;stroke:#7d8a84;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.lgc:active{transform:scale(.92)}
+.lgs.done .lgc{background:var(--acc);border-color:var(--acc)}
+.lgs.done .lgc svg{stroke:#fff}
+.lgs.done input{background:#eef6f2;border-color:#cfe3da}
+.lgs.need input{border-color:#d9a441;box-shadow:0 0 0 3px #f8ecd2}
+.lgplus{margin-top:2px;border:1px dashed #cfd8d3;background:none;border-radius:12px;height:40px;font:inherit;font-size:13.5px;font-weight:600;color:var(--acc);cursor:pointer}
+.lgadd{margin-top:14px}
+.lgadd .ilab{margin-top:4px}
+.lgown{display:flex;gap:8px;margin-top:10px}
+.lgown input{flex:1;min-width:0;height:44px;border:1px solid #d9d6cc;border-radius:12px;padding:0 12px;font:inherit;font-size:15px;background:#fff}
+.lgown input:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px var(--accs)}
+.lgown .btn{height:44px;padding:0 18px}
+@media (min-width:721px){.lgx,.lgadd{max-width:640px}}
 .sblk{padding:16px 22px;border-bottom:1px solid var(--line)}
 .sbh{display:flex;align-items:center;gap:12px}
 .sbh b{display:block;font-size:15.5px}
@@ -883,9 +919,46 @@ function renderPanel(){
   const isLift=w.k==='lift'||w.k==='opt', ch=isLift?['Cardio','Right after lifting']:w.k==='rest'&&w.t==='Cardio'?['Today\'s session','Pick by week, then move']:['Today','Easy day, still moving'];
   const rows=w.ex.length?`<div class="sblk cblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><b>${ch[0]}</b><small>${ch[1]}</small></div></div><div class="crows">${w.ex.map((e,i)=>{const t=EX[e[0]];return `<div class="crow${t?' tap':''}"${t?` data-i="${i}" role="button" tabindex="0"`:''}><div class="ct"><b>${e[0]}</b><span class="cdur">${e[1]}</span></div>${t?'<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>':''}${e[2]?`<p>${e[2]}</p>`:''}</div>`}).join('')}</div></div>`:'';
   $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${w.d} · ${w.t}</h3><p class="faint" style="font-size:14px">${w.focus}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span></div></div>
-  ${lift}${rows}
+  ${lift}${w.rules?'<div id="logblk"></div>':''}${rows}
   <div class="foot"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px;color:var(--acc)"><path d="M5 12l4 4 10-10"/></svg>${w.after}</div></div>`;
+  renderLog();
 }
+/* ---------- workout log: sets per exercise, saved on the phone, last 3 sessions shown ---------- */
+let LOG=LS.get('leanLog',{s:{}});
+const dkey=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const TODAY=()=>dkey(Date.now());
+const saveLog=()=>LS.set('leanLog',LOG);
+const kgN=v=>{v=String(v??'').replace(',','.').replace(/[^0-9.]/g,'');return v===''?'':v};
+const nfmt=v=>String(+(+v).toFixed(2)).replace(/\.0+$/,'');
+function relD(k){const [y,m,d]=k.split('-').map(Number),t=new Date(y,m-1,d),n=Math.round((new Date(TODAY()+'T00:00')-t)/864e5);const ds=t.toLocaleDateString('en-GB',{day:'numeric',month:'short'});return [n===0?'Today':n===1?'Yesterday':n<14?n+' days ago':Math.round(n/7)+' weeks ago',ds]}
+/* one session per day and day type: key "YYYY-MM-DD|Upper body" */
+const dOf=k=>k.split('|')[0];
+function sess(type){const k=TODAY()+'|'+type;let x=LOG.s[k];if(!x){x=LOG.s[k]={type,ex:[]}}
+  if(!x.ex.length&&!x.seeded){x.seeded=1;const prev=Object.keys(LOG.s).filter(d=>dOf(d)<TODAY()&&LOG.s[d].type===type&&LOG.s[d].ex.some(e=>e.sets.some(z=>z.done))).sort().pop();
+    if(prev)x.ex=LOG.s[prev].ex.filter(e=>e.sets.some(z=>z.done)).map(e=>({n:e.n,sets:[{},{},{}]}))}
+  return x}
+function hist(n){return Object.keys(LOG.s).filter(d=>dOf(d)<TODAY()).sort().reverse().map(d=>{const e=LOG.s[d].ex.find(z=>z.n===n);const st=e?e.sets.filter(z=>z.done&&z.r&&z.kg!==''):[];return st.length?{d:dOf(d),st}:null}).filter(Boolean).slice(0,3)}
+function renderLog(){const el=$('#logblk');if(!el)return;const w=W[sel],x=sess(w.t),k=TODAY(),[r0,d0]=relD(k);
+  const ideas=(w.mus||[]).flatMap(m=>(IDEAS[m]||[]).map(i=>i[0])).filter(n=>!x.ex.some(e=>e.n===n));
+  el.innerHTML=`<div class="sblk lgblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></span><div><b>Your log</b><small>${r0} · ${d0}. Grey numbers are last time: tap ✓ to repeat them.</small></div></div>
+  ${x.ex.map((e,ei)=>{const h=hist(e.n),last=h[0]?h[0].st:[];return `<div class="lgx" data-e="${ei}"><div class="lgh"><b>${e.n}</b><button class="lgrm" aria-label="Remove ${e.n}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+   ${h.length?`<div class="lghist">${h.map(o=>{const [r,ds]=relD(o.d);return `<div><span>${r} <i>${ds}</i></span><em>${new Set(o.st.map(z=>nfmt(z.kg))).size===1?`${nfmt(o.st[0].kg)} kg × ${o.st.map(z=>z.r).join(', ')}`:o.st.map(z=>`${nfmt(z.kg)}×${z.r}`).join(', ')}</em></div>`}).join('')}</div>`:'<div class="lghist none">First time logging this one.</div>'}
+   <div class="lgsets"><div class="lgs lghd"><span></span><small>Reps</small><small>kg</small><span></span></div>${e.sets.map((z,si)=>{const pl=last[si]||last[last.length-1]||{};return `<div class="lgs${z.done?' done':''}" data-s="${si}"><span class="sn">${si+1}</span><label><input class="lgr" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${z.r??''}" placeholder="${pl.r||'–'}" aria-label="Set ${si+1} reps"></label><label><input class="lgk" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${z.kg??''}" placeholder="${pl.kg!==undefined&&pl.kg!==''?nfmt(pl.kg):'–'}" aria-label="Set ${si+1} kg"></label><button class="lgc" aria-label="Set ${si+1} done"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></button></div>`}).join('')}
+   ${e.sets.length<6?`<button class="lgplus">+ Add set ${e.sets.length+1}</button>`:''}</div></div>`}).join('')}
+  <div class="lgadd"><div class="ilab">Add an exercise</div><div class="ipills">${ideas.slice(0,8).map(n=>`<button class="ip lgpick" data-n="${n}">${n.replace(/ \(.*\)$/,'').replace(' or ',' / ')}</button>`).join('')}</div>
+   <div class="lgown"><input id="lgname" placeholder="Or type your own, e.g. Machine chest press" autocomplete="off"><button class="btn pri" id="lgaddb">Add</button></div></div></div>`}
+$('#panel').addEventListener('click',e=>{const t=e.target;if(!t.closest('#logblk'))return;const x=sess(W[sel].t);
+  const ex=t.closest('.lgx'),ei=ex?+ex.dataset.e:-1;
+  if(t.closest('.lgpick')){x.ex.push({n:t.closest('.lgpick').dataset.n,sets:[{},{},{}]});saveLog();renderLog();return}
+  if(t.closest('#lgaddb')){const n=$('#lgname').value.trim();if(n){x.ex.push({n:n.charAt(0).toUpperCase()+n.slice(1),sets:[{},{},{}]});saveLog();renderLog()}return}
+  if(t.closest('.lgrm')){const e2=x.ex[ei];if(e2.sets.some(z=>z.done||z.r||z.kg)&&!confirm(`Remove ${e2.n} and its sets from today?`))return;x.ex.splice(ei,1);saveLog();renderLog();return}
+  if(t.closest('.lgplus')){x.ex[ei].sets.push({});saveLog();renderLog();return}
+  const c=t.closest('.lgc');if(c){const row=c.closest('.lgs'),si=+row.dataset.s,z=x.ex[ei].sets[si],ri=row.querySelector('.lgr'),ki=row.querySelector('.lgk');
+    if(z.done){z.done=false}else{const r=ri.value||(/^\d+$/.test(ri.placeholder)?ri.placeholder:''),kg=kgN(ki.value||(/^[\d.]+$/.test(ki.placeholder)?ki.placeholder:''));if(!r||kg===''){(r?ki:ri).focus();row.classList.add('need');setTimeout(()=>row.classList.remove('need'),700);return}z.r=r;z.kg=kg;z.done=true}
+    saveLog();renderLog();if(navigator.vibrate&&z.done)navigator.vibrate(12)}});
+$('#panel').addEventListener('input',e=>{const t=e.target;if(!t.closest('.lgs'))return;const x=sess(W[sel].t),ei=+t.closest('.lgx').dataset.e,si=+t.closest('.lgs').dataset.s,z=x.ex[ei].sets[si];
+  if(t.classList.contains('lgk')){const f=kgN(t.value);if(f!==t.value)t.value=f;z.kg=f}else{t.value=t.value.replace(/\D/g,'').slice(0,3);z.r=t.value}saveLog()});
+$('#panel').addEventListener('keydown',e=>{if(e.target.id==='lgname'&&e.key==='Enter'){e.preventDefault();$('#lgaddb').click()}});
 /* ---------- exercise demos ---------- */
 const EX={
 'Bench press':['Barbell_Bench_Press_-_Medium_Grip','Chest, shoulders, triceps',['Eyes under the bar, feet flat, shoulder blades squeezed together.','Lower the bar slowly to the middle of your chest.','Press up and slightly back until arms are straight.'],'Bouncing the bar off your chest or lifting your hips.',150],
@@ -1031,29 +1104,39 @@ const M=[
   {t:'Oats bowl',kc:520,p:50,items:[['Oats, dry','60 g'],['Greek yogurt 0–2 %','200 g (half a tub)'],['Protein powder','1 scoop (≈34 g)'],['Frozen berries','100 g']],sw:'Mix it the night before for overnight oats.'},
   {t:'Egg wrap',kc:490,p:40,items:[['Eggs, scrambled in a dry pan','3'],['Tortilla wrap','1 (≈60 g)'],['Skyr','150 g'],['Cucumber or cherry tomatoes','100 g']],sw:'Hot breakfast in 5 minutes.'},
   {t:'Curd bowl',kc:470,p:50,items:[['Liesa varškė','180 g (1 pack)'],['Skyr','150 g'],['Oats, dry','40 g'],['Frozen berries','80 g'],['Banana','half (≈60 g)']],sw:'No cooking, 2 minutes.'},
-  {t:'Eggs on rye',kc:500,p:40,items:[['Eggs, fried or boiled','3'],['Rye bread (TOSTE)','2 slices (≈70 g)'],['Skyr','150 g'],['Cucumber or cherry tomatoes','100 g']],sw:'Fry in a dry non-stick pan or with a drop of oil.'}]},
+  {t:'Eggs on rye',kc:500,p:40,items:[['Eggs, fried or boiled','3'],['Rye bread (TOSTE)','2 slices (≈70 g)'],['Skyr','150 g'],['Cucumber or cherry tomatoes','100 g']],sw:'Fry in a dry non-stick pan or with a drop of oil.'},
+  {t:'Skyr bowl',kc:485,p:41,items:[['Skyr','300 g'],['Oats, dry','50 g'],['Frozen berries','100 g'],['Nuts','10 g']],sw:'No cooking: oats soften in the skyr in 5 minutes.'},
+  {t:'Tuna & egg wrap',kc:490,p:49,items:[['Tortilla wrap','1 (≈60 g)'],['Eggs, scrambled in a dry pan','2'],['Tuna in own juice','half a can (≈90 g)'],['Skyr','150 g'],['Cucumber or cherry tomatoes','100 g']],sw:'Use the other half of the tuna at lunch or the next day.'}]},
  {n:'Lunch',time:'13:00–14:00',o:[
   {t:'Chicken + rice',kc:755,p:68,items:[['Chicken breast','250 g (half a pack)'],['Rice','1 bag (100 g dry)'],['Frozen veg mix','200 g (half a bag)'],['Olive oil + light sauce','5 g oil + 30 g sauce']],sw:'One 500 g chicken pack = 2 meals. One rice bag = one meal.'},
   {t:'Pork + grikiai',kc:750,p:66,items:[['Pork tenderloin','240 g'],['Grikiai','1 bag (100 g dry)'],['Frozen veg mix','200 g (half a bag)'],['Olive oil + light sauce','5 g oil + 30 g sauce']],sw:'Tenderloin (išpjova) is as lean as chicken.'},
   {t:'Quick bowl',kc:690,p:61,items:[['Grikiai','1 bag (100 g dry)'],['Boiled eggs','2'],['Tuna in own juice','1 can (185 g)'],['Veg: cucumber, sauerkraut or frozen mix','200 g']],sw:'Your go-to bowl. Boil 10 eggs at once on Sunday.'},
-  {t:'Chicken wraps',kc:720,p:70,items:[['Tortilla wrap','2 (≈120 g)'],['Chicken breast','250 g (half a pack)'],['Salad leaves','60 g'],['Salsa or yogurt-garlic sauce','30 g']],sw:'Good with leftover chicken from the prep.'}]},
+  {t:'Chicken wraps',kc:720,p:70,items:[['Tortilla wrap','2 (≈120 g)'],['Chicken breast','250 g (half a pack)'],['Salad leaves','60 g'],['Salsa or yogurt-garlic sauce','30 g']],sw:'Good with leftover chicken from the prep.'},
+  {t:'Pork + rice',kc:755,p:57,items:[['Pork tenderloin','240 g'],['Rice','1 bag (100 g dry)'],['Frozen veg mix','200 g (half a bag)'],['Olive oil + light sauce','5 g oil + 30 g sauce']],sw:''},
+  {t:'Chicken + potatoes',kc:715,p:68,items:[['Chicken breast','250 g (half a pack)'],['Potatoes','400 g'],['Frozen veg mix','200 g (half a bag)'],['Olive oil + light sauce','5 g oil + 30 g sauce']],sw:'Oven 200 °C, chicken and potato wedges on one tray, 25–30 min.'}]},
  {n:'Snack',time:'16:00',o:[
   {t:'Varškė + apple',kc:215,p:29,items:[['Liesa varškė','180 g (1 pack)'],['Apple','1 (≈150 g)']],sw:''},
   {t:'Shake + banana',kc:240,p:25,items:[['Protein shake','1 scoop (≈34 g) with water'],['Banana','1 (≈120 g)']],sw:'Lunch later than 13:30? Have this straight after the gym.'},
   {t:'Skyr + banana',kc:255,p:27,items:[['Skyr','250 g'],['Banana','1 (≈120 g)']],sw:''},
-  {t:'Tuna on rye',kc:245,p:36,items:[['Tuna in own juice','1 can (185 g)'],['Rye bread (TOSTE)','1 slice (≈35 g)'],['Cucumber','100 g']],sw:''}]},
+  {t:'Tuna on rye',kc:245,p:36,items:[['Tuna in own juice','1 can (185 g)'],['Rye bread (TOSTE)','1 slice (≈35 g)'],['Cucumber','100 g']],sw:''},
+  {t:'Greek yogurt + apple',kc:245,p:23,items:[['Greek yogurt 0–2 %','250 g'],['Apple','1 (≈150 g)']],sw:''},
+  {t:'Shake + apple',kc:215,p:25,items:[['Protein shake','1 scoop (≈34 g) with water'],['Apple','1 (≈150 g)']],sw:''}]},
  {n:'Dinner',time:'19:00–20:00',o:[
   {t:'Salmon + potatoes',kc:555,p:37,items:[['Salmon fillet','150 g'],['Potatoes','200 g'],['Veg or salad','200 g'],['Olive oil','5 g (1 tsp)']],sw:'Salmon up to 4 times a week.'},
   {t:'Chicken + rice',kc:565,p:62,items:[['Chicken breast','250 g (half a pack)'],['Rice','½ bag (cook 1 bag, eat half)'],['Veg (frozen mix or fresh)','200 g'],['Olive oil','5 g (1 tsp)']],sw:'Keep the other half of the rice for tomorrow\'s dinner.'},
   {t:'Pork + potatoes',kc:545,p:55,items:[['Pork tenderloin','240 g'],['Potatoes','250 g'],['Sauerkraut','100 g'],['Olive oil','5 g (1 tsp)']],sw:''},
-  {t:'Chicken + grikiai',kc:530,p:65,items:[['Chicken breast','250 g (half a pack)'],['Grikiai','½ bag (cook 1 bag, eat half)'],['Sauerkraut or cucumber','200 g'],['Olive oil','5 g (1 tsp)']],sw:''}]},
+  {t:'Chicken + grikiai',kc:530,p:65,items:[['Chicken breast','250 g (half a pack)'],['Grikiai','½ bag (cook 1 bag, eat half)'],['Sauerkraut or cucumber','200 g'],['Olive oil','5 g (1 tsp)']],sw:''},
+  {t:'Salmon + grikiai',kc:540,p:39,items:[['Salmon fillet','150 g'],['Grikiai','½ bag (cook 1 bag, eat half)'],['Veg (frozen mix or fresh)','200 g']],sw:'Salmon is fatty enough: no oil needed.'},
+  {t:'Tuna salad + potatoes',kc:555,p:52,items:[['Tuna in own juice','1 can (185 g)'],['Boiled eggs','2'],['Potatoes','250 g'],['Cucumber or cherry tomatoes','200 g'],['Olive oil','5 g (1 tsp)']],sw:'No cooking except the potatoes and eggs.'}]},
  {n:'Evening',time:'21:00',o:[
   {t:'Skyr + nuts',kc:220,p:22,items:[['Skyr','200 g'],['Nuts','15 g']],sw:''},
   {t:'Varškė + berries',kc:175,p:29,items:[['Liesa varškė','180 g (1 pack)'],['Frozen berries','80 g']],sw:'Slow protein, best before sleep.'},
   {t:'Greek yogurt + berries',kc:235,p:27,items:[['Greek yogurt 0–2 %','300 g'],['Frozen berries','80 g']],sw:''},
-  {t:'Kefir + varškė',kc:200,p:22,items:[['Kefir','250 g (1 glass)'],['Liesa varškė','90 g (half a pack)']],sw:''}]},
+  {t:'Kefir + varškė',kc:200,p:22,items:[['Kefir','250 g (1 glass)'],['Liesa varškė','90 g (half a pack)']],sw:''},
+  {t:'Skyr + berries',kc:190,p:27,items:[['Skyr','250 g'],['Frozen berries','80 g']],sw:''},
+  {t:'Boiled eggs + cucumber',kc:225,p:19,items:[['Boiled eggs','3'],['Cucumber','200 g']],sw:''}]},
 ];
-let MP=LS.get('leanMeals',[0,0,0,0,0]);
+let MP=LS.get('leanMeals',[0,0,0,0,0]).map((v,k)=>v>=0&&v<6?v:0);
 const FK=[[/^oats/i,'oats'],[/greek/i,'greek'],[/protein (powder|shake)/i,'whey'],[/^(frozen )?berries/i,'berries'],[/chicken/i,'chicken'],[/^rice/i,'rice'],[/^frozen veg/i,'vegmix'],[/^olive/i,'olive'],[/varšk/i,'curd'],[/^apple/i,'apple'],[/salmon/i,'salmon'],[/^potato/i,'potato'],[/^salad/i,'romaine'],[/^veg/i,'vegmix'],[/^skyr/i,'skyr'],[/^nuts/i,'walnut'],[/pork/i,'pork'],[/grikiai/i,'buck'],[/^banana/i,'banana'],[/tuna/i,'tuna'],[/eggs/i,'eggs'],[/tortilla/i,'tortilla'],[/^kefir/i,'kefir'],[/^cucumber/i,'cucumber'],[/^sauerkraut/i,'kraut'],[/^rye bread/i,'rye']];
 let SP0=null;const SPOSf=()=>{if(!SP0){SP0={};let n=0;S.forEach((g,gi)=>g[2].forEach((it,ii)=>{const k=SKEYS[n++];if(k)SP0[k]=[gi,ii]}))}return SP0};
 const foodKey=name=>{const f=FK.find(x=>x[0].test(name));return f&&SPOSf()[f[1]]?f[1]:''};
@@ -1064,7 +1147,7 @@ $('#meals').addEventListener('click',e=>{const li=e.target.closest('li.ftap');if
 $('#meals').addEventListener('keydown',e=>{const li=e.target.closest('li.ftap');if(li&&(e.key==='Enter'||e.key===' ')){e.preventDefault();li.click()}});
 const fmtN=n=>n.toLocaleString('en-US');
 function foodTot(){const kc=M.reduce((a,m,k)=>a+m.o[MP[k]].kc,0),p=M.reduce((a,m,k)=>a+m.o[MP[k]].p,0),hi=kc>2400;
-  $('#mealtot').innerHTML=`<div class="mt${hi?' hi':''}"><div class="k">Your day</div><div class="v">≈${fmtN(kc)}<small> kcal</small></div></div><div class="mt"><div class="k">Protein</div><div class="v">≈${p}<small> g</small></div></div><div class="mtnote${hi?' hi':''}">${hi?'<svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.5h.01"/></svg><span>A bit high today. Pick potatoes for dinner or a lighter evening to stay under 2,400 kcal.<small>Target: 2,050–2,350 kcal and 185 g+ protein.</small></span>':'<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>On target: 2,050–2,350 kcal and 185 g+ protein.<small>Rest days: choose a potato dinner or skip the 16:00 snack.</small></span>'}</div>`}
+  $('#mealtot').innerHTML=`<div class="mt${hi?' hi':''}"><div class="k">Your day</div><div class="v">≈${fmtN(kc)}<small> kcal</small></div></div><div class="mt"><div class="k">Protein</div><div class="v">≈${p}<small> g</small></div></div><div class="mtnote${hi?' hi':''}">${hi?'<svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.5h.01"/></svg><span>A bit high today. Pick potatoes for dinner or a lighter evening to stay under 2,400 kcal.<small>Target: 2,050–2,350 kcal and 175 g+ protein.</small></span>':'<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><span>On target: 2,050–2,350 kcal and 175 g+ protein.<small>Rest days: choose a potato dinner or skip the 16:00 snack.</small></span>'}</div>`}
 function mealBody(k){const o=M[k].o[MP[k]];return `<ul>${o.items.map(it=>foodRow(it)).join('')}</ul>${o.sw?`<div class="swapline">${o.sw}</div>`:''}`}
 function renderFood(){
   $('#meals').innerHTML=M.map((m,k)=>`<div class="card meal" data-m="${k}"><div class="mh"><h3 style="font-size:16px">${m.n}</h3><span class="time">${m.time}</span><span class="kc">≈${m.o[MP[k]].kc} kcal</span></div><div class="opts" role="tablist" aria-label="${m.n} options">${m.o.map((o,j)=>`<button role="tab" aria-selected="${j===MP[k]}" data-j="${j}">${o.t}</button>`).join('')}</div><div class="mbody">${mealBody(k)}</div></div>`).join('');
@@ -1182,7 +1265,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v17';
+const APPV='lean90-v18';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
