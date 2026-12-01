@@ -708,6 +708,15 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 .remind .btn{flex:none;white-space:nowrap;text-decoration:none}
 .remind>div:first-child{flex:1;min-width:0}.rbtns{display:flex;gap:8px;flex:none}
 @media (max-width:520px){.remind{flex-direction:column;align-items:stretch;margin:4px 16px 16px}.remind .btn{justify-content:center;height:46px}.rbtns{flex-direction:column}}
+.lgmix{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.lgmix span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:600;color:var(--ink2)}
+.lgmix em{font-style:normal;font-weight:700;color:var(--ink3,#8d9097);font-variant-numeric:tabular-nums}
+.lgmix span.part{background:#fff;box-shadow:inset 0 0 0 1.5px var(--hot,#ff6a3d);color:var(--ink)}
+.lgmix span.full{background:var(--ink);color:#fff}.lgmix span.full em{color:rgba(255,255,255,.65)}
+.lgmix svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-left:-3px}
+.lgpg{margin-bottom:14px}.lgpgh{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}.lgpgh b{font-size:14.5px}.lgpgh small{font-size:12.5px;font-weight:650;color:var(--hot,#ff6a3d)}
+.lgpick span small{display:block;font-size:11.5px;font-weight:600;color:var(--ink3,#8d9097);margin-top:2px}
+.lgall{padding:12px 14px;border-radius:14px;background:var(--soft);margin-bottom:12px}.lgall b{display:block;font-size:14.5px}.lgall span{font-size:13px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -1086,6 +1095,8 @@ const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Inc
  Biceps:[['EZ-bar curl','EZ-bar curl'],['Hammer curl','Hammer curl'],['Incline dumbbell curl','Incline curl'],['Preacher curl','Preacher curl'],['Cable curl','Cable curl']],
  'Rear shoulders':[['Face pull','Face pull'],['Reverse dumbbell fly','Reverse fly'],['Reverse machine fly','Rear-delt machine']],
  Core:[['Hanging knee or leg raise','Leg raise'],['Ab wheel or plank','Ab wheel / plank'],['Cable crunch','Cable crunch']]};
+/* how many exercises per muscle group make a balanced 5–6 exercise session */
+const TGT={'Push':{Chest:2,Shoulders:2,Triceps:2},'Pull':{Back:3,'Rear shoulders':1,Biceps:2},'Lower body':{Quads:2,Hamstrings:1,Glutes:1,Calves:1,Core:1},'Upper body':{Chest:2,Back:2,Shoulders:1,Arms:1},'Optional':{Shoulders:2,Arms:2}};
 const W=[
  {d:'Mon',t:'Push',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Chest, shoulders, triceps',mus:PSH,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
@@ -1142,17 +1153,25 @@ function renderLog(){const el=$('#logblk');if(!el)return;const w=W[sel],x=sess(w
   /* picker: what you did last time on this day type first, then ideas */
   const prev=Object.keys(LOG.s).filter(d=>dOf(d)<k&&LOG.s[d].type===w.t).sort().pop();
   const lastNames=prev?LOG.s[prev].ex.filter(e=>e.sets.some(z=>z.done)).map(e=>e.n):[];
-  const pool=[...new Set([...lastNames,...(w.mus||[]).flatMap(m=>(IDEAS[m]||[]).map(i=>i[0]))])].filter(n=>!x.ex.some(e=>e.n===n)).slice(0,24);
+  /* mix: how many exercises each muscle group gets today; full groups drop out of the picker */
+  const tg=TGT[w.t]||{},gOf=n=>(w.mus||[]).find(m=>(IDEAS[m]||[]).some(i=>i[0]===n)),cnt={};
+  x.ex.forEach(e=>{const g=gOf(e.n);if(g)cnt[g]=(cnt[g]||0)+1});
+  const grp=(w.mus||[]).map(m=>({m,n:cnt[m]||0,t:tg[m]||1})),open=grp.filter(g=>g.n<g.t),allDone=x.ex.length>0&&!open.length;
+  const opts=g=>{const ids=(IDEAS[g.m]||[]).map(i=>i[0]).filter(n=>!x.ex.some(e=>e.n===n)&&gOf(n)===g.m);return [...ids.filter(n=>lastNames.includes(n)),...ids.filter(n=>!lastNames.includes(n))]};
+  const mix=grp.length&&x.ex.length?`<div class="lgmix" aria-label="Today's mix">${grp.map(g=>`<span class="${g.n>=g.t?'full':g.n?'part':''}">${g.n>=g.t?'<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>':''}${g.m}<em>${Math.min(g.n,g.t)}/${g.t}</em></span>`).join('')}</div>`:'';
+  const pick=n=>`<button class="lgpick" data-n="${n}">${xThumb(n)}<span>${(SHORT[n]||n).replace(/-/g,'‑')}${lastNames.includes(n)?'<small>Last time</small>':''}</span><i>+</i></button>`;
+  const pgroups=(allDone?grp:open).map(g=>({g,o:opts(g)})).filter(o=>o.o.length);
   const pickOpen=LGPICK||(!act.length&&!done.length);
   el.innerHTML=`<div class="sblk lgblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></span><div><b>Your log</b><small>${r0} · ${d0}${done.length?` · ${done.length} done`:''}</small></div></div>
-  ${done.length?`<div class="lgdlist">${done.map(({e,ei})=>{const st=e.sets.filter(z=>z.done),op=LGOPEN[e.n];return `<div class="lgd${op?' open':''}" data-e="${ei}"><button class="lgdrow" aria-expanded="${!!op}">${xThumb(e.n)}<span class="lgdt"><b>${e.n}</b><small>${st.length} sets · ${setsTxt(st)}</small></span><svg class="lgdok" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  ${done.length?`<div class="lgdlist">${done.map(({e,ei})=>{const st=e.sets.filter(z=>z.done),op=LGOPEN[e.n];return `<div class="lgd${op?' open':''}" data-e="${ei}"><button class="lgdrow" aria-expanded="${!!op}">${xThumb(e.n)}<span class="lgdt"><b>${e.n}</b><small>${st.length} set${st.length>1?'s':''} · ${setsTxt(st)}</small></span><svg class="lgdok" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
     ${op?`<div class="lgdbody">${st.map((z,si)=>`<div><span>Set ${si+1}</span><em>${nfmt(z.kg)} kg × ${z.r}</em></div>`).join('')}<button class="lgedit">Edit</button></div>`:''}</div>`}).join('')}</div>`:''}
+  ${mix}
   ${act.map(({e,ei})=>{const h=hist(e.n),last=h[0]?h[0].st:[],ready=e.sets.some(z=>z.done||(z.r&&z.kg!==''&&z.kg!==undefined));return `<div class="lgx" data-e="${ei}"><div class="lgh">${xThumb(e.n)}<b>${e.n}</b><button class="lgrm" aria-label="Remove ${e.n}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    ${h.length?`<div class="lghist">${h.map(o=>{const [r,ds]=relD(o.d);return `<div><span>${r} <i>${ds}</i></span><em>${setsTxt(o.st)}</em></div>`}).join('')}</div>`:'<div class="lghist none">First time logging this one.</div>'}
    <div class="lgsets"><div class="lgs lghd"><span></span><small>Reps</small><small>kg</small><span></span></div>${e.sets.map((z,si)=>{const pl=last[si]||last[last.length-1]||{};return `<div class="lgs${z.done?' done':''}" data-s="${si}"><span class="sn">${si+1}</span><label><input class="lgr" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${z.r??''}" placeholder="${pl.r||'–'}" aria-label="Set ${si+1} reps"></label><label><input class="lgk" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${z.kg??''}" placeholder="${pl.kg!==undefined&&pl.kg!==''?nfmt(pl.kg):'–'}" aria-label="Set ${si+1} kg"></label><button class="lgc" aria-label="Set ${si+1} done"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></button></div>`}).join('')}
    ${e.sets.length<6?`<button class="lgplus">+ Add set ${e.sets.length+1}</button>`:''}</div>
    <button class="btn pri lgfin"${ready?'':' aria-disabled="true"'}>${finLbl(e)}</button></div>`}).join('')}
-  ${pickOpen?`<div class="lgadd"><div class="ilab">${act.length||done.length?'Add an exercise':'Pick your first exercise'}</div><div class="lgpicks">${pool.map(n=>`<button class="lgpick" data-n="${n}">${xThumb(n)}<span>${(SHORT[n]||n).replace(/-/g,'‑')}</span><i>+</i></button>`).join('')}</div>
+  ${pickOpen?`<div class="lgadd">${allDone?`<div class="lgall"><b>Your mix is complete</b><span>Every group has its exercises. Add one more only if you still have energy.</span></div>`:`<div class="ilab">${act.length||done.length?'Next: fill the gaps':'Pick your first exercise'}</div>`}${pgroups.map(({g,o})=>`<div class="lgpg"><div class="lgpgh"><b>${g.m}</b><small>${g.n>=g.t?'extra':`${g.t-g.n} more`}</small></div><div class="lgpicks">${o.slice(0,6).map(pick).join('')}</div></div>`).join('')}
    <div class="lgown"><input id="lgname" placeholder="Type your own exercise" autocomplete="off"><button class="btn pri" id="lgaddb">Add</button></div></div>`:act.length?'':`<button class="lgmore">+ Add exercise</button>`}</div>`}
 const addEx=(x,n)=>{x.ex.push({n,sets:[{},{},{}]});LGPICK=false;saveLog();renderLog();const c=[...document.querySelectorAll('.lgx')].pop();if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#panel').addEventListener('click',e=>{const t=e.target;if(!t.closest('#logblk'))return;const x=sess(W[sel].t);
@@ -1578,7 +1597,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v30';
+const APPV='lean90-v31';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
