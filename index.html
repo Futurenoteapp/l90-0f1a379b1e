@@ -1074,18 +1074,18 @@ addEventListener('scroll',onScroll,{passive:true});
 /* ---------- training ---------- */
 const UPR=['Chest','Back','Shoulders','Arms'], LWR=['Quads','Hamstrings','Glutes','Calves','Core'], PSH=['Chest','Shoulders','Triceps'], PLL=['Back','Rear shoulders','Biceps'];
 /* optional ideas per muscle; names match the demo library (EX) so each one opens its demo */
-const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Incline press'],['Cable or machine chest fly','Chest fly']],
- Back:[['Lat pulldown or pull-ups','Pull-ups'],['Seated cable row','Cable row'],['Barbell or chest-supported row','Barbell row']],
- Shoulders:[['Overhead press (barbell or DB)','Shoulder press'],['Lateral raise','Lateral raise'],['Face pull','Face pull']],
- Arms:[['EZ-bar curl','EZ-bar curl'],['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps']],
- Quads:[['Back squat (or hack squat)','Squat'],['Leg press','Leg press'],['Bulgarian split squat','Split squat']],
- Hamstrings:[['Romanian deadlift','Romanian deadlift'],['Lying or seated leg curl','Leg curl']],
- Glutes:[['Hip thrust','Hip thrust'],['Deadlift or trap-bar deadlift','Deadlift']],
- Calves:[['Standing calf raise','Calf raise']],
- Triceps:[['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps']],
- Biceps:[['EZ-bar curl','EZ-bar curl'],['Hammer curl','Hammer curl']],
- 'Rear shoulders':[['Face pull','Face pull']],
- Core:[['Hanging knee or leg raise','Leg raise'],['Ab wheel or plank','Ab wheel / plank']]};
+const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Incline press'],['Dumbbell bench press','DB bench'],['Machine chest press','Chest press'],['Dips (chest)','Chest dips'],['Cable or machine chest fly','Chest fly'],['Cable crossover','Cable fly'],['Push-ups','Push-ups']],
+ Back:[['Lat pulldown or pull-ups','Pull-ups'],['Seated cable row','Cable row'],['Barbell or chest-supported row','Barbell row'],['One-arm dumbbell row','DB row'],['T-bar row','T-bar row'],['Close-grip pulldown','Close pulldown'],['Machine row','Machine row'],['Straight-arm pulldown','Straight-arm']],
+ Shoulders:[['Overhead press (barbell or DB)','Shoulder press'],['Seated dumbbell shoulder press','DB shoulder press'],['Machine shoulder press','Machine press'],['Arnold press','Arnold press'],['Lateral raise','Lateral raise'],['Cable lateral raise','Cable lateral'],['Face pull','Face pull']],
+ Arms:[['EZ-bar curl','EZ-bar curl'],['Hammer curl','Hammer curl'],['Incline dumbbell curl','Incline curl'],['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps'],['Skull crusher','Skull crusher']],
+ Quads:[['Back squat (or hack squat)','Squat'],['Hack squat','Hack squat'],['Front squat','Front squat'],['Leg press','Leg press'],['Goblet squat','Goblet squat'],['Bulgarian split squat','Split squat'],['Walking lunge','Lunges'],['Leg extension','Leg extension']],
+ Hamstrings:[['Romanian deadlift','Romanian deadlift'],['Lying or seated leg curl','Leg curl'],['Good morning','Good morning']],
+ Glutes:[['Hip thrust','Hip thrust'],['Glute bridge','Glute bridge'],['Deadlift or trap-bar deadlift','Deadlift'],['Cable kickback','Cable kickback'],['Hip abduction machine','Hip abduction']],
+ Calves:[['Standing calf raise','Calf raise'],['Seated calf raise','Seated calf'],['Leg press calf raise','Leg press calf']],
+ Triceps:[['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps'],['Skull crusher','Skull crusher'],['Close-grip bench press','Close-grip bench'],['Dips (triceps)','Triceps dips']],
+ Biceps:[['EZ-bar curl','EZ-bar curl'],['Hammer curl','Hammer curl'],['Incline dumbbell curl','Incline curl'],['Preacher curl','Preacher curl'],['Cable curl','Cable curl']],
+ 'Rear shoulders':[['Face pull','Face pull'],['Reverse dumbbell fly','Reverse fly'],['Reverse machine fly','Rear-delt machine']],
+ Core:[['Hanging knee or leg raise','Leg raise'],['Ab wheel or plank','Ab wheel / plank'],['Cable crunch','Cable crunch']]};
 const W=[
  {d:'Mon',t:'Push',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Chest, shoulders, triceps',mus:PSH,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
@@ -1142,7 +1142,7 @@ function renderLog(){const el=$('#logblk');if(!el)return;const w=W[sel],x=sess(w
   /* picker: what you did last time on this day type first, then ideas */
   const prev=Object.keys(LOG.s).filter(d=>dOf(d)<k&&LOG.s[d].type===w.t).sort().pop();
   const lastNames=prev?LOG.s[prev].ex.filter(e=>e.sets.some(z=>z.done)).map(e=>e.n):[];
-  const pool=[...new Set([...lastNames,...(w.mus||[]).flatMap(m=>(IDEAS[m]||[]).map(i=>i[0]))])].filter(n=>!x.ex.some(e=>e.n===n)).slice(0,8);
+  const pool=[...new Set([...lastNames,...(w.mus||[]).flatMap(m=>(IDEAS[m]||[]).map(i=>i[0]))])].filter(n=>!x.ex.some(e=>e.n===n)).slice(0,24);
   const pickOpen=LGPICK||(!act.length&&!done.length);
   el.innerHTML=`<div class="sblk lgblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></span><div><b>Your log</b><small>${r0} · ${d0}${done.length?` · ${done.length} done`:''}</small></div></div>
   ${done.length?`<div class="lgdlist">${done.map(({e,ei})=>{const st=e.sets.filter(z=>z.done),op=LGOPEN[e.n];return `<div class="lgd${op?' open':''}" data-e="${ei}"><button class="lgdrow" aria-expanded="${!!op}">${xThumb(e.n)}<span class="lgdt"><b>${e.n}</b><small>${st.length} sets · ${setsTxt(st)}</small></span><svg class="lgdok" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -1185,6 +1185,36 @@ const EX={
 'Pull-ups or lat pulldown':['Pullups','Lats, upper back, biceps',['Hang with straight arms, grip just outside shoulders.','Pull your chest toward the bar, elbows down.','Lower all the way down each rep.'],'Half reps or kicking your legs.',120],
 'Lateral raise':['Side_Lateral_Raise','Side shoulders',['Dumbbells at your sides, slight bend in the elbows.','Raise out to the sides to shoulder height.','Lower slowly, about 2 seconds.'],'Swinging or shrugging the weight up.',75],
 'Hammer curl':['Hammer_Curls','Biceps, forearms',['Palms facing each other, elbows at your sides.','Curl up without swinging.','Lower slowly to straight arms.'],'Swinging your back to lift it.',75],
+'Dumbbell bench press':['Dumbbell_Bench_Press','Chest, shoulders, triceps',['Lie flat, dumbbells at chest level, shoulder blades squeezed.','Press up and slightly together.','Lower slowly until you feel a chest stretch.'],'Letting the elbows flare straight out.',120],
+'Machine chest press':['Leverage_Chest_Press','Chest, shoulders, triceps',['Set the seat so handles are at mid-chest.','Press out until arms are nearly straight.','Let it back slowly, chest stays up.'],'Shoulders rolling forward at the end.',90],
+'Dips (chest)':['Dips_-_Chest_Version','Lower chest, triceps',['Lean your body forward a little, elbows slightly out.','Lower until your shoulders are just below the elbows.','Push back up without locking hard.'],'Dropping too deep with shoulders shrugged.',90],
+'Cable crossover':['Cable_Crossover','Chest',['Step forward, slight bend in the elbows.','Bring the handles together in front of your chest.','Open slowly until you feel a stretch.'],'Turning it into a press by bending the arms.',75],
+'Machine shoulder press':['Leverage_Shoulder_Press','Shoulders, triceps',['Seat so handles start at shoulder height.','Press up until arms are nearly straight.','Lower under control.'],'Arching the lower back off the pad.',90],
+'Cable lateral raise':['Cable_Seated_Lateral_Raise','Side shoulders',['Handle in the far hand, slight bend in the elbow.','Raise out to the side to shoulder height.','Lower slowly, keep tension.'],'Shrugging the shoulder up.',60],
+'Arnold press':['Arnold_Dumbbell_Press','Shoulders',['Start with palms facing you at chin height.','Rotate palms forward as you press up.','Reverse the turn on the way down.'],'Rushing the rotation.',90],
+'Skull crusher':['EZ-Bar_Skullcrusher','Triceps',['Lie flat, EZ bar over your forehead, elbows in.','Bend only at the elbows to lower it.','Straighten your arms fully.'],'Elbows flaring out.',75],
+'Close-grip bench press':['Close-Grip_Barbell_Bench_Press','Triceps, chest',['Hands about shoulder width, elbows close to your body.','Lower to the lower chest.','Press up to straight arms.'],'Grip so narrow it hurts the wrists.',120],
+'Dips (triceps)':['Dips_-_Triceps_Version','Triceps',['Body upright, elbows pointing back.','Lower until elbows are at about 90°.','Press up to straight arms.'],'Leaning far forward (that shifts it to chest).',90],
+'One-arm dumbbell row':['One-Arm_Dumbbell_Row','Lats, upper back',['Knee and hand on a bench, back flat.','Pull the dumbbell to your hip.','Lower to a full stretch.'],'Twisting your torso to lift it.',90],
+'T-bar row':['T-Bar_Row_with_Handle','Upper back, lats',['Hinge forward, back flat, knees soft.','Pull the handle to your chest.','Lower slowly to straight arms.'],'Standing more upright with every rep.',120],
+'Close-grip pulldown':['Close-Grip_Front_Lat_Pulldown','Lats, biceps',['Narrow grip, chest up, slight lean back.','Pull to your upper chest, elbows down.','Let it rise to a full stretch.'],'Pulling with the arms only.',90],
+'Straight-arm pulldown':['Straight-Arm_Pulldown','Lats',['Arms straight, slight hinge at the hips.','Sweep the bar down to your thighs.','Return slowly to above your head.'],'Bending the elbows.',60],
+'Machine row':['Leverage_Iso_Row','Upper back, lats',['Chest on the pad, grab the handles.','Pull back, squeeze the shoulder blades.','Return slowly to a stretch.'],'Lifting your chest off the pad.',90],
+'Reverse dumbbell fly':['Reverse_Flyes','Rear shoulders, upper back',['Hinge forward, light dumbbells hanging.','Raise out to the sides, slight elbow bend.','Lower slowly.'],'Going too heavy and swinging.',60],
+'Reverse machine fly':['Reverse_Machine_Flyes','Rear shoulders',['Face the pad, arms straight ahead.','Pull the handles back and out.','Return slowly.'],'Squeezing the shoulder blades instead of moving the arms.',60],
+'Preacher curl':['Preacher_Curl','Biceps',['Upper arms flat on the pad.','Curl up without lifting the elbows.','Lower slowly to almost straight.'],'Dropping fast at the bottom.',75],
+'Cable curl':['Standing_Biceps_Cable_Curl','Biceps',['Stand tall, elbows at your sides.','Curl the bar up.','Lower slowly, keep tension.'],'Leaning back to finish the rep.',60],
+'Hack squat':['Hack_Squat','Quads, glutes',['Back flat on the pad, feet mid-platform.','Lower until thighs are at least parallel.','Drive up through the whole foot.'],'Knees caving in.',150],
+'Goblet squat':['Goblet_Squat','Quads, glutes',['Hold a dumbbell at your chest.','Sit down between your knees, chest up.','Stand up through the whole foot.'],'Heels lifting.',90],
+'Walking lunge':['Dumbbell_Lunges','Quads, glutes',['Dumbbells at your sides, long step forward.','Lower the back knee toward the floor.','Push up and step through.'],'Front knee caving in.',90],
+'Front squat':['Front_Barbell_Squat','Quads, core',['Bar on the front of your shoulders, elbows high.','Squat down with your chest up.','Stand up keeping elbows high.'],'Elbows dropping and the bar rolling forward.',150],
+'Good morning':['Good_Morning','Hamstrings, lower back',['Light bar on your upper back, knees soft.','Push hips back, back flat, until you feel the hamstrings.','Drive hips forward to stand.'],'Rounding the back.',90],
+'Glute bridge':['Barbell_Glute_Bridge','Glutes',['Lie on the floor, bar over your hips (use a pad).','Drive hips up, squeeze 1 second.','Lower slowly.'],'Arching the lower back at the top.',75],
+'Cable kickback':['One-Legged_Cable_Kickback','Glutes',['Ankle strap on, hold the machine.','Kick the leg back and squeeze the glute.','Return slowly.'],'Arching the back to swing it higher.',60],
+'Hip abduction machine':['Thigh_Abductor','Side glutes',['Sit tall, pads outside your knees.','Push the knees out.','Return slowly.'],'Letting the weight slam back.',60],
+'Seated calf raise':['Seated_Calf_Raise','Calves (soleus)',['Pad on your knees, balls of feet on the edge.','Lower heels for a full stretch.','Rise up high, pause 1 second.'],'Bouncing at the bottom.',60],
+'Leg press calf raise':['Calf_Press_On_The_Leg_Press_Machine','Calves',['Balls of feet on the bottom of the platform.','Push up onto your toes.','Lower slowly to a stretch.'],'Bending the knees.',60],
+'Cable crunch':['Cable_Crunch','Abs',['Kneel, rope by your head.','Crunch down, ribs toward hips.','Return slowly.'],'Pulling with the arms or hips.',60],
 'Triceps pushdown':['Triceps_Pushdown','Triceps',['Elbows pinned to your sides.','Push down until your arms are straight.','Let it back up to about 90° at the elbow.'],'Elbows drifting forward.',75],
 'EZ-bar curl':['EZ-Bar_Curl','Biceps',['Stand tall, elbows at your sides.','Curl the bar up without moving your elbows.','Lower slowly to straight arms.'],'Swinging your back to lift it.',75],
 'Back squat (or hack squat)':['Barbell_Squat','Quads, glutes',['Bar on your upper back, feet shoulder-width.','Sit down between your heels, chest up, knees over toes.','Go to at least parallel, then drive up.'],'Knees caving in or heels lifting.',150],
@@ -1548,7 +1578,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v29';
+const APPV='lean90-v30';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
