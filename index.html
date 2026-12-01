@@ -1474,22 +1474,25 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- push notifications (sent on a schedule from GitHub) ---------- */
 const PUSHKEY='BIl7qAjGNof9mPhQF1O0cTRUc7SNlBGtM8pPWPvtcP3e37kjD5Yk7Cq-JXRBwO4DCBj8utLcRgWEbti1Kth36mg';
 const b64u=x=>{const p='='.repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+const PUSHURL='https://ayflivmnbjberbmvimtg.supabase.co/functions/v1/lean90-push';
+async function pushReg(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSHKEY)});
+  const r=await fetch(PUSHURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:sub.toJSON()})});
+  if(!r.ok)throw new Error('server');LS.set('leanPush',{on:true,at:Date.now()})}
 function renderPush(msg){const el=$('#pushBox');if(!el)return;const st=LS.get('leanPush',null);
-  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ok='serviceWorker' in navigator&&'PushManager' in window;
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
   let h='',btn='';
-  if(st&&st.done&&Notification.permission==='granted'){h='<b>Notifications are on</b><span>Weigh-in, breakfast 08:45–09:30, coffee, gym, lunch, snack, dinner, evening protein and wind-down arrive as Lean to 90 alerts.</span>'}
-  else if(st&&st.code&&!st.done){h='<b>Last step: send me the code</b><span>Tap Copy code, paste it in our Claude chat, then tap Done here.</span>';btn='<button class="btn pri" data-p="copy">'+(msg||'Copy code')+'</button><button class="btn" data-p="done">Done</button>'}
+  if(ok&&st&&st.on&&Notification.permission==='granted'){h='<b>Notifications are on</b><span>Weigh-in, breakfast 08:45–09:30, coffee, gym, lunch, snack, dinner, evening protein and wind-down arrive as Lean to 90 alerts.</span>'}
   else if(!ok||!standalone){h='<b>Get these as app notifications</b><span>Open Lean to 90 from its Home Screen icon, then tap Turn on here.</span>'}
+  else if(Notification.permission==='denied'){h='<b>Notifications are blocked</b><span>iPhone Settings › Notifications › Lean 90 › Allow Notifications, then reopen the app.</span>'}
   else{h='<b>Get these as app notifications</b><span>Meal windows, gym, weigh-in and wind-down ping you at the right time, like any app.</span>';btn='<button class="btn pri" data-p="on">'+(msg||'Turn on notifications')+'</button>'}
   el.innerHTML='<div>'+h+'</div>'+(btn?'<div class="rbtns">'+btn+'</div>':'')}
-$('#pushBox').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;const a=b.dataset.p;
-  if(a==='on'){try{const p=await Notification.requestPermission();if(p!=='granted'){renderPush('Allow in Settings, then retry');return}
-      const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
-      if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSHKEY)});
-      LS.set('leanPush',{code:btoa(JSON.stringify(sub.toJSON())),done:false})}catch(x){renderPush('Try again')}renderPush()}
-  if(a==='copy'){try{await navigator.clipboard.writeText('L90PUSH:'+LS.get('leanPush',{}).code);renderPush('Copied ✓')}catch(x){prompt('Copy this code',('L90PUSH:'+LS.get('leanPush',{}).code))}}
-  if(a==='done'){const st=LS.get('leanPush',{});st.done=true;LS.set('leanPush',st);renderPush()}});
+$('#pushBox').addEventListener('click',async e=>{const b=e.target.closest('[data-p]');if(!b)return;
+  b.textContent='Turning on…';
+  try{const p=await Notification.requestPermission();if(p!=='granted'){renderPush();return}await pushReg();renderPush()}catch(x){renderPush('Try again')}});
 renderPush();
+/* keep the phone registered (subscriptions can change) */
+if('Notification' in window&&Notification.permission==='granted'&&LS.get('leanPush',{}).on&&'PushManager' in window){const st=LS.get('leanPush',{});if(!st.at||Date.now()-st.at>86400000)pushReg().catch(()=>{})}
 
 /* ---------- timeline (relative dates) ---------- */
 const MS=86400000, today=new Date();today.setHours(0,0,0,0);
@@ -1540,7 +1543,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v26';
+const APPV='lean90-v27';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
