@@ -511,6 +511,7 @@ tr.tap:hover .play{transform:scale(1.08);background:#d4ebe3}
 .btn.pri:hover{background:var(--acc2)}
 .exnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .exnav .btn{justify-content:center;padding:12px}
+.exnav.one{grid-template-columns:1fr}.exnav [hidden]{display:none}
 .exnav .btn:disabled{opacity:.5;pointer-events:none;background:transparent}
 .credit{font-size:12px;color:var(--ink3);margin-top:16px;text-align:center}
 .exbody.swapx{animation:swapIn .45s var(--ease)}
@@ -717,6 +718,9 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 .lgpg{margin-bottom:14px}.lgpgh{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}.lgpgh b{font-size:14.5px}.lgpgh small{font-size:12.5px;font-weight:650;color:var(--hot,#ff6a3d)}
 .lgpick span small{display:block;font-size:11.5px;font-weight:600;color:var(--ink3,#8d9097);margin-top:2px}
 .lgall{padding:12px 14px;border-radius:14px;background:var(--soft);margin-bottom:12px}.lgall b{display:block;font-size:14.5px}.lgall span{font-size:13px;color:var(--ink2)}
+.lgpick .xth{position:relative;cursor:zoom-in}
+.lgpick .xth::after{content:"";position:absolute;right:3px;bottom:3px;width:16px;height:16px;border-radius:50%;background:rgba(17,18,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='white'/%3E%3C/svg%3E") center/11px no-repeat}
+.lghint{margin:-4px 0 12px;font-size:13px;color:var(--ink3,#8d9097)}
 </style>
 </head>
 <body>
@@ -1052,7 +1056,7 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
   <div class="grab"></div>
   <div class="exbar"><span class="pos" id="expos"></span><button class="iconbtn" id="exclose" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="exbody" id="exbody"></div>
-  <div class="exnav"><button class="btn" id="exprev"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Previous</button><button class="btn pri" id="exnext">Next<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="exnav"><button class="btn pri" id="exlog" hidden>+ Log this exercise</button><button class="btn" id="exprev"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Previous</button><button class="btn pri" id="exnext">Next<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <p class="credit">Exercise photos: Free Exercise DB (public domain)</p>
 </div></div>
 </main>
@@ -1120,7 +1124,7 @@ function renderWeek(){
 }
 function renderPanel(){
   const w=W[sel];
-  const lift=w.rules?`<div class="sblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span><div><b>Strength</b><small>Your own exercises, hit every muscle</small></div></div><ul class="srules">${w.rules.map(r=>`<li>${r}</li>`).join('')}<li>Stop each set with 1–2 reps left</li></ul><div class="ilab">Ideas (optional) · tap for a demo</div><div class="ideas">${w.mus.map(m=>`<div class="irow"><span class="im">${m}</span><div class="ipills">${(IDEAS[m]||[]).map(x=>`<button class="ip" data-x="${x[0]}" data-m="${m}">${x[1]}</button>`).join('')}</div></div>`).join('')}</div></div>`:'';
+  const lift=w.rules?`<div class="sblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span><div><b>Strength</b><small>Your own exercises, hit every muscle</small></div></div><ul class="srules">${w.rules.map(r=>`<li>${r}</li>`).join('')}<li>Stop each set with 1–2 reps left</li></ul></div>`:'';
   const isLift=w.k==='lift'||w.k==='opt', ch=isLift?['Cardio','Right after lifting']:w.k==='rest'&&w.t==='Cardio'?['Today\'s session','Pick by week, then move']:['Today','Easy day, still moving'];
   const rows=w.ex.length?`<div class="sblk cblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><b>${ch[0]}</b><small>${ch[1]}</small></div></div><div class="crows">${w.ex.map((e,i)=>{const t=EX[e[0]];return `<div class="crow${t?' tap':''}"${t?` data-i="${i}" role="button" tabindex="0"`:''}><div class="ct"><b>${e[0]}</b><span class="cdur">${e[1]}</span></div>${t?'<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>':''}${e[2]?`<p>${e[2]}</p>`:''}</div>`}).join('')}</div></div>`:'';
   $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${w.d} · ${w.t}</h3><p class="faint" style="font-size:14px">${w.focus}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span></div></div>
@@ -1171,12 +1175,13 @@ function renderLog(){const el=$('#logblk');if(!el)return;const w=W[sel],x=sess(w
    <div class="lgsets"><div class="lgs lghd"><span></span><small>Reps</small><small>kg</small><span></span></div>${e.sets.map((z,si)=>{const pl=last[si]||last[last.length-1]||{};return `<div class="lgs${z.done?' done':''}" data-s="${si}"><span class="sn">${si+1}</span><label><input class="lgr" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${z.r??''}" placeholder="${pl.r||'–'}" aria-label="Set ${si+1} reps"></label><label><input class="lgk" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${z.kg??''}" placeholder="${pl.kg!==undefined&&pl.kg!==''?nfmt(pl.kg):'–'}" aria-label="Set ${si+1} kg"></label><button class="lgc" aria-label="Set ${si+1} done"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></button></div>`}).join('')}
    ${e.sets.length<6?`<button class="lgplus">+ Add set ${e.sets.length+1}</button>`:''}</div>
    <button class="btn pri lgfin"${ready?'':' aria-disabled="true"'}>${finLbl(e)}</button></div>`}).join('')}
-  ${pickOpen?`<div class="lgadd">${allDone?`<div class="lgall"><b>Your mix is complete</b><span>Every group has its exercises. Add one more only if you still have energy.</span></div>`:`<div class="ilab">${act.length||done.length?'Next: fill the gaps':'Pick your first exercise'}</div>`}${pgroups.map(({g,o})=>`<div class="lgpg"><div class="lgpgh"><b>${g.m}</b><small>${g.n>=g.t?'extra':`${g.t-g.n} more`}</small></div><div class="lgpicks">${o.slice(0,6).map(pick).join('')}</div></div>`).join('')}
+  ${pickOpen?`<div class="lgadd">${allDone?`<div class="lgall"><b>Your mix is complete</b><span>Every group has its exercises. Add one more only if you still have energy.</span></div>`:`<div class="ilab">${act.length||done.length?'Next: fill the gaps':'Pick your first exercise'}</div><p class="lghint">Tap a picture to see how it's done, + to log it.</p>`}${pgroups.map(({g,o})=>`<div class="lgpg"><div class="lgpgh"><b>${g.m}</b><small>${g.n>=g.t?'extra':`${g.t-g.n} more`}</small></div><div class="lgpicks">${o.slice(0,6).map(pick).join('')}</div></div>`).join('')}
    <div class="lgown"><input id="lgname" placeholder="Type your own exercise" autocomplete="off"><button class="btn pri" id="lgaddb">Add</button></div></div>`:act.length?'':`<button class="lgmore">+ Add exercise</button>`}</div>`}
 const addEx=(x,n)=>{x.ex.push({n,sets:[{},{},{}]});LGPICK=false;saveLog();renderLog();const c=[...document.querySelectorAll('.lgx')].pop();if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#panel').addEventListener('click',e=>{const t=e.target;if(!t.closest('#logblk'))return;const x=sess(W[sel].t);
   {const th=t.closest('.lgh .xth[data-x]');if(th){openEx(sel,0,[[th.dataset.x,'3–4 sets']],'Your log');return}}
   if(t.closest('.lgmore')){LGPICK=true;renderLog();return}
+  {const th=t.closest('.lgpick .xth[data-x]');if(th){openEx(sel,0,[[th.dataset.x,'3–4 sets']],'Pick');return}}
   if(t.closest('.lgpick')){addEx(x,t.closest('.lgpick').dataset.n);return}
   if(t.closest('#lgaddb')){const n=$('#lgname').value.trim();if(n)addEx(x,n.charAt(0).toUpperCase()+n.slice(1));return}
   const dr=t.closest('.lgd');if(dr){const ei=+dr.dataset.e,e2=x.ex[ei];
@@ -1271,8 +1276,9 @@ let exCustom=null,exLabel='';
 function exList(){return (exCustom||W[exDay].ex).map((e,i)=>({e,i})).filter(x=>EX[x.e[0]])}
 function renderEx(anim){
   const L=exList(), k=L.findIndex(x=>x.i===exIdx), cur=L[k], e=cur.e, t=EX[e[0]], [a,b]=IMG(t[0]);
-  $('#expos').textContent=`${W[exDay].d} · ${exCustom?exLabel:W[exDay].t} · ${k+1} of ${L.length}`;
+  $('#expos').textContent=exLabel==='Pick'?`${W[exDay].d} · ${W[exDay].t}`:`${W[exDay].d} · ${exCustom?exLabel:W[exDay].t} · ${k+1} of ${L.length}`;
   $('#exprev').disabled=k===0; $('#exnext').disabled=k===L.length-1;
+  {const pk=exLabel==='Pick';$('#exlog').hidden=!pk;$('#exprev').hidden=pk;$('#exnext').hidden=pk;$('#ex').querySelector('.exnav').classList.toggle('one',pk)}
   stopRest();
   $('#exbody').className='exbody'+(anim?' swapx':'');
   $('#exbody').innerHTML=`<div class="stage" id="stage"><img id="ia" src="${a}" alt=""><img id="ib" src="${b}" alt="" style="opacity:0"></div><div class="tempo"><button class="pp" id="pp" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><span class="tlab" id="tlab">Start</span><div class="tbar"><i id="tbar"></i></div></div>
@@ -1350,7 +1356,7 @@ function closeEx(){$('#ex').classList.remove('on');$('#ex').style.transform='';$
 function stepEx(d){const L=exList(),k=L.findIndex(x=>x.i===exIdx)+d;if(L[k]){exIdx=L[k].i;renderEx(true);exSc().scrollTo({top:0,behavior:'smooth'})}}
 function exSc(){return innerWidth>=900?$('.exin'):$('#ex')}
 $('#ex').addEventListener('click',e=>{if(e.target.id==='ex')closeEx()});
-$('#exclose').onclick=closeEx;$('#scrim').onclick=closeEx;$('#exprev').onclick=()=>stepEx(-1);$('#exnext').onclick=()=>stepEx(1);
+$('#exlog').onclick=()=>{const n=(exCustom||[])[0];closeEx();if(n)addEx(sess(W[sel].t),n[0])};$('#exclose').onclick=closeEx;$('#scrim').onclick=closeEx;$('#exprev').onclick=()=>stepEx(-1);$('#exnext').onclick=()=>stepEx(1);
 addEventListener('keydown',e=>{if(!$('#ex').classList.contains('on'))return;if(e.key==='Escape')closeEx();if(e.key==='ArrowRight')stepEx(1);if(e.key==='ArrowLeft')stepEx(-1)});
 /* swipe down from the top of the sheet to close (phones) */
 (()=>{const ex=$('#ex');let y0=null,dy=0;
@@ -1597,7 +1603,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v31';
+const APPV='lean90-v33';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
