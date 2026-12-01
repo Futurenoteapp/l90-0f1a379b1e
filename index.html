@@ -893,7 +893,7 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 <!-- TRAINING -->
 <section id="training">
   <div class="shead">
-    <div><h2>Training week</h2><p>Each day, pick what you train. What you've done this week drops out of the list, so the week stays balanced.</p></div>
+    <div><h2>Training week</h2><p>4 strength days a week (2 upper, 2 lower) plus 1 cardio day. Pick each day; what's used up drops out.</p></div>
   </div>
 
   <div class="week" id="week"></div>
@@ -1117,17 +1117,15 @@ const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Inc
 /* how many exercises per muscle group make a balanced 5–6 exercise session */
 const TGT={'Push':{Chest:2,Shoulders:2,Triceps:2},'Pull':{Back:3,'Rear shoulders':1,Biceps:2},'Lower body':{Quads:2,Hamstrings:1,Glutes:1,Calves:1,Core:1},'Upper body':{Chest:2,Back:2,Shoulders:1,Arms:1},'Shoulders & arms':{Shoulders:2,Arms:2}};
 const W=[
- {max:1,t:'Push',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Chest, shoulders, triceps',mus:PSH,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
+ {max:2,grp:'upper',t:'Push',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Chest, shoulders, triceps',mus:PSH,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
- {max:1,t:'Pull',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Back, rear shoulders, biceps',mus:PLL,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
+ {max:2,grp:'upper',t:'Pull',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Back, rear shoulders, biceps',mus:PLL,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
- {max:2,t:'Lower body',k:'lift',tag:'Lift',time:'70 min',focus:'Squat and hinge',mus:LWR,rules:['6 exercises, about 14–16 hard sets for legs (4–5 exercises if you train legs twice this week)','Start with a squat, heavy: 3–4 sets of 5–8 reps, rest 2–3 min','Then a hinge (Romanian deadlift): 3–4 sets of 6–10 reps','The rest: 10–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs; normal daily steps are enough. Sauna after.'},
- {max:1,t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Whole upper body, more reps',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift: 8–10 reps, rest 2 min','The rest: 10–15 reps, rest 60–90 s'],ex:[
+ {max:2,grp:'lower',t:'Lower body',k:'lift',tag:'Lift',time:'70 min',focus:'Squat and hinge',mus:LWR,rules:['6 exercises, about 14–16 hard sets for legs (4–5 exercises if you train legs twice this week)','Start with a squat, heavy: 3–4 sets of 5–8 reps, rest 2–3 min','Then a hinge (Romanian deadlift): 3–4 sets of 6–10 reps','The rest: 10–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs; normal daily steps are enough. Sauna after.'},
+ {max:2,grp:'upper',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Whole upper body, more reps',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift: 8–10 reps, rest 2 min','The rest: 10–15 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
- {max:2,t:'Cardio',k:'rest',tag:'Cardio',time:'30–35 min',focus:'Heart fitness and recovery',ex:[
+ {max:1,t:'Cardio',k:'rest',tag:'Cardio',time:'30–35 min',focus:'Heart fitness and recovery',ex:[
   ['Incline walk','30–35 min','Weeks 1–2. Easy pace, you can still talk'],['4×4 intervals','≈30 min','From week 3, instead of the walk: bike or steep incline, 4 min hard, 3 min easy, 4 rounds'],['Mobility routine','5–10 min','Hip flexors, chest, glute bridges'],['Steps','9–10k','Spread over the day']],after:'Good day for food prep #2.'},
- {max:1,t:'Shoulders & arms',k:'opt',tag:'Extra',time:'45 + 30 min',focus:'Shoulders and arms, then cardio',mus:['Shoulders','Arms'],rules:['3–4 exercises of your choice, 3 sets each','10–15 reps, rest 60 s'],ex:[
-  ['Incline walk','30 min','8–12 %, 4.5–5.5 km/h'],['Bike intervals','20 min','Or instead: 8 × 30 s hard, 90 s easy']],after:'Only if you feel fresh; 4 lifting days is enough.'},
  {max:9,t:'Rest',k:'rest',tag:'Rest',time:'Easy day',focus:'Long walk, food prep, check-in',ex:[
   ['Long walk outside','45–60 min','Daylight helps sleep and mood'],['Food prep #1','45 min','See Food › Lazy cooking'],['Sunday check-in','2 min','Weekly average + waist']],after:'Easy day. Steps still count.'}
 ];
@@ -1139,6 +1137,10 @@ let PLAN=LS.get('leanWeek',{}),vDay=todayIdx,sel=0,LOGD='';
 const wIdx=t=>W.findIndex(w=>w.t===t);
 const dayDone=(d,t)=>{const p=PLAN[d];if(p&&p.done)return true;const x=LOG.s[d+'|'+t];return !!(x&&x.ex.some(e=>e.complete))};
 const used=(t,except)=>wkDates().filter(d=>d!==except&&PLAN[d]&&PLAN[d].t===t).length;
+/* 4 strength days a week: 2 upper (push, pull or upper body) and 2 lower */
+const GMAX={upper:2,lower:2};
+const usedG=(g,except)=>wkDates().filter(d=>d!==except&&PLAN[d]&&(W[wIdx(PLAN[d].t)]||{}).grp===g).length;
+const leftOf=(w,d)=>Math.min(w.max-used(w.t,d),w.grp?GMAX[w.grp]-usedG(w.grp,d):99);
 function planFromLog(){wkDates().forEach(d=>{if(PLAN[d]||d>TODAY())return;const k=Object.keys(LOG.s).find(k=>dOf(k)===d&&LOG.s[k].ex.some(e=>e.complete));if(k){const t=LOG.s[k].type;PLAN[d]={t:wIdx(t)>=0?t:W[0].t}}})}
 function renderWeek(){const D=wkDates(),T=TODAY();
   $('#week').innerHTML=D.map((d,i)=>{const p=PLAN[d],w=p?W[wIdx(p.t)]:null,dn=p&&dayDone(d,p.t),past=d<T;
@@ -1147,10 +1149,10 @@ function renderWeek(){const D=wkDates(),T=TODAY();
   $$('#week .day').forEach(b=>b.onclick=()=>{vDay=+b.dataset.i;renderWeek();renderPanel()});
 }
 function renderChooser(d){const T=TODAY(),lbl=d===T?'What are you training today?':`What will you do on ${DAYN[vDay]}?`;
-  const opts=W.map(w=>({w,left:w.max-used(w.t,d)})),av=opts.filter(o=>o.left>0),gone=opts.filter(o=>o.left<=0);
+  const opts=W.map(w=>({w,left:leftOf(w,d)})),av=opts.filter(o=>o.left>0),gone=opts.filter(o=>o.left<=0);
   const doneList=wkDates().map((x,i)=>PLAN[x]&&x!==d?`<span class="${dayDone(x,PLAN[x].t)?'ok':''}">${DAYN[i]} · ${PLAN[x].t}${dayDone(x,PLAN[x].t)?' ✓':''}</span>`:'').join('');
   $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${DAYN[vDay]} · Choose</h3><p class="faint" style="font-size:14px">${lbl}</p></div></div>
-   <div class="wbody"><div class="wpicks">${av.map(({w,left})=>`<button class="wpick${w.k==='lift'?' lift':''}" data-t="${w.t}"><span class="wpt"><b>${w.t}</b><small>${w.focus}</small></span><span class="wpm"><em>${w.time}</em>${w.max<9?`<i>${left} left this week</i>`:''}</span></button>`).join('')}</div>
+   <div class="wbody"><div class="wpicks">${av.map(({w,left})=>`<button class="wpick${w.k==='lift'?' lift':''}" data-t="${w.t}"><span class="wpt"><b>${w.t}</b><small>${w.focus}</small></span><span class="wpm"><em>${w.time}</em>${w.max<9?`<i>${w.grp?`${GMAX[w.grp]-usedG(w.grp,d)} of 2 ${w.grp} left`:`${left} left this week`}</i>`:''}</span></button>`).join('')}</div>
    ${doneList?`<div class="wdone"><small>This week</small><div>${doneList}</div></div>`:''}
    ${gone.length?`<p class="wgone">Used up this week: ${gone.map(o=>o.w.t).join(', ')}</p>`:''}</div></div>`;
 }
@@ -1639,7 +1641,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v34';
+const APPV='lean90-v35';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
