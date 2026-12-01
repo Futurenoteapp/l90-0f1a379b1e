@@ -865,7 +865,7 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 <!-- TRAINING -->
 <section id="training">
   <div class="shead">
-    <div><h2>Training week</h2><p>Upper / lower split, 4 lifting days plus an optional 5th. You choose the exercises; cardio is spelled out.</p></div>
+    <div><h2>Training week</h2><p>Push, pull, one leg day and upper body: 4 lifting days plus an optional 5th. You choose the exercises; cardio is spelled out.</p></div>
   </div>
 
   <div class="week" id="week"></div>
@@ -889,7 +889,7 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
         <li><b>3 times a week, 25–35 min</b>: after both upper-body days and on Wednesday.</li>
         <li>Incline 8–12 %, speed 4.5–5.5 km/h. Start lower in week 1. Don't hold the rails; slow down instead.</li>
         <li>You should be able to talk in short sentences. If you can't, it's too hard.</li>
-        <li>Not after leg days: it eats into leg recovery.</li>
+        <li>Not after leg day: it eats into leg recovery.</li>
       </ul></div>
     </details>
     <details class="acc">
@@ -1072,7 +1072,7 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- training ---------- */
-const UPR=['Chest','Back','Shoulders','Arms'], LWR=['Quads','Hamstrings','Glutes','Calves','Core'];
+const UPR=['Chest','Back','Shoulders','Arms'], LWR=['Quads','Hamstrings','Glutes','Calves','Core'], PSH=['Chest','Shoulders','Triceps'], PLL=['Back','Rear shoulders','Biceps'];
 /* optional ideas per muscle; names match the demo library (EX) so each one opens its demo */
 const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Incline press'],['Cable or machine chest fly','Chest fly']],
  Back:[['Lat pulldown or pull-ups','Pull-ups'],['Seated cable row','Cable row'],['Barbell or chest-supported row','Barbell row']],
@@ -1082,16 +1082,20 @@ const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Inc
  Hamstrings:[['Romanian deadlift','Romanian deadlift'],['Lying or seated leg curl','Leg curl']],
  Glutes:[['Hip thrust','Hip thrust'],['Deadlift or trap-bar deadlift','Deadlift']],
  Calves:[['Standing calf raise','Calf raise']],
+ Triceps:[['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps']],
+ Biceps:[['EZ-bar curl','EZ-bar curl'],['Hammer curl','Hammer curl']],
+ 'Rear shoulders':[['Face pull','Face pull']],
  Core:[['Hanging knee or leg raise','Leg raise'],['Ab wheel or plank','Ab wheel / plank']]};
 const W=[
- {d:'Mon',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Heavier day',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
+ {d:'Mon',t:'Push',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Chest, shoulders, triceps',mus:PSH,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
- {d:'Tue',t:'Lower body',k:'lift',tag:'Lift',time:'60 min',focus:'Squat-focused day',mus:LWR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs; normal daily steps are enough. Sauna after.'},
+ {d:'Tue',t:'Pull',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Back, rear shoulders, biceps',mus:PLL,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–12 reps, rest 60–90 s'],ex:[
+  ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
  {d:'Wed',t:'Cardio',k:'rest',tag:'Cardio',time:'30–35 min',focus:'Heart fitness and recovery',ex:[
   ['Incline walk','30–35 min','Weeks 1–2. Easy pace, you can still talk'],['4×4 intervals','≈30 min','From week 3, instead of the walk: bike or steep incline, 4 min hard, 3 min easy, 4 rounds'],['Mobility routine','5–10 min','Hip flexors, chest, glute bridges'],['Steps','9–10k','Spread over the day']],after:'Good day for food prep #2.'},
- {d:'Thu',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'More-reps day',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift: 8–10 reps, rest 2 min','The rest: 10–15 reps, rest 60–90 s'],ex:[
+ {d:'Thu',t:'Lower body',k:'lift',tag:'Lift',time:'70 min',focus:'Your one leg day: squat and hinge',mus:LWR,rules:['6 exercises, about 14–16 hard sets for legs','Start with a squat, heavy: 3–4 sets of 5–8 reps, rest 2–3 min','Then a hinge (Romanian deadlift): 3–4 sets of 6–10 reps','The rest: 10–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs; normal daily steps are enough. Sauna after.'},
+ {d:'Fri',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Whole upper body, more reps',mus:UPR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift: 8–10 reps, rest 2 min','The rest: 10–15 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
- {d:'Fri',t:'Lower body',k:'lift',tag:'Lift',time:'60 min',focus:'Hinge-focused day',mus:LWR,rules:['5–6 exercises of your choice, 3–4 sets each','First lift heavy: 4–6 reps, rest 3 min','The rest: 8–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs. Sauna after.'},
  {d:'Sat',t:'Optional',k:'opt',tag:'Optional',time:'45 + 30 min',focus:'Shoulders and arms, then cardio',mus:['Shoulders','Arms'],rules:['3–4 exercises of your choice, 3 sets each','10–15 reps, rest 60 s'],ex:[
   ['Incline walk','30 min','8–12 %, 4.5–5.5 km/h'],['Bike intervals','20 min','Or instead: 8 × 30 s hard, 90 s easy']],after:'Skip it if you are tired or sleeping badly; 4 days is enough.'},
  {d:'Sun',t:'Rest',k:'rest',tag:'Rest',time:'Easy day',focus:'Long walk, food prep, check-in',ex:[
@@ -1180,6 +1184,7 @@ const EX={
 'Lat pulldown or pull-ups':['Wide-Grip_Lat_Pulldown','Lats, upper back, biceps',['Grip a bit wider than shoulders, chest up.','Pull the bar to your upper chest, elbows down and back.','Let it rise slowly until your arms are straight.'],'Pulling behind the neck or rocking your body.',90],
 'Pull-ups or lat pulldown':['Pullups','Lats, upper back, biceps',['Hang with straight arms, grip just outside shoulders.','Pull your chest toward the bar, elbows down.','Lower all the way down each rep.'],'Half reps or kicking your legs.',120],
 'Lateral raise':['Side_Lateral_Raise','Side shoulders',['Dumbbells at your sides, slight bend in the elbows.','Raise out to the sides to shoulder height.','Lower slowly, about 2 seconds.'],'Swinging or shrugging the weight up.',75],
+'Hammer curl':['Hammer_Curls','Biceps, forearms',['Palms facing each other, elbows at your sides.','Curl up without swinging.','Lower slowly to straight arms.'],'Swinging your back to lift it.',75],
 'Triceps pushdown':['Triceps_Pushdown','Triceps',['Elbows pinned to your sides.','Push down until your arms are straight.','Let it back up to about 90° at the elbow.'],'Elbows drifting forward.',75],
 'EZ-bar curl':['EZ-Bar_Curl','Biceps',['Stand tall, elbows at your sides.','Curl the bar up without moving your elbows.','Lower slowly to straight arms.'],'Swinging your back to lift it.',75],
 'Back squat (or hack squat)':['Barbell_Squat','Quads, glutes',['Bar on your upper back, feet shoulder-width.','Sit down between your heels, chest up, knees over toes.','Go to at least parallel, then drive up.'],'Knees caving in or heels lifting.',150],
@@ -1543,7 +1548,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v28';
+const APPV='lean90-v29';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
