@@ -1112,7 +1112,7 @@ const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Inc
  Calves:[['Standing calf raise','Calf raise'],['Seated calf raise','Seated calf'],['Leg press calf raise','Leg press calf']],
  Triceps:[['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps'],['Skull crusher','Skull crusher'],['Close-grip bench press','Close-grip bench'],['Dips (triceps)','Triceps dips']],
  Biceps:[['EZ-bar curl','EZ-bar curl'],['Hammer curl','Hammer curl'],['Incline dumbbell curl','Incline curl'],['Preacher curl','Preacher curl'],['Cable curl','Cable curl']],
- 'Rear shoulders':[['Face pull','Face pull'],['Reverse dumbbell fly','Reverse fly'],['Reverse machine fly','Rear-delt machine']],
+ 'Rear shoulders':[['Face pull','Face pull'],['Reverse dumbbell fly','Reverse fly'],['Reverse machine fly','Rear-delt machine'],['Cable rear-delt row','Rear-delt row'],['Bent-over cable rear raise','Cable rear raise']],
  Core:[['Hanging knee or leg raise','Leg raise'],['Ab wheel or plank','Ab wheel / plank'],['Cable crunch','Cable crunch']]};
 /* how many exercises per muscle group make a balanced 5–6 exercise session */
 const TGT={'Push':{Chest:2,Shoulders:2,Triceps:2},'Pull':{Back:3,'Rear shoulders':1,Biceps:2},'Lower body':{Quads:2,Hamstrings:1,Glutes:1,Calves:1,Core:1},'Upper body':{Chest:2,Back:2,Shoulders:1,Arms:1},'Shoulders & arms':{Shoulders:2,Arms:2}};
@@ -1277,6 +1277,8 @@ const EX={
 'Seated calf raise':['Seated_Calf_Raise','Calves (soleus)',['Pad on your knees, balls of feet on the edge.','Lower heels for a full stretch.','Rise up high, pause 1 second.'],'Bouncing at the bottom.',60],
 'Leg press calf raise':['Calf_Press_On_The_Leg_Press_Machine','Calves',['Balls of feet on the bottom of the platform.','Push up onto your toes.','Lower slowly to a stretch.'],'Bending the knees.',60],
 'Cable crunch':['Cable_Crunch','Abs',['Kneel, rope by your head.','Crunch down, ribs toward hips.','Return slowly.'],'Pulling with the arms or hips.',60],
+'Cable rear-delt row':['Cable_Rope_Rear-Delt_Rows','Rear shoulders, upper back',['Rope at chest height, arms straight.','Pull toward your face, elbows high and wide.','Return slowly.'],'Elbows dropping, turning it into a normal row.',60],
+'Bent-over cable rear raise':['Bent_Over_Low-Pulley_Side_Lateral','Rear shoulders',['Hinge forward, handle from the low pulley in the opposite hand.','Raise the arm out to the side up to shoulder height.','Lower slowly, then switch arms.'],'Twisting your body to lift it.',60],
 'Triceps pushdown':['Triceps_Pushdown','Triceps',['Elbows pinned to your sides.','Push down until your arms are straight.','Let it back up to about 90° at the elbow.'],'Elbows drifting forward.',75],
 'EZ-bar curl':['EZ-Bar_Curl','Biceps',['Stand tall, elbows at your sides.','Curl the bar up without moving your elbows.','Lower slowly to straight arms.'],'Swinging your back to lift it.',75],
 'Back squat (or hack squat)':['Barbell_Squat','Quads, glutes',['Bar on your upper back, feet shoulder-width.','Sit down between your heels, chest up, knees over toes.','Go to at least parallel, then drive up.'],'Knees caving in or heels lifting.',150],
@@ -1641,7 +1643,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v35';
+const APPV='lean90-v36';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
