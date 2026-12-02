@@ -899,7 +899,7 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 <!-- TRAINING -->
 <section id="training">
   <div class="shead">
-    <div><h2>Training week</h2><p>4 strength days (2 upper, 2 lower) plus 1 cardio. Each muscle group gets its weekly sets; a group you trained yesterday rests today.</p></div>
+    <div><h2>Training week</h2><p>Monday to Friday: 2 upper, 2 lower, 1 cardio, never the same strength day twice in a row. Weekends are rest.</p></div>
   </div>
 
   <div class="week" id="week"></div>
@@ -1143,31 +1143,48 @@ const GMAX={upper:2,lower:2};
 const usedG=(g,except)=>wkDates().filter(d=>d!==except&&PLAN[d]&&(W[wIdx(PLAN[d].t)]||{}).grp===g).length;
 const leftOf=(w,d)=>Math.min(w.max-used(w.t,d),w.grp?GMAX[w.grp]-usedG(w.grp,d):99);
 function planFromLog(){Object.values(PLAN).forEach(p=>{if(p.t==='Push'||p.t==='Pull')p.t='Upper body'});wkDates().forEach(d=>{if(PLAN[d]||d>TODAY())return;const k=Object.keys(LOG.s).find(k=>dOf(k)===d&&LOG.s[k].ex.some(e=>e.complete));if(k){const t=LOG.s[k].type;PLAN[d]={t:wIdx(t)>=0?t:W[0].t}}})}
+/* Mon–Fri only. A pick is offered only if the rest of the weekdays can still hold the most sessions
+   (2 upper, 2 lower, 1 cardio) with no upper or lower on two days in a row. */
+const kindOf=t=>{const w=W[wIdx(t)];return w?(w.grp||w.t):null};
+const CAPK={upper:2,lower:2,Cardio:1},KT=[['upper','Upper body'],['lower','Lower body'],['Cardio','Cardio'],['Rest','Rest']];
+function weekScore(i0,t0){const D=wkDates(),T=TODAY();
+  const a=D.slice(0,5).map((d,i)=>i===i0?t0:PLAN[d]?PLAN[d].t:d<T?'Rest':null),u={upper:0,lower:0,Cardio:0};
+  for(const t of a){const k=t&&kindOf(t);if(k in u)u[k]++}
+  if(Object.keys(u).some(k=>u[k]>CAPK[k]))return -1;
+  const same=(x,y)=>x&&y&&(kindOf(x)==='upper'||kindOf(x)==='lower')&&kindOf(x)===kindOf(y);
+  if(a.some((t,i)=>i&&same(t,a[i-1])))return -1;
+  let best=0;const go=i=>{if(i===5){const n=a.filter(t=>t&&kindOf(t)!=='Rest').length;if(n>best)best=n;return}
+    if(a[i]){go(i+1);return}
+    for(const [k,t] of KT){if(k!=='Rest'&&u[k]>=CAPK[k])continue;if(same(t,a[i-1])||same(t,a[i+1]))continue;
+      a[i]=t;if(k!=='Rest')u[k]++;go(i+1);if(k!=='Rest')u[k]--;a[i]=null}};
+  go(0);return best}
 function renderWeek(){const D=wkDates(),T=TODAY();
   $('#week').innerHTML=D.map((d,i)=>{const p=PLAN[d],w=p?W[wIdx(p.t)]:null,dn=p&&dayDone(d,p.t),past=d<T;
-    const tag=dn?'Done ✓':p?(d===T?'Today':past?'Not logged':'Planned'):(d===T?'Choose':past?'–':'Open');
-    return `<button class="day ${w&&w.k==='lift'?'lift':''}${dn?' done':''}${!p?' empty':''} ${i===vDay?'on':''}" data-i="${i}"><div class="dn">${DAYN[i]}${i===todayIdx?'<span class="today-chip">Today</span>':''}</div><div class="dt">${p?p.t:(d===T?'Pick a workout':past?'Rest':'Not set')}</div><span class="tag">${tag}</span></button>`}).join('');
+    const wkend=i>=5,tag=wkend&&!p?'Weekend':dn?'Done ✓':p?(d===T?'Today':past?'Not logged':'Planned'):(d===T?'Choose':past?'–':'Open');
+    return `<button class="day ${w&&w.k==='lift'?'lift':''}${dn?' done':''}${!p?' empty':''} ${i===vDay?'on':''}" data-i="${i}"><div class="dn">${DAYN[i]}${i===todayIdx?'<span class="today-chip">Today</span>':''}</div><div class="dt">${p?p.t:wkend?'Rest':(d===T?'Pick a workout':past?'Rest':'Not set')}</div><span class="tag">${tag}</span></button>`}).join('');
   $$('#week .day').forEach(b=>b.onclick=()=>{vDay=+b.dataset.i;renderWeek();renderPanel()});
 }
 function renderChooser(d){const T=TODAY(),lbl=d===T?'What are you training today?':`What will you do on ${DAYN[vDay]}?`;
-  const opts=W.map(w=>({w,left:leftOf(w,d)})),av=opts.filter(o=>o.left>0),gone=opts.filter(o=>o.left<=0);
+  const opts0=W.map(w=>({w,left:leftOf(w,d),sc:weekScore(vDay,w.t)})),top=Math.max(...opts0.filter(o=>o.left>0).map(o=>o.sc));
+  const opts=opts0,ok=o=>o.left>0&&((o.sc===top&&o.sc>=0)||(o.w.t==='Rest'&&o.sc>=0)),av=opts.filter(ok),gone=opts.filter(o=>o.left<=0),held=opts.filter(o=>o.left>0&&!ok(o));
   const doneList=wkDates().map((x,i)=>PLAN[x]&&x!==d?`<span class="${dayDone(x,PLAN[x].t)?'ok':''}">${DAYN[i]} · ${PLAN[x].t}${dayDone(x,PLAN[x].t)?' ✓':''}</span>`:'').join('');
   $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${DAYN[vDay]} · Choose</h3><p class="faint" style="font-size:14px">${lbl}</p></div></div>
    <div class="wbody"><div class="wpicks">${av.map(({w,left})=>`<button class="wpick${w.k==='lift'?' lift':''}" data-t="${w.t}"><span class="wpt"><b>${w.t}</b><small>${w.focus}</small></span><span class="wpm"><em>${w.time}</em>${w.max<9?`<i>${w.grp?`${GMAX[w.grp]-usedG(w.grp,d)} of 2 ${w.grp} left`:`${left} left this week`}</i>`:''}</span></button>`).join('')}</div>
    ${doneList?`<div class="wdone"><small>This week</small><div>${doneList}</div></div>`:''}
    ${(()=>{const wk=weekSets();return `<div class="wdone wsets"><small>Sets this week</small><div>${Object.keys(WT).map(g=>{const n=wk[g]||0;return `<span class="${n>=WT[g]?'ok':''}">${g} ${n}/${WT[g]}</span>`}).join('')}</div></div>`})()}
+   ${held.length?`<p class="wgone">Not today, so the week stays balanced: ${held.map(o=>o.w.t).join(', ')}</p>`:''}
    ${gone.length?`<p class="wgone">Used up this week: ${gone.map(o=>o.w.t).join(', ')}</p>`:''}</div></div>`;
 }
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('.wpick');if(b){PLAN[wkDates()[vDay]]={t:b.dataset.t};LS.set('leanWeek',PLAN);renderWeek();renderPanel();return}
   if(e.target.closest('.wchange')){const d=wkDates()[vDay];PLAN=Object.fromEntries(Object.entries(PLAN).filter(([k])=>k!==d));LS.set('leanWeek',PLAN);renderWeek();renderPanel();return}
   if(e.target.closest('.wmark')){const d=wkDates()[vDay];PLAN[d].done=!PLAN[d].done;LS.set('leanWeek',PLAN);renderWeek();renderPanel();return}});
-function renderPanel(){const d=wkDates()[vDay],p=PLAN[d];
+function renderPanel(){const d=wkDates()[vDay];if(vDay>=5&&!PLAN[d]){PLAN[d]={t:'Rest'};LS.set('leanWeek',PLAN)}const p=PLAN[d];
   if(!p){renderChooser(d);return}
   sel=Math.max(0,wIdx(p.t));LOGD=d;const w=W[sel],dn=dayDone(d,w.t),started=LOG.s[d+'|'+w.t]&&LOG.s[d+'|'+w.t].ex.length;
   const lift=w.rules?`<div class="sblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg></span><div><b>Strength</b><small>Your own exercises, hit every muscle</small></div></div><ul class="srules">${w.rules.map(r=>`<li>${r}</li>`).join('')}<li>Stop each set with 1–2 reps left</li></ul></div>`:'';
   const isLift=w.k==='lift'||w.k==='opt', ch=isLift?['Cardio','Right after lifting']:w.k==='rest'&&w.t==='Cardio'?['Today\'s session','Pick by week, then move']:['Today','Easy day, still moving'];
   const rows=w.ex.length?`<div class="sblk cblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><div><b>${ch[0]}</b><small>${ch[1]}</small></div></div><div class="crows">${w.ex.map((e,i)=>{const t=EX[e[0]];return `<div class="crow${t?' tap':''}"${t?` data-i="${i}" role="button" tabindex="0"`:''}><div class="ct"><b>${e[0]}</b><span class="cdur">${e[1]}</span></div>${t?'<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>':''}${e[2]?`<p>${e[2]}</p>`:''}</div>`}).join('')}</div></div>`:'';
-  $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${DAYN[vDay]} · ${w.t}${dn?' <span class="wok">✓</span>':''}</h3><p class="faint" style="font-size:14px">${w.focus}${started?'':' · <button class="wchange">Change</button>'}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span></div></div>
+  $('#panel').innerHTML=`<div class="swap"><div class="ph"><div><h3>${DAYN[vDay]} · ${w.t}${dn?' <span class="wok">✓</span>':''}</h3><p class="faint" style="font-size:14px">${w.focus}${started||vDay>=5?'':' · <button class="wchange">Change</button>'}</p></div><div class="meta"><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>${w.time}</span></div></div>
   ${lift}${w.rules?'<div id="logblk"></div>':''}${rows}
   <div class="foot"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px;margin-top:1px;color:var(--acc)"><path d="M5 12l4 4 10-10"/></svg>${w.after}</div>${w.rules?'':`<div class="wbody"><button class="btn ${PLAN[d].done?'':'pri '}wmark">${PLAN[d].done?'Done ✓ · tap to undo':'Mark '+w.t.toLowerCase()+' as done'}</button></div>`}</div>`;
   renderLog();
@@ -1657,7 +1674,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v38';
+const APPV='lean90-v39';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
