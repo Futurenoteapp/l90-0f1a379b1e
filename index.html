@@ -1147,20 +1147,20 @@ function planFromLog(){Object.values(PLAN).forEach(p=>{if(p.t==='Push'||p.t==='P
    (2 upper, 2 lower, 1 cardio) with no upper or lower on two days in a row. */
 const kindOf=t=>{const w=W[wIdx(t)];return w?(w.grp||w.t):null};
 const CAPK={upper:2,lower:2,Cardio:1},KT=[['upper','Upper body'],['lower','Lower body'],['Cardio','Cardio'],['Rest','Rest']];
+/* score = most sessions the week can still hold, then fewest same-type days in a row.
+   Back-to-back is only allowed when it's the only way to fit every session. */
 function weekScore(i0,t0){const D=wkDates(),T=TODAY();
   const a=D.slice(0,5).map((d,i)=>i===i0?t0:PLAN[d]?PLAN[d].t:d<T?'Rest':null),u={upper:0,lower:0,Cardio:0};
   for(const t of a){const k=t&&kindOf(t);if(k in u)u[k]++}
   if(Object.keys(u).some(k=>u[k]>CAPK[k]))return -1;
   const same=(x,y)=>x&&y&&(kindOf(x)==='upper'||kindOf(x)==='lower')&&kindOf(x)===kindOf(y);
-  if(a.some((t,i)=>i&&same(t,a[i-1])))return -1;
-  let best=0;const go=i=>{if(i===5){const n=a.filter(t=>t&&kindOf(t)!=='Rest').length;if(n>best)best=n;return}
+  let best=-1;const go=i=>{if(i===5){const n=a.filter(t=>t&&kindOf(t)!=='Rest').length,b=a.filter((t,j)=>j&&same(t,a[j-1])).length,sc=n*10-b;if(sc>best)best=sc;return}
     if(a[i]){go(i+1);return}
-    for(const [k,t] of KT){if(k!=='Rest'&&u[k]>=CAPK[k])continue;if(same(t,a[i-1])||same(t,a[i+1]))continue;
-      a[i]=t;if(k!=='Rest')u[k]++;go(i+1);if(k!=='Rest')u[k]--;a[i]=null}};
+    for(const [k,t] of KT){if(k!=='Rest'&&u[k]>=CAPK[k])continue;a[i]=t;if(k!=='Rest')u[k]++;go(i+1);if(k!=='Rest')u[k]--;a[i]=null}};
   go(0);return best}
 function renderWeek(){const D=wkDates(),T=TODAY();
   $('#week').innerHTML=D.map((d,i)=>{const p=PLAN[d],w=p?W[wIdx(p.t)]:null,dn=p&&dayDone(d,p.t),past=d<T;
-    const wkend=i>=5,tag=wkend&&!p?'Weekend':dn?'Done ✓':p?(d===T?'Today':past?'Not logged':'Planned'):(d===T?'Choose':past?'–':'Open');
+    const wkend=i>=5,tag=wkend&&!(p&&p.done)?'Weekend':dn?'Done ✓':p?(d===T?'Today':past?'Not logged':'Planned'):(d===T?'Choose':past?'–':'Open');
     return `<button class="day ${w&&w.k==='lift'?'lift':''}${dn?' done':''}${!p?' empty':''} ${i===vDay?'on':''}" data-i="${i}"><div class="dn">${DAYN[i]}${i===todayIdx?'<span class="today-chip">Today</span>':''}</div><div class="dt">${p?p.t:wkend?'Rest':(d===T?'Pick a workout':past?'Rest':'Not set')}</div><span class="tag">${tag}</span></button>`}).join('');
   $$('#week .day').forEach(b=>b.onclick=()=>{vDay=+b.dataset.i;renderWeek();renderPanel()});
 }
@@ -1197,8 +1197,12 @@ const EXG={};Object.keys(WT).forEach(g=>(IDEAS[g]||[]).forEach(i=>{if(!EXG[i[0]]
 const prevDay=d=>{const [y,m,dd]=d.split('-').map(Number);return dkey(new Date(y,m-1,dd-1))};
 function setsOn(d){const c={};Object.keys(LOG.s).filter(k=>dOf(k)===d).forEach(k=>LOG.s[k].ex.forEach(e=>{const g=EXG[e.n];if(g)c[g]=(c[g]||0)+e.sets.filter(z=>z.done).length}));return c}
 function weekSets(){const c={};wkDates().forEach(d=>{const o=setsOn(d);for(const g in o)c[g]=(c[g]||0)+o[g]});return c}
-function gState(g,d,wk){const t=WT[g],w=wk[g]||0,today=setsOn(d)[g]||0,y=setsOn(prevDay(d))[g]||0,share=Math.ceil(t/2);
-  const st={g,w,t,today,share,full:w>=t,rest:y>0&&today===0,dayDone:today>=share};st.open=!st.full&&!st.rest&&!st.dayDone;st.left=Math.max(0,Math.min(share-today,t-w));return st}
+/* is there still a later weekday this week for another upper / lower session? if not, today gets all the week's sets */
+function laterSlot(kind,d){const D=wkDates(),i0=D.indexOf(d);if(i0<0||i0>=4)return false;
+  let used=0;D.slice(0,5).forEach((x,i)=>{const t=PLAN[x]?PLAN[x].t:(i===i0?(kind==='lower'?'Lower body':'Upper body'):null);if(t&&kindOf(t)===kind)used++});
+  for(let i=i0+1;i<5;i++){const p=PLAN[D[i]];if(p&&kindOf(p.t)===kind)return true;if(!p&&used<CAPK[kind])return true}return false}
+function gState(g,d,wk){const t=WT[g],w=wk[g]||0,today=setsOn(d)[g]||0,y=setsOn(prevDay(d))[g]||0,kd=LWR.includes(g)?'lower':'upper',last=!laterSlot(kd,d),share=last?t:Math.ceil(t/2);
+  const st={g,w,t,today,share,full:w>=t,rest:y>0&&today===0&&!last,dayDone:today>=share};st.open=!st.full&&!st.rest&&!st.dayDone;st.left=Math.max(0,Math.min(share-today,t-w));return st}
 /* old Push / Pull days become Upper body */
 Object.keys(LOG.s).forEach(k=>{const [d,t]=k.split('|');if(t==='Push'||t==='Pull'){const n=d+'|Upper body',a=LOG.s[k];if(!LOG.s[n])LOG.s[n]={type:'Upper body',ex:[]};a.ex.forEach(e=>{if(!LOG.s[n].ex.some(z=>z.n===e.n))LOG.s[n].ex.push(e)});delete LOG.s[k]}});
 const dkey=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
@@ -1674,7 +1678,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v39';
+const APPV='lean90-v41';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
