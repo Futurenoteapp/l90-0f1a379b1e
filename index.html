@@ -742,6 +742,13 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 .lgmix span.gday{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
 .lgoff{margin:-2px 0 12px;font-size:13px;color:var(--ink3,#8d9097);line-height:1.45}
 .wsets span{font-variant-numeric:tabular-nums}
+.lgend{width:100%;justify-content:center;height:50px;margin-top:14px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);font-weight:700}
+.lgendnote{margin:8px 0 0;font-size:12.5px;color:var(--ink3,#8d9097);text-align:center}
+.lgfinbox{display:flex;align-items:center;gap:12px;margin:4px 0 12px;padding:14px 16px;border-radius:16px;background:var(--ink);color:#fff}
+.lgfinbox b{display:block;font-size:15.5px}.lgfinbox small{font-size:13px;color:rgba(255,255,255,.7)}.lgfinbox>div{flex:1;min-width:0}
+.lgfinok{width:32px;height:32px;border-radius:50%;background:var(--hot,#ff6a3d);display:grid;place-items:center;flex:none}
+.lgfinok svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.lgreopen{border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13px;font-weight:650;height:34px;padding:0 12px;border-radius:99px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1112,8 +1119,8 @@ const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Inc
  Back:[['Lat pulldown or pull-ups','Pull-ups'],['Seated cable row','Cable row'],['Barbell or chest-supported row','Barbell row'],['One-arm dumbbell row','DB row'],['T-bar row','T-bar row'],['Close-grip pulldown','Close pulldown'],['Machine row','Machine row'],['Straight-arm pulldown','Straight-arm']],
  Shoulders:[['Overhead press (barbell or DB)','Shoulder press'],['Seated dumbbell shoulder press','DB shoulder press'],['Machine shoulder press','Machine press'],['Arnold press','Arnold press'],['Lateral raise','Lateral raise'],['Cable lateral raise','Cable lateral']],
  Quads:[['Back squat (or hack squat)','Squat'],['Hack squat','Hack squat'],['Front squat','Front squat'],['Leg press','Leg press'],['Goblet squat','Goblet squat'],['Bulgarian split squat','Split squat'],['Walking lunge','Lunges'],['Leg extension','Leg extension']],
- Hamstrings:[['Romanian deadlift','Romanian deadlift'],['Lying or seated leg curl','Leg curl'],['Good morning','Good morning']],
- Glutes:[['Hip thrust','Hip thrust'],['Glute bridge','Glute bridge'],['Deadlift or trap-bar deadlift','Deadlift'],['Cable kickback','Cable kickback'],['Hip abduction machine','Hip abduction']],
+ Hamstrings:[['Romanian deadlift','Romanian deadlift'],['Lying or seated leg curl','Lying leg curl'],['Leg curl','Seated leg curl'],['Stiff-leg dumbbell deadlift','Stiff-leg DL'],['Single-leg kettlebell deadlift','Single-leg RDL'],['Standing leg curl','Standing curl'],['Good morning','Good morning'],['Glute-ham raise','Glute-ham raise'],['Ball leg curl','Ball leg curl'],['Kettlebell swing','KB swing']],
+ Glutes:[['Hip thrust','Hip thrust'],['Glute bridge','Glute bridge'],['Deadlift or trap-bar deadlift','Deadlift'],['Cable kickback','Cable kickback'],['Hip abduction machine','Hip abduction'],['Sumo deadlift','Sumo deadlift'],['Cable pull-through','Pull-through'],['Back extension','Back extension'],['Single-leg glute bridge','Single-leg bridge'],['Dumbbell step-up','Step-ups'],['Reverse lunge','Reverse lunge']],
  Calves:[['Standing calf raise','Calf raise'],['Seated calf raise','Seated calf'],['Leg press calf raise','Leg press calf']],
  Triceps:[['Triceps pushdown','Pushdown'],['Overhead triceps extension','OH triceps'],['Skull crusher','Skull crusher'],['Close-grip bench press','Close-grip bench'],['Dips (triceps)','Triceps dips']],
  Biceps:[['EZ-bar curl','EZ-bar curl'],['Hammer curl','Hammer curl'],['Incline dumbbell curl','Incline curl'],['Preacher curl','Preacher curl'],['Cable curl','Cable curl']],
@@ -1235,22 +1242,27 @@ function renderLog(){const el=$('#logblk');if(!el)return;const w=W[sel],x=sess(w
   const mix=grp.length?`<div class="lgwk"><small>This week · sets per group</small><div class="lgmix">${grp.map(chip).join('')}</div></div>`:'';
   const pick=n=>`<button class="lgpick" data-n="${n}">${xThumb(n)}<span>${(SHORT[n]||n).replace(/-/g,'‑')}${lastNames.includes(n)?'<small>Last time</small>':''}</span><i>+</i></button>`;
   const pgroups=open.map(g=>({g,o:opts(g)})).filter(o=>o.o.length);
-  const pickOpen=LGPICK||(!act.length&&!done.length);
+  const fin=!!x.fin,anyDone=x.ex.some(e=>e.sets.some(z=>z.done)),nSets=x.ex.reduce((a,e)=>a+e.sets.filter(z=>z.done).length,0);
+  const pickOpen=!fin&&(LGPICK||(!act.length&&!done.length));
+  const finCard=`<div class="lgfinbox"><span class="lgfinok"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><div><b>Workout finished</b><small>${done.length} exercise${done.length===1?'':'s'} · ${nSets} set${nSets===1?'':'s'}</small></div><button class="lgreopen">Reopen</button></div>`;
   el.innerHTML=`<div class="sblk lgblk"><div class="sbh"><span class="sbic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></span><div><b>Your log</b><small>${r0} · ${d0}${done.length?` · ${done.length} done`:''}</small></div></div>
   ${done.length?`<div class="lgdlist">${done.map(({e,ei})=>{const st=e.sets.filter(z=>z.done),op=LGOPEN[e.n];return `<div class="lgd${op?' open':''}" data-e="${ei}"><button class="lgdrow" aria-expanded="${!!op}">${xThumb(e.n)}<span class="lgdt"><b>${e.n}</b><small>${st.length} set${st.length>1?'s':''} · ${setsTxt(st)}</small></span><svg class="lgdok" viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
     ${op?`<div class="lgdbody">${st.map((z,si)=>`<div><span>Set ${si+1}</span><em>${nfmt(z.kg)} kg × ${z.r}</em></div>`).join('')}<button class="lgedit">Edit</button></div>`:''}</div>`}).join('')}</div>`:''}
-  ${mix}
-  ${act.map(({e,ei})=>{const h=hist(e.n),last=h[0]?h[0].st:[],ready=e.sets.some(z=>z.done||(z.r&&z.kg!==''&&z.kg!==undefined));return `<div class="lgx" data-e="${ei}"><div class="lgh">${xThumb(e.n)}<b>${e.n}</b><button class="lgrm" aria-label="Remove ${e.n}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  ${fin?finCard:mix}
+  ${(fin?[]:act).map(({e,ei})=>{const h=hist(e.n),last=h[0]?h[0].st:[],ready=e.sets.some(z=>z.done||(z.r&&z.kg!==''&&z.kg!==undefined));return `<div class="lgx" data-e="${ei}"><div class="lgh">${xThumb(e.n)}<b>${e.n}</b><button class="lgrm" aria-label="Remove ${e.n}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
    ${h.length?`<div class="lghist">${h.map(o=>{const [r,ds]=relD(o.d);return `<div><span>${r} <i>${ds}</i></span><em>${setsTxt(o.st)}</em></div>`}).join('')}</div>`:'<div class="lghist none">First time logging this one.</div>'}
    <div class="lgsets"><div class="lgs lghd"><span></span><small>Reps</small><small>kg</small><span></span></div>${e.sets.map((z,si)=>{const pl=last[si]||last[last.length-1]||{};return `<div class="lgs${z.done?' done':''}" data-s="${si}"><span class="sn">${si+1}</span><label><input class="lgr" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="${z.r??''}" placeholder="${pl.r||'–'}" aria-label="Set ${si+1} reps"></label><label><input class="lgk" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${z.kg??''}" placeholder="${pl.kg!==undefined&&pl.kg!==''?nfmt(pl.kg):'–'}" aria-label="Set ${si+1} kg"></label><button class="lgc" aria-label="Set ${si+1} done"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></button></div>`}).join('')}
    ${e.sets.length<6?`<button class="lgplus">+ Add set ${e.sets.length+1}</button>`:''}</div>
    <button class="btn pri lgfin"${ready?'':' aria-disabled="true"'}>${finLbl(e)}</button></div>`}).join('')}
-  ${pickOpen?`<div class="lgadd">${allDone?`<div class="lgall"><b>Today's groups are done</b><span>${grp.filter(g=>g.rest).length?`Resting today: ${grp.filter(g=>g.rest).map(g=>g.g).join(', ')} (trained yesterday). `:''}Everything else has its sets for today or this week.</span></div>`:`<div class="ilab">${act.length||done.length?'Next: fill the gaps':'Pick your first exercise'}</div><p class="lghint">Tap a picture to see how it's done, + to log it.</p>`}${pgroups.map(({g,o})=>`<div class="lgpg"><div class="lgpgh"><b>${g.g}</b><small>${g.left} sets left today</small></div><div class="lgpicks">${o.slice(0,8).map(pick).join('')}</div></div>`).join('')}
-   ${!allDone&&grp.some(g=>!g.open)?`<p class="lgoff">Not today: ${grp.filter(g=>!g.open).map(g=>`${g.g} (${g.full?'week done':g.rest?'trained yesterday':'today done'})`).join(', ')}</p>`:''}<div class="lgown"><input id="lgname" placeholder="Type your own exercise" autocomplete="off"><button class="btn pri" id="lgaddb">Add</button></div></div>`:act.length?'':`<button class="lgmore">+ Add exercise</button>`}</div>`}
+  ${pickOpen?`<div class="lgadd">${allDone?`<div class="lgall"><b>Today's groups are done</b><span>${grp.filter(g=>g.rest).length?`Resting today: ${grp.filter(g=>g.rest).map(g=>g.g).join(', ')} (trained yesterday). `:''}Everything else has its sets for today or this week.</span></div>`:`<div class="ilab">${act.length||done.length?'Next: fill the gaps':'Pick your first exercise'}</div><p class="lghint">Tap a picture to see how it's done, + to log it.</p>`}${pgroups.map(({g,o})=>`<div class="lgpg"><div class="lgpgh"><b>${g.g}</b><small>${g.left} sets left today</small></div><div class="lgpicks">${o.slice(0,12).map(pick).join('')}</div></div>`).join('')}
+   ${!allDone&&grp.some(g=>!g.open)?`<p class="lgoff">Not today: ${grp.filter(g=>!g.open).map(g=>`${g.g} (${g.full?'week done':g.rest?'trained yesterday':'today done'})`).join(', ')}</p>`:''}<div class="lgown"><input id="lgname" placeholder="Type your own exercise" autocomplete="off"><button class="btn pri" id="lgaddb">Add</button></div></div>`:act.length||fin?'':`<button class="lgmore">+ Add exercise</button>`}${!fin&&anyDone?`<button class="btn lgend">Finish workout</button><p class="lgendnote">Done for today? Saves the sets you ticked, even if some are left.</p>`:''}</div>`}
 const addEx=(x,n)=>{x.ex.push({n,sets:[{},{},{}]});LGPICK=false;saveLog();renderLog();const c=[...document.querySelectorAll('.lgx')].pop();if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#panel').addEventListener('click',e=>{const t=e.target;if(!t.closest('#logblk'))return;const x=sess(W[sel].t);
   {const th=t.closest('.lgh .xth[data-x]');if(th){openEx(sel,0,[[th.dataset.x,'3–4 sets']],'Your log');return}}
   if(t.closest('.lgmore')){LGPICK=true;renderLog();return}
+  if(t.closest('.lgend')){x.ex=x.ex.filter(e=>e.sets.some(z=>z.done));x.ex.forEach(e=>{e.sets=e.sets.filter(z=>z.done);e.complete=true});x.fin=true;LGPICK=false;
+    const d=LOGD||TODAY();if(PLAN[d]){PLAN[d].done=true;LS.set('leanWeek',PLAN)}saveLog();if(navigator.vibrate)navigator.vibrate([12,40,12]);renderWeek();renderPanel();return}
+  if(t.closest('.lgreopen')){x.fin=false;const d=LOGD||TODAY();if(PLAN[d]){PLAN[d].done=false;LS.set('leanWeek',PLAN)}saveLog();renderWeek();renderPanel();return}
   {const th=t.closest('.lgpick .xth[data-x]');if(th){openEx(sel,0,[[th.dataset.x,'3–4 sets']],'Pick');return}}
   if(t.closest('.lgpick')){addEx(x,t.closest('.lgpick').dataset.n);return}
   if(t.closest('#lgaddb')){const n=$('#lgname').value.trim();if(n)addEx(x,n.charAt(0).toUpperCase()+n.slice(1));return}
@@ -1314,6 +1326,18 @@ const EX={
 'Cable rear-delt fly':['Cable_Rear_Delt_Fly','Rear shoulders',['Cables crossed at shoulder height, arms straight.','Pull the handles out and back.','Return slowly.'],'Bending the elbows to pull more weight.',60],
 'Incline-bench rear raise':['Dumbbell_Lying_Rear_Lateral_Raise','Rear shoulders',['Lie chest-down on an incline bench, light dumbbells hanging.','Raise them out to the sides.','Lower slowly.'],'Lifting your chest off the bench.',60],
 'Seated bent-over rear raise':['Seated_Bent-Over_Rear_Delt_Raise','Rear shoulders',['Sit at the end of a bench, chest close to your thighs.','Raise the dumbbells out to the sides.','Lower slowly.'],'Swinging up with your back.',60],
+'Stiff-leg dumbbell deadlift':['Stiff-Legged_Dumbbell_Deadlift','Hamstrings, glutes',['Dumbbells in front of your thighs, knees almost straight.','Push the hips back and lower until you feel the hamstrings.','Stand up by squeezing the glutes.'],'Rounding the lower back.',90],
+'Single-leg kettlebell deadlift':['Kettlebell_One-Legged_Deadlift','Hamstrings, glutes, balance',['Weight in the opposite hand, stand on one leg.','Hinge forward, back leg lifts in line with your body.','Return to standing, hips square.'],'Twisting the hips open.',75],
+'Standing leg curl':['Standing_Leg_Curl','Hamstrings',['Pad behind the ankle, hold the machine.','Curl the heel toward your glute.','Lower slowly.'],'Swinging the hips to lift it.',60],
+'Glute-ham raise':['Glute_Ham_Raise','Hamstrings',['Knees on the pad, feet locked in.','Lower your body forward under control.','Pull yourself back up with the hamstrings.'],'Bending at the hips instead of the knees.',90],
+'Ball leg curl':['Ball_Leg_Curl','Hamstrings',['Lie on your back, heels on a gym ball, hips up.','Roll the ball in by curling your heels to you.','Roll it out slowly, hips stay up.'],'Letting the hips drop.',60],
+'Kettlebell swing':['One-Arm_Kettlebell_Swings','Hamstrings, glutes',['Hinge, hike the bell back between your legs.','Snap the hips forward to swing it to chest height.','Let it fall back into the hinge.'],'Lifting with the arms or squatting it.',75],
+'Sumo deadlift':['Sumo_Deadlift','Glutes, hamstrings, inner thighs',['Wide stance, toes out, hands inside the knees.','Push the floor away, chest up.','Lock out by squeezing the glutes.'],'Hips shooting up first.',150],
+'Cable pull-through':['Pull_Through','Glutes, hamstrings',['Face away from a low cable, rope between your legs.','Hinge back, then drive the hips forward.','Squeeze the glutes at the top.'],'Pulling with the arms.',75],
+'Back extension':['Hyperextensions_Back_Extensions','Glutes, hamstrings, lower back',['Hips on the pad, body straight.','Lower with a flat back.','Rise to straight, squeeze the glutes, no over-arching.'],'Swinging up past straight.',75],
+'Single-leg glute bridge':['Single_Leg_Glute_Bridge','Glutes',['On your back, one foot planted, other leg up.','Drive the hip up through the heel.','Lower slowly, then switch.'],'Arching the lower back.',60],
+'Dumbbell step-up':['Dumbbell_Step_Ups','Glutes, quads',['Box at knee height, dumbbells at your sides.','Step up and drive through the front heel.','Step down slowly, same leg leads.'],'Pushing off the back leg.',90],
+'Reverse lunge':['Dumbbell_Rear_Lunge','Glutes, quads',['Dumbbells at your sides.','Step back and lower the back knee.','Drive through the front heel to stand.'],'Front knee caving in.',90],
 'Triceps pushdown':['Triceps_Pushdown','Triceps',['Elbows pinned to your sides.','Push down until your arms are straight.','Let it back up to about 90° at the elbow.'],'Elbows drifting forward.',75],
 'EZ-bar curl':['EZ-Bar_Curl','Biceps',['Stand tall, elbows at your sides.','Curl the bar up without moving your elbows.','Lower slowly to straight arms.'],'Swinging your back to lift it.',75],
 'Back squat (or hack squat)':['Barbell_Squat','Quads, glutes',['Bar on your upper back, feet shoulder-width.','Sit down between your heels, chest up, knees over toes.','Go to at least parallel, then drive up.'],'Knees caving in or heels lifting.',150],
@@ -1701,7 +1725,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v46';
+const APPV='lean90-v47';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
