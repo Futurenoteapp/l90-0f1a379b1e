@@ -806,7 +806,7 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
     <ol class="dline">
       <li><time>08:00–<br>08:30</time><i></i><div><b>Wake up, same time daily</b><span>±30 min, weekends too. Open the curtains or step outside for 5–10 min of daylight. Big glass of water, creatine 5 g.</span></div></li>
       <li><time>08:30–<br>09:00</time><i></i><div><b>Breakfast, 40 g+ protein</b><span>At least 1.5 h before the gym. Vitamin D and omega‑3 with it (they need fat).</span></div></li>
-      <li><time>10:00–<br>10:30</time><i></i><div><b>Coffee</b><span>30–60 min before training. Last coffee before 15:00.</span></div></li>
+      <li><time>09:30–<br>10:00</time><i></i><div><b>Coffee</b><span>About an hour before you train: 20 min to the gym, start at 10:30. Last coffee before 15:00.</span></div></li>
       <li class="hl"><time>10:30–<br>12:30</time><i></i><div><b>Gym, then sauna</b><span>Lift 60 min, walk or bike 25 min, then sauna 15–20 min. Drink 0.5–1&nbsp;L water after.</span></div></li>
       <li><time>13:00–<br>14:00</time><i></i><div><b>Lunch, your biggest meal</b><span>Straight after the gym: protein, rice or grikiai, half a bag of veg.</span></div></li>
       <li><time>16:00</time><i></i><div><b>Snack + 10 min walk</b><span>Get up from the desk every hour; aim for 9–10k steps a day.</span></div></li>
@@ -1640,7 +1640,7 @@ async function pushReg(quiet){const reg=await navigator.serviceWorker.ready;let 
 function renderPush(msg){const el=$('#pushBox');if(!el)return;const st=LS.get('leanPush',null);
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone,ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
   let h='',btn='';
-  if(ok&&st&&st.on&&Notification.permission==='granted'){h='<b>Notifications are on</b><span>Breakfast 08:30, coffee 10:00, gym 10:30, lunch 13:00, snack 16:00, dinner 19:00, evening protein 21:00.</span>'}
+  if(ok&&st&&st.on&&Notification.permission==='granted'){h='<b>Notifications are on</b><span>Breakfast 08:30, coffee 09:30, gym 10:30, lunch 13:00, snack 16:00, dinner 19:00, evening protein 21:00.</span>'}
   else if(!ok||!standalone){h='<b>Get these as app notifications</b><span>Open Lean to 90 from its Home Screen icon, then tap Turn on here.</span>'}
   else if(Notification.permission==='denied'){h='<b>Notifications are blocked</b><span>iPhone Settings › Notifications › Lean 90 › Allow Notifications, then reopen the app.</span>'}
   else{h='<b>Get these as app notifications</b><span>Breakfast, coffee, gym, lunch, snack, dinner and evening protein, each when its window opens.</span>';btn='<button class="btn pri" data-p="on">'+(msg||'Turn on notifications')+'</button>'}
@@ -1701,7 +1701,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v45';
+const APPV='lean90-v46';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
