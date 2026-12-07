@@ -749,6 +749,15 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 .lgfinok{width:32px;height:32px;border-radius:50%;background:var(--hot,#ff6a3d);display:grid;place-items:center;flex:none}
 .lgfinok svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .lgreopen{border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:13px;font-weight:650;height:34px;padding:0 12px;border-radius:99px;cursor:pointer}
+.wkr{font-size:13.5px;font-weight:600;color:var(--ink3,#8d9097);margin-left:6px;letter-spacing:0}
+.inputs .field label i{font-style:normal;color:var(--ink3,#8d9097);font-weight:600}
+.inputs .field.today label{color:var(--hot,#ff6a3d)}
+.inputs .field.today input{border-color:var(--ink);box-shadow:0 0 0 3px rgba(17,18,20,.06)}
+.whist{margin-top:16px}.whist:empty{display:none}
+.whh{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3,#8d9097);margin-bottom:6px}
+.whr{display:grid;grid-template-columns:1fr auto 64px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.whr span{color:var(--ink2)}.whr b{font-variant-numeric:tabular-nums}.whr em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.whr em.dn{color:#1f8a5b}.whr em.up{color:#b4471f}
 </style>
 </head>
 <body>
@@ -1050,16 +1059,17 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 <!-- CHECK-IN -->
 <section id="checkin">
   <div class="shead">
-    <div><h2>Sunday check-in</h2><p>Weigh every morning after the toilet, before food. On Sunday compare this week's average with last week's.</p></div>
+    <div><h2>Weekly check-in</h2><p>Weigh every morning after the toilet, before food. Each week runs Monday to Sunday; on Sunday compare this week's average with last week's.</p></div>
   </div>
   <div class="ci">
     <div class="card pad">
-      <h3>This week's weigh-ins (kg)</h3>
+      <h3>This week's weigh-ins (kg) <small class="wkr" id="wkrange"></small></h3>
       <div class="inputs" id="inputs"></div>
       <div class="lastw">
         <div class="field"><label for="lastavg">Last week's average</label><input id="lastavg" class="kg" type="text" inputmode="decimal" autocomplete="off" placeholder="95.1"></div>
-        <span class="faint" style="font-size:13.5px;flex:1;min-width:160px">Week 1: use 95.1. Your numbers stay saved in this browser.</span>
+        <span class="faint" id="lastnote" style="font-size:13.5px;flex:1;min-width:160px"></span>
       </div>
+      <div class="whist" id="whist"></div>
     </div>
     <div class="verdict" id="verdict">
       <div class="vk">This week</div>
@@ -1703,21 +1713,42 @@ const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 /* weights: accept 94.1 or 94,1; repair old saves where the comma was dropped (941 -> 94.1) */
 const kgClean=v=>String(v||'').replace(',','.').replace(/[^0-9.]/g,'').replace(/(\..*)\./g,'$1').replace(/(\.\d).+/,'$1');
 const kgFix=v=>{v=kgClean(v);if(/^\d{3,4}$/.test(v)&&+v>400&&+v<2000)v=(v/10).toFixed(1);return v};
-let wi=LS.get('leanWeigh',{w:Array(7).fill(''),last:''});wi.w=wi.w.map(kgFix);wi.last=kgFix(wi.last);
-$('#inputs').innerHTML=days.map((d,i)=>`<div class="field"><label for="w${i}">${d}</label><input id="w${i}" class="kg" type="text" inputmode="decimal" autocomplete="off" value="${wi.w[i]||''}" placeholder="—"></div>`).join('');
-$('#lastavg').value=wi.last||'';
+/* weigh-ins are kept per week, Monday to Sunday; a new week starts empty and last week's average fills in by itself */
+const wkMon=(d=new Date())=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const isoD=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+const addD=(x,n)=>{const y=new Date(x);y.setDate(y.getDate()+n);return y};
+const fmtDM=x=>x.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+let WH=LS.get('leanWeigh2',null);
+if(!WH){const old=LS.get('leanWeigh',null);WH={weeks:{},first:''};
+  if(old&&old.w&&old.w.some(v=>kgFix(v)))WH.weeks['2026-11-30']=old.w.map(kgFix);   /* first week: 30 Nov – 6 Dec */
+  LS.set('leanWeigh2',WH)}
+const THIS=isoD(wkMon()),PREV=isoD(addD(wkMon(),-7));
+if(!WH.weeks[THIS])WH.weeks[THIS]=Array(7).fill('');
+const wAvg=a=>{const v=(a||[]).map(parseFloat).filter(x=>x>40&&x<200);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
+const todayI=(new Date().getDay()+6)%7;
+$('#wkrange').textContent=`${fmtDM(wkMon())} – ${fmtDM(addD(wkMon(),6))}`;
+$('#inputs').innerHTML=days.map((d,i)=>`<div class="field${i===todayI?' today':''}"><label for="w${i}">${i===todayI?'Today':d} <i>${addD(wkMon(),i).getDate()}</i></label><input id="w${i}" class="kg" type="text" inputmode="decimal" autocomplete="off" value="${WH.weeks[THIS][i]||''}" placeholder="—"></div>`).join('');
+function lastAuto(){const a=wAvg(WH.weeks[PREV]);return a?a.toFixed(1):''}
+function renderHist(){const ks=Object.keys(WH.weeks).filter(k=>k<THIS&&wAvg(WH.weeks[k])).sort().reverse().slice(0,6);
+  $('#whist').innerHTML=ks.length?`<div class="whh">Past weeks</div>${ks.map((k,n)=>{const a=wAvg(WH.weeks[k]),nx=ks[n+1]?wAvg(WH.weeks[ks[n+1]]):95.1,ch=a-nx,m=new Date(k+'T00:00');return `<div class="whr"><span>${fmtDM(m)} – ${fmtDM(addD(m,6))}</span><b>${a.toFixed(1)} kg</b><em class="${ch<=0?'dn':'up'}">${ch<=0?'−':'+'}${Math.abs(ch).toFixed(1)}</em></div>`}).join('')}`:''}
+$('#lastavg').value=WH.lastOverride&&WH.lastOverride.wk===THIS?WH.lastOverride.v:lastAuto();
+$('#lastnote').textContent=lastAuto()?`Filled in from ${fmtDM(addD(wkMon(),-7))} – ${fmtDM(addD(wkMon(),-1))}. You can change it.`:'No weigh-ins last week: 95.1 (your start) is used.';
 function calc(){
   $$('input.kg').forEach(el=>{const f=kgClean(el.value);if(f!==el.value)el.value=f});
-  wi.w=days.map((_,i)=>$('#w'+i).value);wi.last=$('#lastavg').value;LS.set('leanWeigh',wi);
-  const v=wi.w.map(parseFloat).filter(x=>x>40&&x<200);
-  const last=parseFloat(wi.last)||95.1;
+  WH.weeks[THIS]=days.map((_,i)=>$('#w'+i).value);
+  const lv=$('#lastavg').value;if(lv&&lv!==lastAuto())WH.lastOverride={wk:THIS,v:lv};else delete WH.lastOverride;
+  LS.set('leanWeigh2',WH);
+  const v=WH.weeks[THIS].map(parseFloat).filter(x=>x>40&&x<200);
+  const last=parseFloat(lv)||95.1;
   const vd=$('#verdict');vd.className='verdict';
-  if(v.length){const avg=v.reduce((a,b)=>a+b,0)/v.length;setJourney(avg);}else setJourney(null);
-  if(v.length<3){$('#vv').textContent=v.length?`${v.length} of 3 mornings`:'Waiting for weigh-ins';$('#vp').textContent='Enter at least 3 mornings to see your weekly change and what to adjust.';return}
+  const latest=v.length?wAvg(WH.weeks[THIS]):(()=>{const ks=Object.keys(WH.weeks).filter(k=>k<THIS&&wAvg(WH.weeks[k])).sort();return ks.length?wAvg(WH.weeks[ks[ks.length-1]]):null})();
+  setJourney(latest);renderHist();
+  if(v.length<3){$('#vv').textContent=v.length?`${v.length} of 3 mornings`:'New week: start weighing';$('#vp').textContent='Enter at least 3 mornings to see your weekly change and what to adjust.';return}
   const avg=v.reduce((a,b)=>a+b,0)/v.length, ch=avg-last;
   $('#vv').textContent=`${avg.toFixed(1)} kg avg · ${ch<=0?'−':'+'}${Math.abs(ch).toFixed(1)} kg`;
   const left=Math.max(0,avg-90), wk=left>0?Math.ceil(left/0.7):0;
-  if(ch<=-1.2){vd.classList.add('fast');$('#vp').textContent=`Fast. Fine in week 1 (water). After that, add a fist of carbs at lunch so you keep muscle. ${left>0?`About ${wk} more weeks to 90 kg.`:'Goal reached.'}`}
+  const first=!Object.keys(WH.weeks).some(k=>k<THIS&&wAvg(WH.weeks[k]));
+  if(ch<=-1.2){vd.classList.add('fast');$('#vp').textContent=first?`Fast. Fine in week 1 (water). ${left>0?`About ${wk} more weeks to 90 kg.`:'Goal reached.'}`:`Fast for a second week: add a fist of carbs at lunch so you keep muscle. ${left>0?`About ${wk} more weeks to 90 kg.`:'Goal reached.'}`}
   else if(ch<=-0.5){vd.classList.add('good');$('#vp').textContent=`On track. Change nothing. ${left>0?`About ${wk} more weeks to 90 kg at this pace.`:'You are at 90 kg.'}`}
   else {vd.classList.add('slow');$('#vp').textContent='Slower than 0.5 kg. If last week was slow too: add 2k steps a day or drop the evening snack. One slow week alone is normal; check sleep, salt and stress.'}
 }
@@ -1729,7 +1760,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v48';
+const APPV='lean90-v49';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
