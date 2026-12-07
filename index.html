@@ -758,6 +758,9 @@ html.v2 .today-chip{margin-left:0;font-size:9.5px;letter-spacing:.04em}
 .whr{display:grid;grid-template-columns:1fr auto 64px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
 .whr span{color:var(--ink2)}.whr b{font-variant-numeric:tabular-nums}.whr em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .whr em.dn{color:#1f8a5b}.whr em.up{color:#b4471f}
+.stcol.fut i{opacity:0}
+html.v2 .stcol.today i{background:var(--hot)}
+
 </style>
 </head>
 <body>
@@ -1652,14 +1655,17 @@ function renderSteps(anim){const el=$('#stepsCard');if(!el)return;const data=LS.
   const ic='<span class="ic a stic"><svg class="i" viewBox="0 0 24 24"><path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M8 12l3-4 3 2 3 1M10 15l-2 6"/></svg></span>';
   if(!data){el.innerHTML=`<div class="sthead">${ic}<div class="stt"><b>Steps from your Fitbit</b><small>${err?'Connection was cancelled. Try again.':'Connect once with Google. Read-only, only steps.'}</small></div></div><button class="btn pri stconn">${stepsBusy?'Loading…':'Connect Google Health'}</button>`;return}
   const today=new Date();today.setHours(0,0,0,0);
-  const week=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()-6+i);return {d,k:ymd(d),n:data.days[ymd(d)]??null}});
-  const tn=week[6].n||0,past=week.slice(0,6).filter(x=>x.n!==null),avg=past.length?Math.round(past.reduce((a,x)=>a+x.n,0)/past.length):0,
+  const TI=(today.getDay()+6)%7,mon=new Date(today);mon.setDate(mon.getDate()-TI);
+  const dayAt=o=>{const d=new Date(mon);d.setDate(d.getDate()+o);return {d,k:ymd(d),n:o>TI?null:(data.days[ymd(d)]??null),fut:o>TI}};
+  const week=[...Array(7)].map((_,i)=>dayAt(i)),lastWk=[...Array(7)].map((_,i)=>dayAt(i-7));
+  const past=week.slice(0,TI).filter(x=>x.n!==null),useLast=!past.length,avgSrc=useLast?lastWk.filter(x=>x.n!==null):past;
+  const tn=week[TI].n||0,avg=avgSrc.length?Math.round(avgSrc.reduce((a,x)=>a+x.n,0)/avgSrc.length):0,
     hits=week.filter(x=>x.n>=FIT.goal).length,mx=Math.max(FIT.goal*1.15,...week.map(x=>x.n||0)),pct=Math.min(100,tn/FIT.goal*100);
   el.innerHTML=`<div class="sthead">${ic}<div class="stt"><b>Steps</b><small class="stsubl">${batChip()}<span>Updated ${agoTxt(data.at)}</span></small></div>
     <button class="stref${tok?'':' needs'}" aria-label="Update steps">${tok?`<svg viewBox="0 0 24 24"${stepsBusy?' class="spin"':''}><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>`:'Update'}</button></div>
    <div class="stmain"><div><div class="stnum"><span id="stToday">${fmtN(tn)}</span><small> today</small></div><div class="stbar"><i style="width:${anim?0:pct}%"></i></div><div class="stsub">${tn>=FIT.goal?'Goal reached today':`${fmtN(FIT.goal-tn)} to go for 10,000`}</div></div>
-    <div class="ststats"><div><b>${fmtN(avg)}</b><small>last 6 days avg</small></div><div><b>${hits} of 7</b><small>days at 10k</small></div></div></div>
-   <div class="stchart" role="img" aria-label="Steps, last 7 days"><div class="stbars"><span class="stgoal" style="bottom:${FIT.goal/mx*100}%"><em>10k</em></span>${week.map((x,i)=>`<div class="stcol${i===6?' today':''}${x.n>=FIT.goal?' hit':''}"><i style="height:${x.n?Math.max(3,x.n/mx*100):0}%;transition-delay:${i*45}ms"></i><span class="stv" style="bottom:${x.n?Math.max(3,x.n/mx*100):0}%">${x.n===null?'–':x.n>=1000?(x.n/1000).toFixed(1).replace('.0','')+'k':x.n}</span></div>`).join('')}</div><div class="stdays">${week.map((x,i)=>`<small${i===6?' class="today"':''}>${i===6?'Today':x.d.toLocaleDateString('en-GB',{weekday:'short'})}</small>`).join('')}</div></div></div>`;
+    <div class="ststats"><div><b>${fmtN(avg)}</b><small>${useLast?'last week avg':'avg this week'}</small></div><div><b>${hits} of 7</b><small>days at 10k</small></div></div></div>
+   <div class="stchart" role="img" aria-label="Steps, this week Monday to Sunday"><div class="stbars"><span class="stgoal" style="bottom:${FIT.goal/mx*100}%"><em>10k</em></span>${week.map((x,i)=>`<div class="stcol${i===TI?' today':''}${x.fut?' fut':''}${x.n>=FIT.goal?' hit':''}"><i style="height:${x.n?Math.max(3,x.n/mx*100):0}%;transition-delay:${i*45}ms"></i><span class="stv" style="bottom:${x.n?Math.max(3,x.n/mx*100):0}%">${x.fut?'':x.n===null?'–':x.n>=1000?(x.n/1000).toFixed(1).replace('.0','')+'k':x.n}</span></div>`).join('')}</div><div class="stdays">${week.map((x,i)=>`<small${i===TI?' class="today"':''}>${i===TI?'Today':x.d.toLocaleDateString('en-GB',{weekday:'short'})}</small>`).join('')}</div></div></div>`;
   if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>{const b=el.querySelector('.stbar i');if(b)b.style.width=pct+'%';el.querySelectorAll('.stcol i').forEach(c=>c.classList.add('in'))}));
   else el.querySelectorAll('.stcol i').forEach(c=>c.classList.add('in'))}
 $('#stepsCard').addEventListener('click',e=>{if(e.target.closest('.stconn')||e.target.closest('.stbat.need'))fitConnect();else if(e.target.closest('.stref')){fitTok()?fitFetch():fitConnect()}});
@@ -1760,7 +1766,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v49';
+const APPV='lean90-v50';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
