@@ -1143,6 +1143,7 @@ const IDEAS={Chest:[['Bench press','Bench press'],['Incline dumbbell press','Inc
 const TGT={'Push':{Chest:2,Shoulders:2,Triceps:2},'Pull':{Back:3,'Rear shoulders':1,Biceps:2},'Lower body':{Quads:2,Hamstrings:1,Glutes:1,Calves:1,Core:1},'Upper body':{Chest:2,Back:2,Shoulders:1,Arms:1},'Shoulders & arms':{Shoulders:2,Arms:2}};
 const W=[
  {max:2,grp:'lower',t:'Lower body',k:'lift',tag:'Lift',time:'70 min',focus:'Squat and hinge',mus:LWR,rules:['Your log shows only the groups that are rested and still have sets left this week','Start with a squat, heavy: 3–4 sets of 5–8 reps, rest 2–3 min','Then a hinge (Romanian deadlift): 3–4 sets of 6–10 reps','The rest: 10–15 reps, rest 60–90 s'],ex:[],after:'No incline walk after legs; normal daily steps are enough. Sauna after.'},
+ {max:2,grp:'lower',t:'Mixed',k:'lift',tag:'Lift',time:'60–70 min',focus:'Lighter legs + rested upper body',mus:[...LWR,...UPR],mixed:true,rules:['Counts as one of your 2 leg days, with fewer leg sets','Upper groups you trained yesterday are left out','About 1 exercise per group, 3 sets each, 8–12 reps','Start with legs while you are fresh, rest 60–90 s'],ex:[],after:'No incline walk needed; normal daily steps are enough. Sauna after.'},
  {max:2,grp:'upper',t:'Upper body',k:'lift',tag:'Lift + walk',time:'60 + 25 min',focus:'Chest, back, shoulders, arms',mus:UPR,rules:['Your log shows only the groups that are rested and still have sets left this week','5–6 exercises, 3–4 sets each','First lift heavy: 5–8 reps, rest 2–3 min','The rest: 8–15 reps, rest 60–90 s'],ex:[
   ['Incline walk','25 min','Incline 8–12 %, 4.5–5.5 km/h, no holding the rails']],after:'Then sauna 15–20 min and 0.5–1 L water.'},
  {max:1,t:'Cardio',k:'rest',tag:'Cardio',time:'30–35 min',focus:'Heart fitness and recovery',ex:[
@@ -1221,7 +1222,7 @@ function weekSets(){const c={};wkDates().forEach(d=>{const o=setsOn(d);for(const
 function laterSlot(kind,d){const D=wkDates(),i0=D.indexOf(d);if(i0<0||i0>=4)return false;
   let used=0;D.slice(0,5).forEach((x,i)=>{const t=PLAN[x]?PLAN[x].t:(i===i0?(kind==='lower'?'Lower body':'Upper body'):null);if(t&&kindOf(t)===kind)used++});
   for(let i=i0+1;i<5;i++){const p=PLAN[D[i]];if(p&&kindOf(p.t)===kind)return true;if(!p&&used<CAPK[kind])return true}return false}
-function gState(g,d,wk){const t=WT[g],w=wk[g]||0,today=setsOn(d)[g]||0,y=setsOn(prevDay(d))[g]||0,kd=LWR.includes(g)?'lower':'upper',last=!laterSlot(kd,d),share=last?t:Math.ceil(t/2);
+function gState(g,d,wk,mx){const t=WT[g],w=wk[g]||0,today=setsOn(d)[g]||0,y=setsOn(prevDay(d))[g]||0,kd=LWR.includes(g)?'lower':'upper',last=!laterSlot(kd,d),share=last?t:mx?Math.max(3,Math.round(t*0.3)):Math.ceil(t/2);
   const st={g,w,t,today,share,full:w>=t,rest:y>0&&today===0&&!last,dayDone:today>=share};st.open=!st.full&&!st.rest&&!st.dayDone;st.left=Math.max(0,Math.min(share-today,t-w));return st}
 /* old Push / Pull days become Upper body */
 Object.keys(LOG.s).forEach(k=>{const [d,t]=k.split('|');if(t==='Push'||t==='Pull'){const n=d+'|Upper body',a=LOG.s[k];if(!LOG.s[n])LOG.s[n]={type:'Upper body',ex:[]};a.ex.forEach(e=>{if(!LOG.s[n].ex.some(z=>z.n===e.n))LOG.s[n].ex.push(e)});delete LOG.s[k]}});
@@ -1249,7 +1250,7 @@ function renderLog(){const el=$('#logblk');if(!el)return;const w=W[sel],x=sess(w
   const prev=Object.keys(LOG.s).filter(d=>dOf(d)<k&&LOG.s[d].type===w.t).sort().pop();
   const lastNames=prev?LOG.s[prev].ex.filter(e=>e.sets.some(z=>z.done)).map(e=>e.n):[];
   /* mix: how many exercises each muscle group gets today; full groups drop out of the picker */
-  const wk=weekSets(),grp=(w.mus||[]).filter(m=>WT[m]).map(m=>gState(m,k,wk)),open=grp.filter(g=>g.open),allDone=!open.length;
+  const wk=weekSets(),grp=(w.mus||[]).filter(m=>WT[m]).map(m=>gState(m,k,wk,w.mixed)),open=grp.filter(g=>g.open),allDone=!open.length;
   const opts=g=>{const ids=(IDEAS[g.g]||[]).map(i=>i[0]).filter(n=>!x.ex.some(e=>e.n===n)&&EXG[n]===g.g);return [...ids.filter(n=>lastNames.includes(n)),...ids.filter(n=>!lastNames.includes(n))]};
   const chip=g=>`<span class="${g.full?'full':g.rest?'grest':g.dayDone?'gday':g.w?'part':''}">${g.full?'<svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>':''}${g.g}<em>${g.rest?'rest day':`${g.w}/${g.t}`}</em></span>`;
   const mix=grp.length?`<div class="lgwk"><small>This week · sets per group</small><div class="lgmix">${grp.map(chip).join('')}</div></div>`:'';
@@ -1766,7 +1767,7 @@ function layout(){setTab($('#tabs a.on'))}
 addEventListener('resize',layout);
 requestAnimationFrame(()=>{layout();calc();onScroll()});
 /* keep the home-screen app current: on open/resume, compare with the live page and reload if it changed */
-const APPV='lean90-v50';
+const APPV='lean90-v51';
 async function checkUpdate(){try{const t=await (await fetch('index.html?u='+Date.now(),{cache:'no-store'})).text();const m=/const APPV='([^']+)'/.exec(t);if(m&&m[1]!==APPV&&Date.now()-(+sessionStorage.getItem('l90r')||0)>60000){sessionStorage.setItem('l90r',Date.now());try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(e){}location.reload()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});setTimeout(checkUpdate,1500);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
